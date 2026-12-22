@@ -83,20 +83,20 @@
     body { padding: 0; }
   }
 
-  .view { display: none; padding: calc(14px + env(safe-area-inset-top, 0px)) 16px 8px; }
+  .view { display: none; padding: calc(12px + env(safe-area-inset-top, 0px)) 16px 8px; }
   .view.active { display: block; animation: viewIn 0.18s ease-out; }
   @keyframes viewIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 
   /* Brand header (home) */
-  .brand-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+  .brand-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
   .brand-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
   .brand-mark {
-    width: 42px; height: 42px; flex: 0 0 42px; border-radius: 14px;
+    width: 40px; height: 40px; flex: 0 0 40px; border-radius: 13px;
     background: linear-gradient(135deg, #ffe3c4 0%, #ffd0a6 100%);
     display: flex; align-items: center; justify-content: center; font-size: 24px;
     box-shadow: inset 0 0 0 1px rgba(255, 157, 77, 0.25);
   }
-  .brand-name { font-family: "Jua", "Noto Sans KR", sans-serif; font-size: 21px; font-weight: 400; letter-spacing: -0.01em; color: var(--ink); line-height: 1.2; }
+  .brand-name { font-family: "Jua", "Noto Sans KR", sans-serif; font-size: 20px; font-weight: 400; letter-spacing: -0.01em; color: var(--ink); line-height: 1.2; }
   .brand-sub { font-size: 12px; color: var(--mute); font-weight: 500; margin-top: 1px; }
   .brand-pill {
     flex: 0 0 auto; font-size: 12px; font-weight: 700; color: var(--accent-deep);
@@ -107,7 +107,7 @@
   /* Hero card */
   .hero {
     position: relative; display: flex; align-items: center; gap: 12px;
-    padding: 18px 16px 18px 20px; border-radius: 24px; overflow: hidden;
+    padding: 14px 14px 14px 18px; border-radius: 24px; overflow: hidden;
     background: linear-gradient(135deg, #6a4fd6 0%, #8160f2 48%, #a382ff 100%);
     color: #ffffff; text-decoration: none;
     box-shadow: 0 16px 34px rgba(108, 79, 216, 0.34);
@@ -121,42 +121,42 @@
   .hero-kicker {
     display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 0.02em;
     background: rgba(255, 255, 255, 0.2); border: 1px solid rgba(255, 255, 255, 0.38);
-    padding: 3px 9px; border-radius: 999px; margin-bottom: 8px;
+    padding: 2px 9px; border-radius: 999px; margin-bottom: 6px;
   }
   .hero-logo {
-    font-family: "Jua", "Noto Sans KR", sans-serif; font-size: 27px; line-height: 1.08;
+    font-family: "Jua", "Noto Sans KR", sans-serif; font-size: 24px; line-height: 1.08;
     letter-spacing: 0.01em; text-shadow: 0 2px 0 rgba(55, 30, 130, 0.25);
   }
-  .hero-sub { font-size: 12.5px; line-height: 1.45; margin-top: 7px; color: #f1ecff; font-weight: 500; }
+  .hero-sub { font-size: 12px; line-height: 1.4; margin-top: 5px; color: #f1ecff; font-weight: 500; }
   .hero-cta {
-    display: inline-flex; align-items: center; gap: 4px; margin-top: 10px;
-    background: #ffffff; color: var(--accent-deep); font-size: 12.5px; font-weight: 800;
-    padding: 7px 12px; border-radius: 999px; box-shadow: 0 4px 12px rgba(40, 20, 100, 0.22);
+    display: inline-flex; align-items: center; gap: 4px; margin-top: 8px;
+    background: #ffffff; color: var(--accent-deep); font-size: 12px; font-weight: 800;
+    padding: 6px 11px; border-radius: 999px; box-shadow: 0 4px 12px rgba(40, 20, 100, 0.22);
   }
-  .hero-art { position: relative; z-index: 1; flex: 0 0 116px; }
+  .hero-art { position: relative; z-index: 1; flex: 0 0 108px; }
   .hero-art img {
-    display: block; width: 116px; height: 116px; object-fit: cover;
+    display: block; width: 108px; height: 108px; object-fit: cover;
     border-radius: 20px; border: 3px solid rgba(255, 255, 255, 0.72);
     box-shadow: 0 10px 22px rgba(40, 20, 100, 0.32);
     background: #7c62e8;
   }
 
   /* Section heading */
-  .sec-head { display: flex; align-items: flex-end; justify-content: space-between; margin: 18px 2px 10px; }
+  .sec-head { display: flex; align-items: flex-end; justify-content: space-between; margin: 14px 2px 8px; }
   .sec-title { font-size: 16.5px; font-weight: 800; letter-spacing: -0.02em; }
   .sec-sub { font-size: 12px; color: var(--mute); font-weight: 500; }
 
   /* News cards */
-  .news-list { display: flex; flex-direction: column; gap: 9px; }
+  .news-list { display: flex; flex-direction: column; gap: 8px; }
   .news-card {
-    display: flex; align-items: center; gap: 11px; padding: 11px 12px;
+    display: flex; align-items: center; gap: 10px; padding: 9px 11px;
     background: var(--card); border: 1px solid var(--line); border-radius: 18px;
     box-shadow: var(--shadow-soft); text-decoration: none; color: inherit;
     transition: transform 0.12s ease, box-shadow 0.12s ease;
   }
   .news-card:active { transform: scale(0.985); }
   .news-icon {
-    width: 46px; height: 46px; flex: 0 0 46px; border-radius: 15px;
+    width: 42px; height: 42px; flex: 0 0 42px; border-radius: 14px;
     display: flex; align-items: center; justify-content: center; font-size: 23px;
   }
   .news-icon.exhibit { background: #fff0e6; }
@@ -169,8 +169,8 @@
   }
   .news-tag.exhibit { color: #b6531b; background: #ffe9d8; }
   .news-tag.sera { color: #1d5bb8; background: #dfeeff; }
-  .news-title { font-size: 13.5px; font-weight: 800; line-height: 1.35; letter-spacing: -0.01em; }
-  .news-meta { font-size: 11.5px; color: var(--mute); margin-top: 3px; line-height: 1.4; }
+  .news-title { font-size: 13px; font-weight: 800; line-height: 1.35; letter-spacing: -0.01em; }
+  .news-meta { font-size: 11px; color: var(--mute); margin-top: 2px; line-height: 1.4; }
   .news-meta strong { color: var(--accent-deep); font-weight: 700; }
   .news-arrow { flex: 0 0 auto; color: #b3aad8; font-size: 22px; line-height: 1; padding-right: 2px; }
 
@@ -186,12 +186,12 @@
   .btn-kakao { background: var(--kakao); color: var(--kakao-ink); box-shadow: 0 8px 18px rgba(210, 178, 0, 0.25); }
   .btn-soft { background: var(--accent-soft); color: var(--accent-deep); }
   .btn-ghost { background: #ffffff; color: var(--accent-deep); border: 1px solid var(--line); box-shadow: none; }
-  .btn-big { padding: 15px 16px; font-size: 15px; border-radius: 17px; }
+  .btn-big { padding: 13px 16px; font-size: 14.5px; border-radius: 16px; }
   .btn-sm { padding: 9px 12px; font-size: 13px; border-radius: 12px; width: auto; }
   .btn-note { font-size: 12px; font-weight: 600; }
 
-  .home-actions { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
-  .foot-note { text-align: center; font-size: 11px; color: #9b94bd; margin-top: 14px; line-height: 1.5; }
+  .home-actions { display: flex; flex-direction: column; gap: 7px; margin-top: 11px; }
+  .foot-note { text-align: center; font-size: 11px; color: #9b94bd; margin-top: 10px; line-height: 1.5; }
 
   /* Page headers for sub views */
   .page-head { margin: 2px 2px 12px; }
@@ -431,8 +431,8 @@
         <span class="news-icon sera" aria-hidden="true">❄️</span>
         <div class="news-body">
           <span class="news-tag sera">겨울방학 특강</span>
-          <p class="news-title">SERA 주니어 아트 마스터 겨울방학 특강</p>
-          <p class="news-meta">2027년 1~2월 · 유아 6회 / 초·중·고 4회 · <strong>정가 45만 → 특가 27만 원</strong> · 12/27 마감</p>
+          <p class="news-title">SERA 주니어 아트 마스터</p>
+          <p class="news-meta">2027년 1~2월 · 유아 6회 / 초·중·고 4회<br><strong>정가 45만 → 특가 27만 원</strong> · 선착순 12/27 마감</p>
         </div>
         <span class="news-arrow" aria-hidden="true">›</span>
       </a>
