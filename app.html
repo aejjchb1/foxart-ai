@@ -460,6 +460,16 @@
   .place-actions { display: flex; flex-direction: column; gap: 6px; }
   .place-actions .btn { width: 100%; padding: 10px 12px; font-size: 12.5px; border-radius: 13px; }
 
+
+  .branch { border: 1px solid var(--line); border-radius: 14px; padding: 11px; background: var(--card-soft); display: flex; flex-direction: column; gap: 8px; }
+  .branch-head { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .branch-badge { font-size: 10.5px; font-weight: 800; color: #ffffff; background: var(--accent); border-radius: 999px; padding: 2px 8px; }
+  .branch-badge.hq { background: #5b6b8a; }
+  .branch-name { font-size: 13px; font-weight: 800; letter-spacing: -0.01em; }
+  .branch .place-info li { font-size: 12px; }
+  .branch .btn { width: 100%; padding: 9px 12px; font-size: 12px; border-radius: 12px; }
+  .branch .place-intro { font-size: 11.5px; }
+
   /* Fixed bottom tab bar */
   .tabbar {
     position: fixed; left: 50%; bottom: 0; transform: translateX(-50%);
@@ -597,24 +607,57 @@
       </div>
     </div>
 
-    <section class="place-card" aria-label="오시는 길">
+    <section class="place-card" aria-label="오시는 길 · 지점 안내">
       <div class="place-head">
         <span class="place-ico" aria-hidden="true">📍</span>
         <div class="place-head-txt">
-          <p class="place-name">오시는 길 · 폭스아트 귀큰여우창작소</p>
-          <p class="place-sub">귀큰여우창작소 위례 아트센터 · 송파위례</p>
+          <p class="place-name">오시는 길 · 지점 안내</p>
+          <p class="place-sub">송파위례센터와 본사를 구분해 안내해요</p>
         </div>
       </div>
-      <ul class="place-info">
-        <li><span class="place-lbl">주소</span><span class="place-val">경기 성남시 수정구 위례광장로 320 (창곡동, 아이에스센트럴타워) 7층 705호</span></li>
-        <li><span class="place-lbl">연락처</span><span class="place-val"><a href="tel:0317587584">031-758-7584</a> (위례 아트센터) · <a href="tel:025785781">02-578-5781</a> (본사)</span></li>
-        <li><span class="place-lbl">상호</span><span class="place-val">(주)폭스아트이노베이션 · 대표 안우정</span></li>
-      </ul>
-      <p class="place-intro">폭스아트는 미술 교육, 전시 기획, 작품 판매를 아우르는 종합 예술 플랫폼입니다.</p>
-      <div class="place-actions">
-        <a class="btn btn-primary" href="https://naver.me/GB0tac2E" target="_blank" rel="noopener noreferrer">네이버 플레이스에서 보기 ↗</a>
-        <a class="btn btn-kakao" href="https://pf.kakao.com/_SVDpT" target="_blank" rel="noopener">카카오톡 채널 상담</a>
+
+      <div class="branch">
+        <div class="branch-head">
+          <span class="branch-badge">송파위례센터</span>
+          <span class="branch-name">귀큰여우창작소 송파위례센터</span>
+        </div>
+        <ul class="place-info">
+          <li><span class="place-lbl">주소</span><span class="place-val">경기 성남시 수정구 위례광장로 320 아이에스센트럴타워 7층 705호</span></li>
+          <li><span class="place-lbl">전화</span><span class="place-val"><a href="tel:050714177591">0507-1417-7591</a> · <a href="tel:0317587584">031-758-7584</a></span></li>
+          <li><span class="place-lbl">영업시간</span><span class="place-val">월·수·목·금 14:30~19:30 · 토 08:30~16:00 · 일 12:00~16:00<br>매주 화요일 휴무 · 명절 당일 휴강</span></li>
+          <li><span class="place-lbl">찾아가는 길</span><span class="place-val">8호선 복정역, 장지역에서 간선버스 또는 일반버스 가능합니다.</span></li>
+        </ul>
+        <a class="btn btn-primary" href="https://naver.me/59Akztjl" target="_blank" rel="noopener noreferrer">송파위례센터 네이버 플레이스 ↗</a>
       </div>
+
+      <div class="branch">
+        <div class="branch-head">
+          <span class="branch-badge hq">본사</span>
+          <span class="branch-name">폭스아트 귀큰여우창작소</span>
+        </div>
+        <ul class="place-info">
+          <li><span class="place-lbl">상호</span><span class="place-val">(주)폭스아트이노베이션 · 대표 안우정</span></li>
+          <li><span class="place-lbl">주소</span><span class="place-val">서울시 강남구 봉은사로 317 아모제논현빌딩 2층</span></li>
+          <li><span class="place-lbl">전화</span><span class="place-val"><a href="tel:025785781">02-578-5781</a> · <a href="mailto:foxart99@daum.net">foxart99@daum.net</a></span></li>
+        </ul>
+        <a class="btn btn-ghost" href="https://naver.me/GB0tac2E" target="_blank" rel="noopener noreferrer">본사 네이버 플레이스 ↗</a>
+      </div>
+
+      <div class="branch">
+        <div class="branch-head">
+          <span class="branch-badge">하남감일센터</span>
+          <span class="branch-name">귀큰여우창작소 하남감일센터</span>
+        </div>
+        <ul class="place-info">
+          <li><span class="place-lbl">주소</span><span class="place-val">경기 하남시 감일백제로 161 월드퍼스티 504호</span></li>
+          <li><span class="place-lbl">전화</span><span class="place-val"><a href="tel:050714588075">0507-1458-8075</a></span></li>
+          <li><span class="place-lbl">영업시간</span><span class="place-val">월·화·수·목·금 11:00~20:00 · 토 10:00~18:00<br>매주 일요일 휴무</span></li>
+        </ul>
+        <a class="btn btn-primary" href="https://naver.me/FhfrTBjA" target="_blank" rel="noopener noreferrer">하남감일센터 네이버 플레이스 ↗</a>
+      </div>
+
+      <p class="place-intro">폭스아트는 미술 교육, 전시 기획, 작품 판매를 아우르는 종합 예술 플랫폼입니다.</p>
+      <a class="btn btn-kakao" href="https://pf.kakao.com/_SVDpT" target="_blank" rel="noopener">💬 카카오톡 채널 상담</a>
     </section>
 
     <p class="foot-note">귀큰여우창작소 송파위례 · 모바일 웹 안내</p>
@@ -660,18 +703,56 @@
           <span class="menu-arrow" aria-hidden="true">›</span>
         </button>
       </nav>
-      <a class="menu-item" style="margin-top:8px" href="https://naver.me/GB0tac2E" target="_blank" rel="noopener noreferrer">
+      <a class="menu-item" style="margin-top:8px" href="https://naver.me/59Akztjl" target="_blank" rel="noopener noreferrer">
         <span class="menu-ico i5" aria-hidden="true">📍</span>
-        <span class="menu-txt"><strong>오시는 길 / 네이버 플레이스</strong><small>폭스아트 귀큰여우창작소 · 새 탭에서 열림</small></span>
+        <span class="menu-txt"><strong>오시는 길 / 송파위례센터</strong><small>귀큰여우창작소 송파위례센터 · 네이버 플레이스</small></span>
         <span class="menu-arrow" aria-hidden="true">↗</span>
       </a>
-      <section class="place-card" aria-label="오시는 길 안내">
-        <ul class="place-info">
-          <li><span class="place-lbl">주소</span><span class="place-val">경기 성남시 수정구 위례광장로 320 (창곡동, 아이에스센트럴타워) 7층 705호</span></li>
-          <li><span class="place-lbl">연락처</span><span class="place-val"><a href="tel:0317587584">031-758-7584</a> (위례 아트센터) · <a href="tel:025785781">02-578-5781</a> (본사)</span></li>
-          <li><span class="place-lbl">상호</span><span class="place-val">(주)폭스아트이노베이션 · 대표 안우정</span></li>
-        </ul>
-        <p class="place-intro">폭스아트는 미술 교육, 전시 기획, 작품 판매를 아우르는 종합 예술 플랫폼입니다.</p>
+      <a class="menu-item" href="https://naver.me/FhfrTBjA" target="_blank" rel="noopener noreferrer">
+        <span class="menu-ico i5" aria-hidden="true">📍</span>
+        <span class="menu-txt"><strong>오시는 길 / 하남감일센터</strong><small>귀큰여우창작소 하남감일센터 · 네이버 플레이스</small></span>
+        <span class="menu-arrow" aria-hidden="true">↗</span>
+      </a>
+      <a class="menu-item" href="https://naver.me/GB0tac2E" target="_blank" rel="noopener noreferrer">
+        <span class="menu-ico i4" aria-hidden="true">🏢</span>
+        <span class="menu-txt"><strong>본사 / 폭스아트 귀큰여우창작소</strong><small>폭스아트 귀큰여우창작소 · 네이버 플레이스</small></span>
+        <span class="menu-arrow" aria-hidden="true">↗</span>
+      </a>
+      <section class="place-card" aria-label="오시는 길 · 지점 안내">
+        <div class="branch">
+          <div class="branch-head">
+            <span class="branch-badge">송파위례센터</span>
+            <span class="branch-name">귀큰여우창작소 송파위례센터</span>
+          </div>
+          <ul class="place-info">
+            <li><span class="place-lbl">주소</span><span class="place-val">경기 성남시 수정구 위례광장로 320 아이에스센트럴타워 7층 705호</span></li>
+            <li><span class="place-lbl">전화</span><span class="place-val"><a href="tel:050714177591">0507-1417-7591</a> · <a href="tel:0317587584">031-758-7584</a></span></li>
+            <li><span class="place-lbl">영업시간</span><span class="place-val">월·수·목·금 14:30~19:30 · 토 08:30~16:00 · 일 12:00~16:00<br>매주 화요일 휴무 · 명절 당일 휴강</span></li>
+            <li><span class="place-lbl">찾아가는 길</span><span class="place-val">8호선 복정역, 장지역에서 간선버스 또는 일반버스 가능합니다.</span></li>
+          </ul>
+        </div>
+        <div class="branch">
+          <div class="branch-head">
+            <span class="branch-badge hq">본사</span>
+            <span class="branch-name">폭스아트 귀큰여우창작소</span>
+          </div>
+          <ul class="place-info">
+            <li><span class="place-lbl">상호</span><span class="place-val">(주)폭스아트이노베이션 · 대표 안우정</span></li>
+            <li><span class="place-lbl">주소</span><span class="place-val">서울시 강남구 봉은사로 317 아모제논현빌딩 2층</span></li>
+            <li><span class="place-lbl">전화</span><span class="place-val"><a href="tel:025785781">02-578-5781</a> · <a href="mailto:foxart99@daum.net">foxart99@daum.net</a></span></li>
+          </ul>
+        </div>
+        <div class="branch">
+          <div class="branch-head">
+            <span class="branch-badge">하남감일센터</span>
+            <span class="branch-name">귀큰여우창작소 하남감일센터</span>
+          </div>
+          <ul class="place-info">
+            <li><span class="place-lbl">주소</span><span class="place-val">경기 하남시 감일백제로 161 월드퍼스티 504호</span></li>
+            <li><span class="place-lbl">전화</span><span class="place-val"><a href="tel:050714588075">0507-1458-8075</a></span></li>
+            <li><span class="place-lbl">영업시간</span><span class="place-val">월·화·수·목·금 11:00~20:00 · 토 10:00~18:00<br>매주 일요일 휴무</span></li>
+          </ul>
+        </div>
       </section>
       <button type="button" class="btn btn-kakao btn-big menu-consult" data-consult="menu">💬 상담문의 · 카카오톡 채널</button>
     </div>
@@ -798,7 +879,7 @@
     <button type="button" class="btn btn-soft" id="copyMsgBtn">상담 메시지 복사하기</button>
     <p class="sheet-copy-msg" id="copyMsgState" role="status" aria-live="polite"></p>
     <p class="sheet-note">카카오톡 채널 주소 · pf.kakao.com/_SVDpT</p>
-    <p class="sheet-note">오시는 길 · 경기 성남시 수정구 위례광장로 320 아이에스센트럴타워 7층 705호<br>연락처 031-758-7584 (위례 아트센터)</p>
+    <p class="sheet-note">오시는 길 · 귀큰여우창작소 송파위례센터<br>경기 성남시 수정구 위례광장로 320 아이에스센트럴타워 7층 705호 · 0507-1417-7591</p>
     <button type="button" class="btn btn-ghost" data-close-sheet>닫기</button>
   </div>
 </div>
