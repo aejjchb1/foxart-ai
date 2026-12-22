@@ -856,6 +856,7 @@
       li.classList.toggle('done', n < step);
       if (n === step) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current');
     });
+    if (step !== 3) quizResultEl.innerHTML = '';
     if (step === 1) renderAgeOptions();
     if (step === 2) renderInterestOptions();
     if (step === 3) renderQuizResult();
