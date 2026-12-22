@@ -334,6 +334,59 @@
   .class-actions .btn { flex: 1; }
   .empty-state { text-align: center; padding: 26px 14px; background: var(--card); border: 1px dashed var(--line); border-radius: 18px; color: var(--mute); font-size: 13px; line-height: 1.6; }
 
+
+  /* SERA poster */
+  .sera-card { align-items: flex-start; }
+  .sera-card .news-tag { background: #ffe9f0; color: #b02a5b; }
+  .sera-host { font-size: 10.5px; font-weight: 700; color: var(--accent-deep); line-height: 1.4; margin-top: 2px; }
+  .sera-more { display: inline-flex; align-items: center; gap: 3px; margin-top: 4px; font-size: 11.5px; font-weight: 800; color: var(--accent-deep); text-decoration: none; }
+  .sera-thumb {
+    position: relative; flex: 0 0 70px; width: 70px; height: 83px; padding: 0; border: 1px solid var(--line);
+    border-radius: 12px; overflow: hidden; background: #ffffff; box-shadow: var(--shadow-soft); align-self: center;
+  }
+  .sera-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+  .sera-thumb-tag {
+    position: absolute; left: 4px; bottom: 4px; font-size: 9px; font-weight: 800; color: #ffffff;
+    background: rgba(43, 37, 82, 0.78); border-radius: 999px; padding: 1px 6px;
+  }
+  .poster-box { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 10px; }
+  .poster-btn {
+    position: relative; flex: 0 0 118px; width: 118px; padding: 0; border: 1px solid var(--line);
+    border-radius: 14px; overflow: hidden; background: #ffffff; box-shadow: var(--shadow-soft);
+  }
+  .poster-btn img { display: block; width: 100%; height: auto; }
+  .poster-zoom {
+    position: absolute; right: 5px; bottom: 5px; font-size: 10px; font-weight: 800; color: #ffffff;
+    background: rgba(43, 37, 82, 0.8); border-radius: 999px; padding: 2px 7px;
+  }
+  .poster-facts { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px; }
+  .poster-facts p { font-size: 11px; color: var(--ink-soft); line-height: 1.45; }
+  .poster-facts p span {
+    display: inline-block; font-size: 10px; font-weight: 800; color: var(--accent-deep);
+    background: var(--accent-soft); border-radius: 6px; padding: 1px 5px; margin-right: 4px;
+  }
+  .poster-modal {
+    position: fixed; inset: 0; z-index: 110; display: none; align-items: center; justify-content: center;
+    background: rgba(22, 15, 52, 0.8); padding: 12px;
+  }
+  .poster-modal.open { display: flex; }
+  .poster-modal-box {
+    width: 100%; max-width: 420px; max-height: 94vh; overflow: auto; background: #ffffff;
+    border-radius: 22px; padding: 12px; display: flex; flex-direction: column; gap: 8px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.42); animation: sheetUp 0.18s ease-out;
+  }
+  .poster-modal-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; padding: 2px 2px 0; }
+  .poster-modal-kicker { font-size: 11px; font-weight: 800; color: var(--accent); }
+  .poster-modal-title { font-size: 17px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.3; }
+  .poster-close {
+    flex: 0 0 34px; width: 34px; height: 34px; border: 0; border-radius: 50%;
+    background: var(--accent-soft); color: var(--accent-deep); font-size: 15px; font-weight: 800;
+  }
+  .poster-modal-imgwrap { background: #f4f1ff; border-radius: 16px; overflow: hidden; }
+  .poster-modal-imgwrap img { display: block; width: 100%; height: auto; }
+  .poster-modal-facts { font-size: 11.5px; color: var(--mute); line-height: 1.55; padding: 0 2px; }
+  body.modal-open { overflow: hidden; }
+
   /* Fixed bottom tab bar */
   .tabbar {
     position: fixed; left: 50%; bottom: 0; transform: translateX(-50%);
@@ -427,15 +480,19 @@
         </div>
         <span class="news-arrow" aria-hidden="true">›</span>
       </a>
-      <a class="news-card" href="https://foxart.co.kr/sera-master" target="_blank" rel="noopener">
-        <span class="news-icon sera" aria-hidden="true">❄️</span>
+      <article class="news-card sera-card" data-sera-card>
         <div class="news-body">
-          <span class="news-tag sera">겨울방학 특강</span>
-          <p class="news-title">SERA 주니어 아트 마스터</p>
-          <p class="news-meta">2027년 1~2월 · 유아 6회 / 초·중·고 4회<br><strong>정가 45만 → 특가 27만 원</strong> · 선착순 12/27 마감</p>
+          <span class="news-tag sera">SERA 방학 특강</span>
+          <p class="news-title">SERA 방학 특강 · 주니어 아트 마스터</p>
+          <p class="sera-host">더중앙플러스 × 귀큰여우창작소 × SDX재단 전하진 이사장</p>
+          <p class="news-meta">2027년 1~2월 · 주 1회 · 유아 6회 90분 / 초·중·고 4회 120분<br><strong>정가 450,000원 → 론칭 특가 270,000원</strong> (40% 할인) · 12/27 마감</p>
+          <a class="sera-more" href="https://foxart.co.kr/sera-master" target="_blank" rel="noopener">특강 자세히 보기 →</a>
         </div>
-        <span class="news-arrow" aria-hidden="true">›</span>
-      </a>
+        <button type="button" class="sera-thumb" data-poster-open aria-label="SERA 방학 특강 포스터 크게 보기">
+          <img src="sera-special-poster.jpg" alt="SERA 방학 특강 주니어 아트 마스터 포스터" width="945" height="1121">
+          <span class="sera-thumb-tag">포스터</span>
+        </button>
+      </article>
       <a class="news-card" href="report.html">
         <span class="news-icon report" aria-hidden="true">📊</span>
         <div class="news-body">
@@ -606,6 +663,25 @@
   </div>
 </div>
 
+<!-- ============ SERA 포스터 크게 보기 모달 ============ -->
+<div class="poster-modal" id="posterModal" aria-hidden="true">
+  <div class="poster-modal-box" role="dialog" aria-modal="true" aria-labelledby="posterModalTitle">
+    <div class="poster-modal-head">
+      <div>
+        <p class="poster-modal-kicker">SERA 방학 특강</p>
+        <h2 class="poster-modal-title" id="posterModalTitle">주니어 아트 마스터</h2>
+      </div>
+      <button type="button" class="poster-close" data-close-poster aria-label="포스터 닫기">✕</button>
+    </div>
+    <div class="poster-modal-imgwrap">
+      <img src="sera-special-poster.jpg" alt="SERA 방학 특강 주니어 아트 마스터 포스터 — 더중앙플러스 × 귀큰여우창작소 × SDX재단 전하진 이사장" width="945" height="1121">
+    </div>
+    <p class="poster-modal-facts">모집 마감 2026년 12월 27일(일) · 운영 2027년 1~2월 · 주 1회 (유아 6회 90분 / 초·중·고 4회 120분) · 정가 450,000원 → 론칭 특가 270,000원 (40% 할인) · 선정릉점 · 송파위례점 · 하남감일점</p>
+    <a class="btn btn-primary" href="https://foxart.co.kr/sera-master" target="_blank" rel="noopener">SERA 특강 자세히 보기 →</a>
+    <button type="button" class="btn btn-ghost" data-close-poster>닫기</button>
+  </div>
+</div>
+
 <script>
 (function () {
   'use strict';
@@ -643,12 +719,20 @@
       points: ['좋아하는 소재로 드로잉', '수채화·색채 표현 연습', '완성한 작품으로 기록 남기기']
     },
     {
-      id: 'sera', name: 'SERA 주니어 아트 마스터', emoji: '✨',
+      id: 'sera', name: 'SERA 방학 특강 · 주니어 아트 마스터', emoji: '✨',
       ages: ['유아', '초등', '중고등'], fields: ['디지털·SERA'],
-      tagline: '더중앙플러스 × 귀큰여우창작소 × SDX재단 겨울방학 특강',
-      desc: '인문·예술 주제로 스케치·회화·입체 조형을 거쳐 작품 발표까지 완성하는 겨울방학 특강이에요.',
-      points: ['2027년 1~2월 · 주 1회 90~120분', '유아 6회 / 초·중·고 4회', '선정릉 · 송파위례 · 하남감일'],
-      note: '정가 450,000원 → 론칭 특가 270,000원 (40% 할인) · 선착순 100명 (12월 27일 마감)',
+      tagline: '더중앙플러스 × 귀큰여우창작소 × SDX재단 전하진 이사장',
+      desc: '프랑스식 스토리 아트 교육에 귀큰여우창작소의 SERA 창작·성장 모델을 결합한 겨울방학 특강이에요. 인문·예술 주제로 생각을 스케치하고, 입체 조형과 회화로 표현해요.',
+      poster: true,
+      posterFacts: [
+        ['모집 마감', '2026년 12월 27일(일)까지'],
+        ['운영 기간', '2027년 1~2월 · 주 1회'],
+        ['수업 횟수', '유아 6회 90분 / 초·중·고 4회 120분'],
+        ['모집 대상', '유아 · 초 · 중 · 고등학생 (연령별 5~8명 소수 분반)'],
+        ['진행 장소', '선정릉점 · 송파위례점 · 하남감일점']
+      ],
+      points: [],
+      note: '정가 450,000원 → 론칭 특별가 270,000원 (40% 할인)',
       link: { href: 'https://foxart.co.kr/sera-master', label: 'SERA 특강 자세히 보기' }
     }
   ];
@@ -766,7 +850,7 @@
         '<li><strong>센터 겨울방학</strong> 2026.12.30 ~ 2027.1.1 (보강 미진행)</li>' +
         '<li><strong>보강 예약</strong> 수업 1일 전까지 예약 필수</li>' +
       '</ul>' +
-      '<a class="link-card" href="https://foxart.co.kr/sera-master" target="_blank" rel="noopener"><strong>SERA 주니어 아트 마스터 겨울방학 특강</strong><span>2027년 1~2월 · 유아 6회 / 초·중·고 4회 · 12월 27일 마감</span><span class="link-go">특강 자세히 보기 →</span></a>'
+      '<a class="link-card" href="https://foxart.co.kr/sera-master" target="_blank" rel="noopener"><strong>SERA 방학 특강 · 주니어 아트 마스터</strong><span>더중앙플러스 × 귀큰여우창작소 × SDX재단 전하진 이사장 · 2027년 1~2월 · 유아 6회 90분 / 초·중·고 4회 120분 · 12월 27일 마감</span><span class="link-go">특강 자세히 보기 →</span></a>'
   };
 
   var menuHome = document.getElementById('menuHome');
@@ -898,6 +982,20 @@
       var tags = c.ages.map(function (a) { return '<span class="tag tag-age">' + a + '</span>'; }).join('') +
         c.fields.map(function (f) { return '<span class="tag tag-field">' + f + '</span>'; }).join('');
       var points = c.points.map(function (x) { return '<li>' + x + '</li>'; }).join('');
+      var pointsHtml = points ? '<ul class="class-points">' + points + '</ul>' : '';
+      var posterHtml = '';
+      if (c.poster) {
+        var facts = (c.posterFacts || []).map(function (f) {
+          return '<p><span>' + f[0] + '</span>' + f[1] + '</p>';
+        }).join('');
+        posterHtml = '<div class="poster-box">' +
+          '<button type="button" class="poster-btn" data-poster-open aria-label="SERA 방학 특강 포스터 크게 보기">' +
+            '<img src="sera-special-poster.jpg" alt="SERA 방학 특강 주니어 아트 마스터 포스터" width="945" height="1121" loading="lazy">' +
+            '<span class="poster-zoom">🔍 크게 보기</span>' +
+          '</button>' +
+          '<div class="poster-facts">' + facts + '</div>' +
+        '</div>';
+      }
       var note = c.note ? '<p class="class-note">' + c.note + '</p>' : '';
       var linkBtn = c.link ? '<a class="btn btn-primary" href="' + c.link.href + '" target="_blank" rel="noopener">' + c.link.label + '</a>' : '';
       var consultBtn = '<button type="button" class="btn btn-soft" data-consult="class" data-class-name="' + c.name + '">상담 문의</button>';
@@ -906,7 +1004,8 @@
         '<div><h3 class="class-name">' + c.name + '</h3><p class="class-tagline">' + c.tagline + '</p></div></div>' +
         '<p class="class-desc">' + c.desc + '</p>' +
         '<div class="class-tags">' + tags + '</div>' +
-        '<ul class="class-points">' + points + '</ul>' +
+        posterHtml +
+        pointsHtml +
         note +
         '<div class="class-actions">' + linkBtn + consultBtn + '</div>' +
       '</article>';
@@ -1045,13 +1144,36 @@
       return;
     }
 
+    if (el.closest('[data-poster-open]')) { openPoster(); return; }
+    if (el.closest('[data-close-poster]')) { closePoster(); return; }
+    if (el === posterModal) { closePoster(); return; }
+
     if (el.closest('[data-close-sheet]')) { closeSheet(); return; }
     if (el === sheet) { closeSheet(); return; }
   });
 
   document.getElementById('copyMsgBtn').addEventListener('click', copyConsultMessage);
+
+  /* =========================================================
+     SERA 포스터 크게 보기 모달
+     ========================================================= */
+  var posterModal = document.getElementById('posterModal');
+  function openPoster() {
+    posterModal.classList.add('open');
+    posterModal.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('modal-open');
+    var closeBtn = posterModal.querySelector('[data-close-poster]');
+    if (closeBtn) { try { closeBtn.focus(); } catch (e) {} }
+  }
+  function closePoster() {
+    posterModal.classList.remove('open');
+    posterModal.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('modal-open');
+  }
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && sheet.classList.contains('open')) closeSheet();
+    if (e.key !== 'Escape') return;
+    if (posterModal.classList.contains('open')) { closePoster(); return; }
+    if (sheet.classList.contains('open')) closeSheet();
   });
 
   /* =========================================================
