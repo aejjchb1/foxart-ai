@@ -3,11 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="light only">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="googlebot" content="noindex, nofollow">
 <title>송다인 분기 성장 리포트 · 귀큰여우창작소</title>
 <style>
   :root {
+    color-scheme: light;
     --bg: #eef4fa;
     --surface: #ffffff;
     --surface-soft: #f5f8fc;
@@ -30,22 +32,6 @@
     --radius-pill: 999px;
   }
 
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #0f172a;
-      --surface: #1a2438;
-      --surface-soft: #22304a;
-      --ink: #f1f5f9;
-      --ink-muted: #9eb0c7;
-      --line: #2d3e58;
-      --header-bg: #1c3f60;
-      --header-ink: #e6f4ff;
-      --tab-bg: #1f3954;
-      --tab-active-bg: #3b82f6;
-      --tab-active-ink: #ffffff;
-      --shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
-    }
-  }
 
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body {
@@ -122,21 +108,25 @@
     font-size: 12px; font-weight: 700; padding: 3px 9px;
     border-radius: var(--radius-pill); background: #ede9fe; color: #6d28d9;
   }
-  @media (prefers-color-scheme: dark) {
-    .profile-badge { background: #3b2a66; color: #ddd6fe; }
-  }
   .profile-meta {
     font-size: 13px; color: var(--ink-muted); margin-top: 4px;
   }
   .stat-row {
-    display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) max-content; gap: 8px;
     margin-top: 12px;
   }
   .stat-chip {
-    background: var(--surface-soft); border-radius: 12px; padding: 8px 10px;
-    text-align: center; border: 1px solid var(--line);
+    background: var(--surface-soft); border-radius: 12px; padding: 8px 6px;
+    text-align: center; border: 1px solid var(--line); min-width: 0;
   }
-  .stat-val { font-size: 15px; font-weight: 800; color: var(--ink); }
+  .stat-val {
+    font-size: 13.5px; font-weight: 800; color: var(--ink);
+    white-space: nowrap; letter-spacing: -0.02em;
+  }
+  @media (max-width: 350px) {
+    .stat-chip { padding: 8px 3px; }
+    .stat-val { font-size: 11.5px; }
+  }
   .stat-lbl { font-size: 11px; color: var(--ink-muted); margin-top: 1px; }
 
   /* Section Card */
@@ -177,18 +167,16 @@
   }
   .art-cap { padding: 9px 10px 10px; }
   .art-date { font-size: 11px; font-weight: 700; color: var(--blue); }
-  .art-name { font-size: 12.5px; font-weight: 700; margin-top: 2px; line-height: 1.3; }
+  .art-name {
+    font-size: 12.5px; font-weight: 700; margin-top: 2px; line-height: 1.3;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+    overflow: hidden; min-height: 2.6em; word-break: keep-all;
+  }
 
   /* Story Highlights */
   .highlight-box {
     background: linear-gradient(135deg, #f0f9ff 0%, #f5f3ff 100%);
     border: 1px solid #ddd6fe; border-radius: 16px; padding: 14px 16px;
-  }
-  @media (prefers-color-scheme: dark) {
-    .highlight-box {
-      background: linear-gradient(135deg, #1b2f48 0%, #2a2444 100%);
-      border-color: #4c3d7a;
-    }
   }
   .quote-text {
     font-size: 14px; font-weight: 700; color: var(--ink);
@@ -286,9 +274,6 @@
     background: #dcfce7; color: #166534;
     border: 1px solid #bbf7d0;
   }
-  @media (prefers-color-scheme: dark) {
-    .date-chip { background: #14532d; color: #bbf7d0; border-color: #166534; }
-  }
   .info-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
   .info-box {
     background: var(--surface-soft); border-radius: 14px; padding: 12px 14px;
@@ -302,12 +287,6 @@
     background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
     border: 1px solid #fcd34d; border-radius: 16px; padding: 15px 16px;
     display: flex; gap: 12px; align-items: flex-start;
-  }
-  @media (prefers-color-scheme: dark) {
-    .award-card {
-      background: linear-gradient(135deg, #3b2f13 0%, #4a3711 100%);
-      border-color: #a16207;
-    }
   }
   .award-icon { font-size: 28px; line-height: 1; }
   .award-title { font-size: 14.5px; font-weight: 800; margin: 0 0 3px; }
@@ -324,9 +303,6 @@
   .sticker-btn.earned {
     border-style: solid; border-color: var(--amber);
     background: #fffbeb; box-shadow: 0 3px 10px rgba(245,158,11,0.16);
-  }
-  @media (prefers-color-scheme: dark) {
-    .sticker-btn.earned { background: #3b2f13; }
   }
   .sticker-emoji { font-size: 24px; display: block; margin-bottom: 4px; }
   .sticker-label { font-size: 12px; font-weight: 700; display: block; }
