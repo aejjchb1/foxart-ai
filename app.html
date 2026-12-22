@@ -909,6 +909,10 @@
         <span class="filter-label">분야</span>
         <div class="chips" id="fieldChips">
           <button type="button" class="chip active" data-field-chip="전체" aria-pressed="true">전체</button>
+          <button type="button" class="chip" data-field-chip="기초 드로잉" aria-pressed="false">기초 드로잉</button>
+          <button type="button" class="chip" data-field-chip="스토리" aria-pressed="false">스토리</button>
+          <button type="button" class="chip" data-field-chip="조형 예술" aria-pressed="false">조형 예술</button>
+          <button type="button" class="chip" data-field-chip="캔버스" aria-pressed="false">캔버스</button>
           <button type="button" class="chip" data-field-chip="기초미술" aria-pressed="false">기초미술</button>
           <button type="button" class="chip" data-field-chip="드로잉" aria-pressed="false">드로잉</button>
           <button type="button" class="chip" data-field-chip="개인전" aria-pressed="false">개인전</button>
@@ -1020,14 +1024,14 @@
   var PROGRAMS = [
     {
       id: 'creative', name: '창의·표현반', emoji: '🦊',
-      ages: ['유아', '초등'], fields: ['기초미술', '드로잉'],
+      ages: ['유아', '초등'], fields: ['기초 드로잉', '스토리', '조형 예술'],
       tagline: '상상과 이야기를 그림으로 마음껏 펼치는 반',
       desc: '상상 속 이야기를 자유롭게 그림으로 풀어내며 색과 재료를 탐색해요.',
       points: ['이야기·캐릭터 상상 그리기', '색과 재료 자유 탐색', '내 그림 소개하고 나누기']
     },
     {
-      id: 'basic', name: '기초 드로잉·수채화반', emoji: '🎨',
-      ages: ['초등', '중고등'], fields: ['기초미술', '드로잉'],
+      id: 'basic', name: '기초 드로잉·캔버스', emoji: '🎨',
+      ages: ['초등', '중고등'], fields: ['기초 드로잉', '캔버스'],
       tagline: '관찰과 소묘, 수채화의 기본기를 차근차근 쌓는 반',
       desc: '사물을 관찰하며 소묘의 기본기를 다지고, 수채화의 물·색 조절을 익혀요.',
       points: ['사물 관찰 소묘', '수채화 물·색 조절', '빛과 그림자로 입체감 표현']
@@ -1098,7 +1102,7 @@
   };
   var CLASS_LINE = {
     creative: '색과 재료를 자유롭게 탐색하며 생각을 그림으로 펼치는 창의·표현반을 추천해요.',
-    basic: '관찰과 소묘, 수채화의 기본기를 차근차근 쌓는 기초 드로잉·수채화반을 추천해요.',
+    basic: '관찰과 소묘, 수채화의 기본기를 차근차근 쌓는 기초 드로잉·캔버스를 추천해요.',
     portfolio: '기획부터 완성까지 작품을 밀도 있게 준비하는 전공·포트폴리오반을 추천해요.',
     adult: '좋아하는 주제를 편안하게 이어 가며 드로잉과 색채를 즐기는 성인 취미미술반을 추천해요.'
   };
@@ -1238,7 +1242,7 @@
       '<p class="detail-text">연령과 목표에 맞춰 네 가지 수업을 운영해요. 겨울방학에는 SERA 주니어 아트 마스터 특강도 열려요.</p>' +
       '<ul class="detail-list">' +
         '<li><strong>창의·표현반</strong> — 상상과 이야기를 마음껏 그림으로 펼쳐요 (유아·초등)</li>' +
-        '<li><strong>기초 드로잉·수채화반</strong> — 관찰과 소묘, 수채화 기본기를 차근차근 (초등·중고등)</li>' +
+        '<li><strong>기초 드로잉·캔버스</strong> — 관찰과 소묘, 수채화 기본기를 차근차근 (초등·중고등)</li>' +
         '<li><strong>전공·포트폴리오반</strong> — 진로·전공에 맞춘 작품과 포트폴리오 준비 (중고등·성인)</li>' +
         '<li><strong>성인 취미미술반</strong> — 그리고 싶은 주제를 편안하게 즐기기 (성인)</li>' +
       '</ul>' +
