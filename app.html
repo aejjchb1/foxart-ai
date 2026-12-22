@@ -911,9 +911,10 @@
           <button type="button" class="chip active" data-field-chip="전체" aria-pressed="true">전체</button>
           <button type="button" class="chip" data-field-chip="기초미술" aria-pressed="false">기초미술</button>
           <button type="button" class="chip" data-field-chip="드로잉" aria-pressed="false">드로잉</button>
-          <button type="button" class="chip" data-field-chip="수채화" aria-pressed="false">수채화</button>
+          <button type="button" class="chip" data-field-chip="개인전" aria-pressed="false">개인전</button>
           <button type="button" class="chip" data-field-chip="포트폴리오" aria-pressed="false">포트폴리오</button>
-          <button type="button" class="chip" data-field-chip="디지털·SERA" aria-pressed="false">디지털·SERA</button>
+          <button type="button" class="chip" data-field-chip="디지털" aria-pressed="false">디지털</button>
+          <button type="button" class="chip" data-field-chip="SERA" aria-pressed="false">SERA</button>
         </div>
       </div>
     </div>
@@ -1026,28 +1027,28 @@
     },
     {
       id: 'basic', name: '기초 드로잉·수채화반', emoji: '🎨',
-      ages: ['초등', '중고등'], fields: ['기초미술', '드로잉', '수채화'],
+      ages: ['초등', '중고등'], fields: ['기초미술', '드로잉'],
       tagline: '관찰과 소묘, 수채화의 기본기를 차근차근 쌓는 반',
       desc: '사물을 관찰하며 소묘의 기본기를 다지고, 수채화의 물·색 조절을 익혀요.',
       points: ['사물 관찰 소묘', '수채화 물·색 조절', '빛과 그림자로 입체감 표현']
     },
     {
       id: 'portfolio', name: '전공·포트폴리오반', emoji: '🎓',
-      ages: ['중고등', '성인'], fields: ['드로잉', '수채화', '포트폴리오'],
+      ages: ['중고등', '성인'], fields: ['드로잉', '포트폴리오'],
       tagline: '진로와 전공에 맞춰 포트폴리오를 완성도 있게 준비하는 반',
       desc: '진로와 전공에 맞춰 개인 작품과 포트폴리오를 밀도 있게 완성해요.',
       points: ['인물·정물 집중 소묘', '개인 작품 기획하고 완성', '작품 설명·포트폴리오 정리']
     },
     {
       id: 'adult', name: '성인 취미미술반', emoji: '☕',
-      ages: ['성인'], fields: ['기초미술', '드로잉', '수채화'],
+      ages: ['성인'], fields: ['기초미술', '드로잉'],
       tagline: '그리고 싶은 주제를 편안하게 즐기는 반',
       desc: '그리고 싶은 주제를 편안하게 즐기며 드로잉과 색채 표현을 배워요.',
       points: ['좋아하는 소재로 드로잉', '수채화·색채 표현 연습', '완성한 작품으로 기록 남기기']
     },
     {
       id: 'sera', name: 'SERA 방학 특강 · 주니어 아트 마스터', emoji: '✨',
-      ages: ['유아', '초등', '중고등'], fields: ['디지털·SERA'],
+      ages: ['유아', '초등', '중고등'], fields: ['SERA'],
       tagline: '더중앙플러스 × 귀큰여우창작소 × SDX재단 전하진 이사장',
       desc: '프랑스식 스토리 아트 교육에 귀큰여우창작소의 SERA 창작·성장 모델을 결합한 겨울방학 특강이에요. 인문·예술 주제로 생각을 스케치하고, 입체 조형과 회화로 표현해요.',
       poster: true,
@@ -1381,7 +1382,13 @@
     });
     classCountEl.textContent = '조건에 맞는 수업 ' + list.length + '개';
     if (!list.length) {
-      classListEl.innerHTML = '<div class="empty-state">조건에 맞는 수업이 없어요.<br>다른 조건을 눌러 보시거나 상담으로 문의해 주세요.</div>';
+      if (fieldFilter === '디지털') {
+        classListEl.innerHTML = '<div class="empty-state">디지털 분야 수업은 아직 준비 중이에요.<br>다른 분야를 눌러 보시거나 상담으로 문의해 주세요.</div>';
+      } else if (fieldFilter === '개인전') {
+        classListEl.innerHTML = '<div class="empty-state">개인전 분야 수업은 아직 준비 중이에요.<br>다른 분야를 눌러 보시거나 상담으로 문의해 주세요.</div>';
+      } else {
+        classListEl.innerHTML = '<div class="empty-state">조건에 맞는 수업이 없어요.<br>다른 조건을 눌러 보시거나 상담으로 문의해 주세요.</div>';
+      }
       return;
     }
     classListEl.innerHTML = list.map(function (c) {
