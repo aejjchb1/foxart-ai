@@ -1,0 +1,1200 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="light only">
+<meta name="theme-color" content="#8ccbf2">
+<title>귀큰여우창작소 분기 성장 리포트</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700;800&display=swap">
+<style>
+  /*
+    Look concept:
+    Three possibilities considered:
+    1) A sunlit ceramic paint-mixing tray on a wooden studio desk (warm terracotta/cream/cerulean spots)
+    2) A crisp children's exhibition report booklet in bright sky-blue, coral, and emerald (clear, parent-friendly, instant glanceability)
+    3) A dark gallery wall with lit plaques (dramatic, too heavy for everyday monthly parent check-ins)
+
+    Chosen: Bright Studio Report Booklet — inspired by the parent-loved sky-blue monthly report format,
+    blended with 귀큰여우창작소's playful art palette (sky header, crisp white cards on soft studio mist ground,
+    coral/emerald/blue/violet pigment pills, Jua titles + Pretendard body).
+  */
+  :root {
+    color-scheme: light;
+    --bg: #eef4fa;
+    --surface: #ffffff;
+    --surface-soft: #f5f8fc;
+    --ink: #1e293b;
+    --ink-muted: #5b6b7f;
+    --line: #dbe4ee;
+    --header-bg: #8ccbf2;
+    --header-ink: #0f2c44;
+    --tab-bg: #9fd2f4;
+    --tab-active-bg: #2f80ed;
+    --tab-active-ink: #ffffff;
+    --coral: #ff6b5b;
+    --emerald: #28b87e;
+    --blue: #3b82f6;
+    --violet: #8b5cf6;
+    --amber: #f59e0b;
+    --ring-track: #e6ecf2;
+    --shadow: 0 4px 16px rgba(15, 44, 68, 0.06);
+    --radius-lg: 20px;
+    --radius-md: 14px;
+    --radius-pill: 999px;
+  }
+
+  
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Pretendard", "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    line-height: 1.5;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+    overflow-x: hidden;
+  }
+
+  button, input, textarea, select {
+    font: inherit;
+    color: inherit;
+  }
+
+  .app-shell {
+    max-width: 960px;
+    margin: 0 auto;
+    padding-bottom: calc(36px + env(safe-area-inset-bottom));
+    min-width: 0;
+  }
+
+  /* Header */
+  .report-header {
+    background: var(--header-bg);
+    color: var(--header-ink);
+    padding: 16px 16px 14px;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    box-shadow: 0 2px 10px rgba(15, 44, 68, 0.08);
+  }
+  .report-header-inner {
+    max-width: 960px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .report-title {
+    margin: 0;
+    font-family: "Jua", "Pretendard", sans-serif;
+    font-size: clamp(17px, 4.8vw, 20px);
+    letter-spacing: -0.01em;
+    flex: 1;
+    text-align: center;
+    white-space: nowrap;
+  }
+  .header-btn {
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 12px;
+    border-radius: var(--radius-pill);
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    background: rgba(255, 255, 255, 0.35);
+    color: var(--header-ink);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    white-space: nowrap;
+    transition: transform 0.12s ease, background 0.15s ease;
+  }
+  .header-btn:active {
+    transform: scale(0.96);
+    background: rgba(255, 255, 255, 0.55);
+  }
+    .header-spacer {
+    width: 68px;
+  }
+
+  /* Profile Card */
+  .profile-wrap {
+    padding: 14px 14px 10px;
+    min-width: 0;
+  }
+  .profile-card {
+    background: var(--surface);
+    border-radius: var(--radius-lg);
+    padding: 16px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .avatar-box {
+    width: 84px;
+    height: 84px;
+    min-width: 84px;
+    border-radius: 18px;
+    border: 2px solid #d6e4f2;
+    background: linear-gradient(180deg, #f0f7ff 0%, #e4f0fb 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+    .profile-info {
+    flex: 1;
+    min-width: 0;
+  }
+  .student-name-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 4px;
+  }
+  .student-name {
+    font-family: "Jua", "Pretendard", sans-serif;
+    font-size: 21px;
+    margin: 0;
+  }
+  .sample-tag {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: var(--radius-pill);
+    background: #fff3cd;
+    color: #7a5200;
+  }
+    .profile-meta {
+    margin: 2px 0;
+    font-size: 14px;
+    color: var(--ink-muted);
+  }
+  .profile-meta strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  /* Horizontal Tabs */
+  .tabs-outer {
+    padding: 0 10px 14px;
+    min-width: 0;
+  }
+  .tabs-strip {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding: 4px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .tabs-strip::-webkit-scrollbar {
+    display: none;
+  }
+  .tab-btn {
+    flex: 0 0 auto;
+    min-height: 44px;
+    padding: 0 16px;
+    border: none;
+    border-radius: 10px;
+    background: var(--tab-bg);
+    color: var(--header-ink);
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: transform 0.12s ease, background 0.15s ease, color 0.15s ease;
+  }
+  .tab-btn:active {
+    transform: scale(0.96);
+  }
+  .tab-btn.active {
+    background: var(--tab-active-bg);
+    color: var(--tab-active-ink);
+    box-shadow: 0 4px 10px rgba(47, 128, 237, 0.25);
+  }
+
+  /* Section heading */
+  .section-head {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin: 4px 16px 14px;
+  }
+  .section-head h2 {
+    margin: 0;
+    font-family: "Jua", "Pretendard", sans-serif;
+    font-size: 19px;
+    color: var(--ink);
+  }
+
+  /* Panel */
+  .tab-panel {
+    display: none;
+    padding: 0 14px;
+    min-width: 0;
+  }
+  .tab-panel.active {
+    display: block;
+    animation: fadeUp 0.22s ease;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Wide grid */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 18px;
+    min-width: 0;
+  }
+  @media (min-width: 720px) {
+    .cards-grid.two-col {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  /* Subject Progress Card (Kumon-inspired pill + donut + list) */
+  .subject-card-wrap {
+    position: relative;
+    padding-top: 14px;
+    min-width: 0;
+  }
+  .subject-pill {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    min-width: 118px;
+    padding: 6px 18px;
+    border-radius: var(--radius-pill);
+    color: #fff;
+    font-family: "Jua", "Pretendard", sans-serif;
+    font-size: 16px;
+    text-align: center;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
+    z-index: 2;
+    white-space: nowrap;
+  }
+  .subject-card {
+    background: var(--surface);
+    border-radius: var(--radius-lg);
+    padding: 28px 16px 18px;
+    box-shadow: var(--shadow);
+    border: 1.5px solid var(--line);
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-width: 0;
+  }
+  .subject-card.coral { border-color: rgba(255, 107, 91, 0.35); }
+  .subject-card.emerald { border-color: rgba(40, 184, 126, 0.35); }
+  .subject-card.blue { border-color: rgba(59, 130, 246, 0.35); }
+  .subject-card.violet { border-color: rgba(139, 92, 246, 0.35); }
+
+  .donut-wrap {
+    width: 112px;
+    height: 112px;
+    min-width: 112px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .donut-svg {
+    width: 112px;
+    height: 112px;
+    transform: rotate(-90deg);
+  }
+  .donut-track {
+    fill: none;
+    stroke: var(--ring-track);
+    stroke-width: 14;
+  }
+  .donut-fill {
+    fill: none;
+    stroke-width: 14;
+    stroke-linecap: butt;
+    transition: stroke-dashoffset 0.55s ease;
+  }
+  .donut-label {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: "Barlow Condensed", "Pretendard", sans-serif;
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+
+  .lesson-col {
+    flex: 1;
+    min-width: 0;
+  }
+  .lesson-head {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--ink);
+    padding-bottom: 6px;
+    border-bottom: 1.5px solid var(--line);
+    margin-bottom: 6px;
+  }
+  .lesson-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .lesson-item {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    padding: 7px 2px;
+    border-bottom: 1px dashed var(--line);
+    font-size: 14px;
+  }
+  .lesson-item:last-child {
+    border-bottom: none;
+  }
+  .lesson-code {
+    font-family: "JetBrains Mono", "Pretendard", monospace;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink-muted);
+    white-space: nowrap;
+  }
+  .lesson-name {
+    color: var(--ink);
+    word-break: keep-all;
+  }
+
+  /* Artwork Analysis Cards */
+  .analysis-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: 18px;
+    box-shadow: var(--shadow);
+  }
+  .analysis-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+  }
+  .analysis-title {
+    margin: 0;
+    font-family: "Jua", "Pretendard", sans-serif;
+    font-size: 18px;
+  }
+  .analysis-date {
+    font-size: 13px;
+    color: var(--ink-muted);
+  }
+  .sera-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+  .sera-tag {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: var(--radius-pill);
+    background: var(--surface-soft);
+    color: var(--ink);
+    border: 1px solid var(--line);
+  }
+  .analysis-row {
+    background: var(--surface-soft);
+    border-radius: var(--radius-md);
+    padding: 12px 14px;
+    margin-top: 8px;
+  }
+  .analysis-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--tab-active-bg);
+    margin-bottom: 4px;
+  }
+  .analysis-text {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.55;
+    word-break: keep-all;
+  }
+
+  /* Growth Comparison Bars */
+  .panel-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: 18px;
+    box-shadow: var(--shadow);
+    margin-bottom: 14px;
+  }
+  .legend-row {
+    display: flex;
+    gap: 14px;
+    justify-content: flex-end;
+    font-size: 12px;
+    color: var(--ink-muted);
+    margin-bottom: 12px;
+  }
+  .legend-dot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    margin-right: 4px;
+    vertical-align: middle;
+  }
+  .bar-group {
+    margin-bottom: 16px;
+  }
+  .bar-group:last-child {
+    margin-bottom: 0;
+  }
+  .bar-label-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .bar-track {
+    height: 12px;
+    border-radius: var(--radius-pill);
+    background: var(--ring-track);
+    overflow: hidden;
+    margin-bottom: 4px;
+  }
+  .bar-fill {
+    height: 100%;
+    border-radius: var(--radius-pill);
+    transition: width 0.5s ease;
+  }
+  .bar-fill.prev {
+    background: #94a3b8;
+  }
+  .bar-fill.curr {
+    background: var(--blue);
+  }
+  .bar-note {
+    font-size: 12px;
+    color: var(--ink-muted);
+    margin-top: 4px;
+  }
+
+  /* Attendance */
+  .att-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .stat-tile {
+    background: var(--surface-soft);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    padding: 12px 8px;
+    text-align: center;
+  }
+  .stat-num {
+    font-family: "Jua", "Pretendard", sans-serif;
+    font-size: 24px;
+    line-height: 1.1;
+  }
+  .stat-lbl {
+    font-size: 12px;
+    color: var(--ink-muted);
+    margin-top: 4px;
+  }
+  .att-log-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 14px;
+  }
+  .att-log-item:last-child {
+    border-bottom: none;
+  }
+  .att-badge {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: var(--radius-pill);
+    white-space: nowrap;
+  }
+  .att-badge.present { background: #dcfce7; color: #166534; }
+  .att-badge.makeup { background: #dbeafe; color: #1e40af; }
+  .att-badge.planned { background: #f1f5f9; color: #475569; }
+  
+  /* Award / Certificate */
+  .certificate-card {
+    background: linear-gradient(160deg, #fffdf6 0%, #fff7e0 100%);
+    color: #3d2c0a;
+    border: 3px double #d4a64a;
+    border-radius: 22px;
+    padding: 26px 20px;
+    text-align: center;
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .cert-kicker {
+    font-size: 13px;
+    font-weight: 700;
+    color: #9c721f;
+    margin-bottom: 6px;
+  }
+  .cert-title {
+    margin: 0 0 12px;
+    font-family: "Jua", "Pretendard", sans-serif;
+    font-size: 28px;
+    color: #5c3d00;
+  }
+  .cert-body {
+    margin: 0 auto 16px;
+    max-width: 440px;
+    font-size: 15px;
+    line-height: 1.65;
+    word-break: keep-all;
+  }
+  .cert-sign {
+    font-size: 13px;
+    font-weight: 700;
+    color: #7c5911;
+  }
+
+  .badges-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .badge-btn {
+    border: 1.5px solid var(--line);
+    border-radius: var(--radius-md);
+    background: var(--surface);
+    padding: 14px 12px;
+    text-align: center;
+    cursor: pointer;
+    min-height: 88px;
+    transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+  }
+  .badge-btn:active {
+    transform: scale(0.97);
+  }
+  .badge-btn.earned {
+    border-color: var(--amber);
+    background: rgba(245, 158, 11, 0.1);
+  }
+  .badge-title {
+    font-family: "Jua", "Pretendard", sans-serif;
+    font-size: 16px;
+    margin-bottom: 4px;
+  }
+  .badge-desc {
+    font-size: 12px;
+    color: var(--ink-muted);
+  }
+
+  /* Vision / Next Month */
+  .comment-box {
+    background: var(--surface-soft);
+    border-radius: var(--radius-md);
+    padding: 14px;
+    font-size: 15px;
+    line-height: 1.65;
+    white-space: pre-wrap;
+    word-break: keep-all;
+    border: 1px solid var(--line);
+  }
+  .cta-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 48px;
+    margin-top: 14px;
+    border-radius: var(--radius-md);
+    background: var(--tab-active-bg);
+    color: #fff;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 15px;
+    box-shadow: 0 4px 12px rgba(47, 128, 237, 0.25);
+  }
+  .cta-link:active {
+    transform: scale(0.98);
+  }
+
+  /* Edit Modal */
+  .modal-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.52);
+    z-index: 50;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 12px;
+  }
+  .modal-backdrop.open {
+    display: flex;
+  }
+  .modal-sheet {
+    width: 100%;
+    max-width: 540px;
+    max-height: 86vh;
+    overflow-y: auto;
+    background: var(--surface);
+    border-radius: 22px;
+    padding: 20px 18px calc(20px + env(safe-area-inset-bottom));
+    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.28);
+  }
+  .modal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+  }
+  .modal-head h3 {
+    margin: 0;
+    font-family: "Jua", "Pretendard", sans-serif;
+    font-size: 20px;
+  }
+  .field {
+    margin-bottom: 12px;
+  }
+  .field label {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink-muted);
+    margin-bottom: 4px;
+  }
+  .field input, .field textarea {
+    width: 100%;
+    padding: 11px 12px;
+    border-radius: 12px;
+    border: 1.5px solid var(--line);
+    background: var(--surface-soft);
+    font-size: 15px;
+  }
+  .field textarea {
+    min-height: 88px;
+    resize: vertical;
+  }
+  .modal-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 14px;
+  }
+  .btn-secondary, .btn-primary {
+    flex: 1;
+    min-height: 46px;
+    border-radius: 12px;
+    border: none;
+    font-weight: 700;
+    font-size: 15px;
+    cursor: pointer;
+  }
+  .btn-secondary {
+    background: var(--surface-soft);
+    color: var(--ink);
+    border: 1px solid var(--line);
+  }
+  .btn-primary {
+    background: var(--tab-active-bg);
+    color: #fff;
+  }
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(20px + env(safe-area-inset-bottom));
+    transform: translateX(-50%) translateY(20px);
+    background: #1e293b;
+    color: #fff;
+    padding: 10px 16px;
+    border-radius: var(--radius-pill);
+    font-size: 13px;
+    font-weight: 600;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    z-index: 60;
+  }
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  /* Bottom home link */
+  .home-return {
+    padding: 6px 14px 0;
+    display: flex;
+    justify-content: center;
+  }
+  .home-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 46px;
+    padding: 0 22px;
+    border-radius: var(--radius-pill);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    color: var(--ink);
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: var(--shadow);
+    transition: transform 0.12s ease, background 0.15s ease;
+  }
+  .home-link:active {
+    transform: scale(0.97);
+    background: var(--surface-soft);
+  }
+
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <header class="report-header">
+    <div class="report-header-inner">
+      <h1 class="report-title">귀큰여우창작소 분기 성장 리포트</h1>
+    </div>
+  </header>
+
+  <section class="profile-wrap">
+    <div class="profile-card">
+      <div class="avatar-box" aria-hidden="true">
+        <svg width="72" height="72" viewBox="0 0 100 100" fill="none">
+          <!-- Cute little artist fox character -->
+          <path d="M22 40 L16 14 L39 28 Z" fill="#F99B62"/>
+          <path d="M24 34 L21 20 L34 29 Z" fill="#FFE1CC"/>
+          <path d="M78 40 L84 14 L61 28 Z" fill="#F99B62"/>
+          <path d="M76 34 L79 20 L66 29 Z" fill="#FFE1CC"/>
+          <ellipse cx="50" cy="54" rx="30" ry="25" fill="#F99B62"/>
+          <path d="M22 57 C28 66 38 72 50 72 C62 72 72 66 78 57 C74 71 63 79 50 79 C37 79 26 71 22 57 Z" fill="#FFF8F1"/>
+          <circle cx="38" cy="51" r="4" fill="#2B2118"/>
+          <circle cx="62" cy="51" r="4" fill="#2B2118"/>
+          <circle cx="39.5" cy="49.5" r="1.4" fill="#FFFFFF"/>
+          <circle cx="63.5" cy="49.5" r="1.4" fill="#FFFFFF"/>
+          <ellipse cx="50" cy="59" rx="4.5" ry="3.2" fill="#2B2118"/>
+          <path d="M44 65 Q50 70 56 65" stroke="#2B2118" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+          <circle cx="29" cy="58" r="4.5" fill="#FFB3A7" opacity="0.7"/>
+          <circle cx="71" cy="58" r="4.5" fill="#FFB3A7" opacity="0.7"/>
+          <!-- Beret -->
+          <ellipse cx="52" cy="28" rx="22" ry="9" transform="rotate(-8 52 28)" fill="#2F80ED"/>
+          <rect x="49" y="16" width="5" height="6" rx="2.5" fill="#2F80ED"/>
+        </svg>
+      </div>
+      <div class="profile-info">
+        <div class="student-name-row">
+          <h2 class="student-name" id="displayStudentName">김하율 원생</h2>
+          <span class="sample-tag" id="sampleTag">예시 화면</span>
+        </div>
+        <p class="profile-meta">연령·학년 : <strong id="displayGrade">9세 (초2)</strong></p>
+        <p class="profile-meta">분석 기간 : <strong id="displayPeriod">2026.12.01 - 2026.12.31</strong></p>
+      </div>
+    </div>
+  </section>
+
+  <nav class="tabs-outer" aria-label="리포트 메뉴">
+    <div class="tabs-strip" role="tablist">
+      <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="overview">수업 현황</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="analysis">작품 분석</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="growth">성장 비교</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="attendance">출석·수강권</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="award">상장</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="vision">다음 달 방향</button>
+    </div>
+  </nav>
+
+  <!-- Tab 1: 수업 현황 -->
+  <section class="tab-panel active" id="panel-overview">
+    <div class="section-head">
+      <h2>영역별 수업 진행 현황</h2>
+    </div>
+    <div class="cards-grid two-col" id="subjectCardsGrid"></div>
+  </section>
+
+  <!-- Tab 2: 작품 분석 -->
+  <section class="tab-panel" id="panel-analysis">
+    <div class="section-head">
+      <h2>이번 달 작품 관찰·분석</h2>
+    </div>
+    <div class="cards-grid two-col">
+      <article class="analysis-card">
+        <div class="analysis-top">
+          <h3 class="analysis-title">겨울 숲의 작은 여우 집</h3>
+          <span class="analysis-date">12월 2주차</span>
+        </div>
+        <div class="sera-tags">
+          <span class="sera-tag">S 스토리</span>
+          <span class="sera-tag">E 공감</span>
+        </div>
+        <div class="analysis-row">
+          <div class="analysis-label">작품 관찰 (25~30%)</div>
+          <p class="analysis-text">지붕 위 눈의 두께와 창문 안쪽의 따뜻한 빛을 스스로 비교하며 겹쳐 칠했습니다. 작은 발자국 방향까지 이어서 화면의 흐름이 살아 있습니다.</p>
+        </div>
+        <div class="analysis-row">
+          <div class="analysis-label">배운 점·미술 용어 (35~40%)</div>
+          <p class="analysis-text">차가운 색(청록·남색)과 따뜻한 색(노랑·주황)의 대비를 써서 계절 온도를 표현했습니다. 원근감을 위해 뒤쪽 나무는 작고 연하게 배치하는 방법을 익혔습니다.</p>
+        </div>
+        <div class="analysis-row">
+          <div class="analysis-label">SERA 성장 포인트 (30~35%)</div>
+          <p class="analysis-text">그림을 그리며 주인공 여우가 추울지 먼저 생각해 보는 모습이 인상적이었습니다. 생각을 이야기로 이어 가는 힘이 꾸준히 자라고 있습니다.</p>
+        </div>
+      </article>
+
+      <article class="analysis-card">
+        <div class="analysis-top">
+          <h3 class="analysis-title">바람을 담은 움직임 라인</h3>
+          <span class="analysis-date">12월 3주차</span>
+        </div>
+        <div class="sera-tags">
+          <span class="sera-tag">R 회복탄력성</span>
+          <span class="sera-tag">A 성취</span>
+        </div>
+        <div class="analysis-row">
+          <div class="analysis-label">작품 관찰 (25~30%)</div>
+          <p class="analysis-text">처음에는 굵은 라인이 번져 잠시 고민했지만, 번진 자국을 바람의 결로 살려 리듬감 있는 곡선을 화면 끝까지 이어 갔습니다.</p>
+        </div>
+        <div class="analysis-row">
+          <div class="analysis-label">배운 점·미술 용어 (35~40%)</div>
+          <p class="analysis-text">선의 강약과 반복으로 화면에 움직임을 만드는 기법을 경험했습니다. 칸딘스키처럼 감정을 선과 색으로 옮기는 추상 표현과 자연스럽게 연결됐습니다.</p>
+        </div>
+        <div class="analysis-row">
+          <div class="analysis-label">SERA 성장 포인트 (30~35%)</div>
+          <p class="analysis-text">실수라고 느낀 순간을 새 아이디어로 바꾸며 끝까지 자기만의 답을 찾아냈습니다.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Tab 3: 성장 비교 -->
+  <section class="tab-panel" id="panel-growth">
+    <div class="section-head">
+      <h2>지난 달 대비 성장 흐름</h2>
+    </div>
+    <div class="panel-card">
+      <div class="legend-row">
+        <span><span class="legend-dot" style="background:#94a3b8;"></span>11월</span>
+        <span><span class="legend-dot" style="background:#3b82f6;"></span>12월</span>
+      </div>
+      <div id="growthBars"></div>
+    </div>
+  </section>
+
+  <!-- Tab 4: 출석·수강권 -->
+  <section class="tab-panel" id="panel-attendance">
+    <div class="section-head">
+      <h2>이번 달 출석·수강권</h2>
+    </div>
+    <div class="panel-card">
+      <div class="att-summary-grid">
+        <div class="stat-tile">
+          <div class="stat-num" id="attRate">100%</div>
+          <div class="stat-lbl">출석률</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-num" id="attDone">4회</div>
+          <div class="stat-lbl">이달 수업</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-num" id="attLeft">약 5회</div>
+          <div class="stat-lbl">수강권 추정</div>
+        </div>
+      </div>
+      <div id="attLogList">
+        <div class="att-log-item">
+          <span>12월 4일 (금) · 겨울 숲의 작은 여우 집</span>
+          <span class="att-badge present">출석</span>
+        </div>
+        <div class="att-log-item">
+          <span>12월 11일 (금) · 색의 온도 실험</span>
+          <span class="att-badge present">출석</span>
+        </div>
+        <div class="att-log-item">
+          <span>12월 18일 (금) · 바람을 담은 움직임 라인</span>
+          <span class="att-badge present">출석</span>
+        </div>
+        <div class="att-log-item">
+          <span>12월 25일 (금) · 정상수업 예정</span>
+          <span class="att-badge planned">예정</span>
+        </div>
+      </div>
+      <p class="bar-note" style="margin-top:12px;">수강권 잔여 횟수는 기간·회차 기준 예시 추정치이며 결석·보강·휴원 변동에 따라 실제와 다를 수 있습니다.</p>
+    </div>
+  </section>
+
+  <!-- Tab 5: 상장 -->
+  <section class="tab-panel" id="panel-award">
+    <div class="section-head">
+      <h2>이달의 칭찬 상장 &amp; 배지</h2>
+    </div>
+    <div class="certificate-card">
+      <div class="cert-kicker">귀큰여우창작소 위례센터</div>
+      <h3 class="cert-title" id="displayAwardTitle">이달의 색채 탐험가상</h3>
+      <p class="cert-body">
+        위 원생은 2026년 12월 수업에서 따뜻한 색과 차가운 색의 대비를 스스로 발견하고, 끝까지 자신의 생각을 그림으로 펼쳐 보였기에 이 상장을 수여합니다.
+      </p>
+      <div class="cert-sign">원장 안은정 · 귀큰여우창작소</div>
+    </div>
+
+    <div class="panel-card">
+      <p class="bar-note" style="margin:0 0 10px;">배지를 눌러 이번 달 획득 여부를 표시할 수 있어요.</p>
+      <div class="badges-grid" id="badgesGrid"></div>
+    </div>
+  </section>
+
+  <!-- Tab 6: 다음 달 방향 -->
+  <section class="tab-panel" id="panel-vision">
+    <div class="section-head">
+      <h2>다음 달 수업 방향 &amp; 원장님 한마디</h2>
+    </div>
+    <div class="panel-card">
+      <div class="analysis-label" style="font-size:13px;">원장님 코멘트</div>
+      <div class="comment-box" id="displayTeacherNote">하율이는 장면 속 인물의 마음을 먼저 떠올리며 색을 고르는 따뜻한 시선이 돋보여요. 1월에는 여러 재료를 섞어 질감과 입체감을 키워 보는 활동으로 이어 갈 예정입니다.</div>
+      <p class="bar-note" style="margin-top:14px; margin-bottom:0;">재원생 학부모님께는 아이별 맞춤 분기 성장 리포트가 따로 안내돼요.</p>
+    </div>
+  </section>
+
+  <div class="home-return">
+    <a class="home-link" href="../app.html">← 귀큰여우창작소 홈</a>
+  </div>
+</div>
+
+<div class="toast" id="toast">예시 화면이에요</div>
+
+<script>
+  const DEFAULTS = {
+    studentName: "김하율 원생",
+    grade: "9세 (초2)",
+    period: "2026.12.01 - 2026.12.31",
+    drawPct: 68,
+    colorPct: 92,
+    ideaPct: 75,
+    storyPct: 84,
+    awardTitle: "이달의 색채 탐험가상",
+    teacherNote: "하율이는 장면 속 인물의 마음을 먼저 떠올리며 색을 고르는 따뜻한 시선이 돋보여요. 1월에는 여러 재료를 섞어 질감과 입체감을 키워 보는 활동으로 이어 갈 예정입니다."
+  };
+
+  function getVal(key) {
+    return String(DEFAULTS[key]);
+  }
+
+  const SUBJECTS = [
+    {
+      key: "drawPct",
+      title: "관찰·드로잉",
+      colorClass: "coral",
+      hex: "#FF6B5B",
+      items: [
+        { code: "D.01", name: "겨울 나뭇가지 라인 관찰" },
+        { code: "D.02", name: "창문과 지붕의 원근 표현" },
+        { code: "D.03", name: "움직임을 살린 곡선 드로잉" },
+        { code: "D.04", name: "주인공 표정 디테일 찾기" }
+      ]
+    },
+    {
+      key: "colorPct",
+      title: "색채·표현",
+      colorClass: "emerald",
+      hex: "#28B87E",
+      items: [
+        { code: "C.11", name: "따뜻한 색과 차가운 색 대비" },
+        { code: "C.12", name: "눈 위의 빛 번짐 표현" },
+        { code: "C.13", name: "밤하늘 그라데이션 섞기" },
+        { code: "C.14", name: "나만의 대표 색 조합 찾기" }
+      ]
+    },
+    {
+      key: "ideaPct",
+      title: "발상·창의",
+      colorClass: "blue",
+      hex: "#3B82F6",
+      items: [
+        { code: "I.21", name: "번진 자국을 바람으로 바꾸기" },
+        { code: "I.22", name: "여우 집 뒷면 상상해 보기" },
+        { code: "I.23", name: "계절이 바뀌는 화면 구성" }
+      ]
+    },
+    {
+      key: "storyPct",
+      title: "스토리텔링",
+      colorClass: "violet",
+      hex: "#8B5CF6",
+      items: [
+        { code: "S.31", name: "주인공의 하루 이야기 만들기" },
+        { code: "S.32", name: "작품 제목 스스로 지어 보기" },
+        { code: "S.33", name: "친구 그림에 느낌 나누기" }
+      ]
+    }
+  ];
+
+  const GROWTH_DATA = [
+    { label: "관찰력", prev: 62, curr: 78, note: "작은 형태와 방향 차이를 먼저 짚어요" },
+    { label: "색채 감각", prev: 74, curr: 90, note: "색의 온도를 의도적으로 고르기 시작했어요" },
+    { label: "집중력", prev: 70, curr: 84, note: "흐름이 끊겨도 다시 돌아와 이어 가요" },
+    { label: "자기 표현", prev: 68, curr: 86, note: "그림에 담긴 이야기를 또박또박 설명해요" }
+  ];
+
+  const BADGES = [
+    { id: "S", title: "스토리텔러", desc: "그림 속 이야기를 생생하게 만들었어요", defaultOn: true },
+    { id: "E", title: "공감의 눈", desc: "주인공과 친구의 마음을 잘 살펴봤어요", defaultOn: true },
+    { id: "R", title: "회복탄력성", desc: "번진 자국을 새 아이디어로 바꿨어요", defaultOn: false },
+    { id: "A", title: "이달의 성취", desc: "계획한 작품을 끝까지 멋지게 해냈어요", defaultOn: true }
+  ];
+
+  function renderProfile() {
+    document.getElementById("displayStudentName").textContent = getVal("studentName");
+    document.getElementById("displayGrade").textContent = getVal("grade");
+    document.getElementById("displayPeriod").textContent = getVal("period");
+    document.getElementById("displayAwardTitle").textContent = getVal("awardTitle");
+    document.getElementById("displayTeacherNote").textContent = getVal("teacherNote");
+    document.getElementById("sampleTag").textContent = "예시 화면";
+  }
+
+  function renderSubjects() {
+    const grid = document.getElementById("subjectCardsGrid");
+    const r = 42;
+    const c = 2 * Math.PI * r;
+    grid.innerHTML = SUBJECTS.map(s => {
+      const pct = Math.max(0, Math.min(100, Number(getVal(s.key)) || 0));
+      const offset = c * (1 - pct / 100);
+      const listHtml = s.items.map(it =>
+        `<li class="lesson-item"><span class="lesson-code">${it.code}</span><span class="lesson-name">${it.name}</span></li>`
+      ).join("");
+      return `
+        <div class="subject-card-wrap">
+          <div class="subject-pill" style="background:${s.hex};">${s.title}</div>
+          <div class="subject-card ${s.colorClass}">
+            <div class="donut-wrap">
+              <svg class="donut-svg" viewBox="0 0 112 112" aria-hidden="true">
+                <circle class="donut-track" cx="56" cy="56" r="${r}"></circle>
+                <circle class="donut-fill" cx="56" cy="56" r="${r}" stroke="${s.hex}"
+                  stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${offset.toFixed(1)}"></circle>
+              </svg>
+              <div class="donut-label" style="color:${s.hex};">${pct}%</div>
+            </div>
+            <div class="lesson-col">
+              <div class="lesson-head">이달 수업 내용</div>
+              <ul class="lesson-list">${listHtml}</ul>
+            </div>
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  function renderGrowth() {
+    const wrap = document.getElementById("growthBars");
+    wrap.innerHTML = GROWTH_DATA.map(g => `
+      <div class="bar-group">
+        <div class="bar-label-row">
+          <span>${g.label}</span>
+          <span style="color:#3b82f6;">${g.prev} → ${g.curr}</span>
+        </div>
+        <div class="bar-track"><div class="bar-fill prev" style="width:${g.prev}%;"></div></div>
+        <div class="bar-track"><div class="bar-fill curr" style="width:${g.curr}%;"></div></div>
+        <div class="bar-note">${g.note}</div>
+      </div>
+    `).join("");
+  }
+
+  function getBadgeState(id, fallback) {
+    try {
+      const v = localStorage.getItem("badge." + id);
+      return v === null ? fallback : v === "1";
+    } catch (e) {
+      return fallback;
+    }
+  }
+
+  function renderBadges() {
+    const wrap = document.getElementById("badgesGrid");
+    wrap.innerHTML = BADGES.map(b => {
+      const earned = getBadgeState(b.id, b.defaultOn);
+      return `
+        <button type="button" class="badge-btn ${earned ? "earned" : ""}" data-badge="${b.id}">
+          <div class="badge-title">${b.id} · ${b.title}</div>
+          <div class="badge-desc">${earned ? "획득함 · " : "도전 중 · "}${b.desc}</div>
+        </button>
+      `;
+    }).join("");
+    wrap.querySelectorAll(".badge-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const id = btn.getAttribute("data-badge");
+        const b = BADGES.find(x => x.id === id);
+        const next = !getBadgeState(id, b.defaultOn);
+        try { localStorage.setItem("badge." + id, next ? "1" : "0"); } catch (e) {}
+        renderBadges();
+        showToast(next ? `${b.title} 배지를 켰어요` : `${b.title} 배지를 해제했어요`);
+      });
+    });
+  }
+
+  // Tabs
+  document.querySelectorAll(".tab-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const tab = btn.getAttribute("data-tab");
+      document.querySelectorAll(".tab-btn").forEach(b => {
+        const active = b === btn;
+        b.classList.toggle("active", active);
+        b.setAttribute("aria-selected", active ? "true" : "false");
+      });
+      document.querySelectorAll(".tab-panel").forEach(p => {
+        p.classList.toggle("active", p.id === "panel-" + tab);
+      });
+    });
+  });
+
+  let toastTimer;
+  function showToast(msg) {
+    const el = document.getElementById("toast");
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove("show"), 1800);
+  }
+
+  renderProfile();
+  renderSubjects();
+  renderGrowth();
+  renderBadges();
+</script>
+</body>
+</html>
