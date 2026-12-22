@@ -338,10 +338,14 @@
   /* SERA poster */
   .sera-card { align-items: flex-start; }
   .sera-card .news-tag { background: #ffe9f0; color: #b02a5b; }
-  .sera-host { font-size: 10.5px; font-weight: 700; color: var(--accent-deep); line-height: 1.4; margin-top: 2px; }
+  .sera-card .news-meta { font-size: 10.5px; line-height: 1.4; }
+  .sera-tagrow { display: flex; align-items: center; gap: 5px; margin-bottom: 3px; }
+  .sera-tagrow .news-tag { margin-bottom: 0; }
+  .sera-deadline { font-size: 10px; font-weight: 800; color: #ffffff; background: var(--pink); border-radius: 999px; padding: 2px 7px; }
+  .sera-host { font-size: 10px; font-weight: 700; color: var(--accent-deep); line-height: 1.4; margin-top: 2px; }
   .sera-more { display: inline-flex; align-items: center; gap: 3px; margin-top: 4px; font-size: 11.5px; font-weight: 800; color: var(--accent-deep); text-decoration: none; }
   .sera-thumb {
-    position: relative; flex: 0 0 70px; width: 70px; height: 83px; padding: 0; border: 1px solid var(--line);
+    position: relative; flex: 0 0 76px; width: 76px; height: 83px; padding: 0; border: 1px solid var(--line);
     border-radius: 12px; overflow: hidden; background: #ffffff; box-shadow: var(--shadow-soft); align-self: center;
   }
   .sera-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top center; }
@@ -482,14 +486,15 @@
       </a>
       <article class="news-card sera-card" data-sera-card>
         <div class="news-body">
-          <span class="news-tag sera">SERA 방학 특강</span>
-          <p class="news-title">SERA 방학 특강 · 주니어 아트 마스터</p>
+          <div class="sera-tagrow"><span class="news-tag sera">SERA 방학 특강</span><span class="sera-deadline">12/27 마감</span></div>
+          <p class="news-title">주니어 아트 마스터</p>
           <p class="sera-host">더중앙플러스 × 귀큰여우창작소 × SDX재단 전하진 이사장</p>
-          <p class="news-meta">2027년 1~2월 · 주 1회 · 유아 6회 90분 / 초·중·고 4회 120분<br><strong>정가 450,000원 → 론칭 특가 270,000원</strong> (40% 할인) · 12/27 마감</p>
+          <p class="news-meta">2027년 1~2월 · 주 1회 · 유아 6회 90분 / 초·중·고 4회 120분</p>
+          <p class="news-meta"><strong>정가 450,000원 → 론칭 특가 270,000원</strong> (40%)</p>
           <a class="sera-more" href="https://foxart.co.kr/sera-master" target="_blank" rel="noopener">특강 자세히 보기 →</a>
         </div>
         <button type="button" class="sera-thumb" data-poster-open aria-label="SERA 방학 특강 포스터 크게 보기">
-          <img src="sera-special-poster.jpg" alt="SERA 방학 특강 주니어 아트 마스터 포스터" width="945" height="1121">
+          <img src="sera-special-poster.jpg" alt="SERA 방학 특강 주니어 아트 마스터 포스터" width="945" height="1031">
           <span class="sera-thumb-tag">포스터</span>
         </button>
       </article>
@@ -674,7 +679,7 @@
       <button type="button" class="poster-close" data-close-poster aria-label="포스터 닫기">✕</button>
     </div>
     <div class="poster-modal-imgwrap">
-      <img src="sera-special-poster.jpg" alt="SERA 방학 특강 주니어 아트 마스터 포스터 — 더중앙플러스 × 귀큰여우창작소 × SDX재단 전하진 이사장" width="945" height="1121">
+      <img src="sera-special-poster.jpg" alt="SERA 방학 특강 주니어 아트 마스터 포스터 — 더중앙플러스 × 귀큰여우창작소 × SDX재단 전하진 이사장" width="945" height="1031">
     </div>
     <p class="poster-modal-facts">모집 마감 2026년 12월 27일(일) · 운영 2027년 1~2월 · 주 1회 (유아 6회 90분 / 초·중·고 4회 120분) · 정가 450,000원 → 론칭 특가 270,000원 (40% 할인) · 선정릉점 · 송파위례점 · 하남감일점</p>
     <a class="btn btn-primary" href="https://foxart.co.kr/sera-master" target="_blank" rel="noopener">SERA 특강 자세히 보기 →</a>
@@ -990,7 +995,7 @@
         }).join('');
         posterHtml = '<div class="poster-box">' +
           '<button type="button" class="poster-btn" data-poster-open aria-label="SERA 방학 특강 포스터 크게 보기">' +
-            '<img src="sera-special-poster.jpg" alt="SERA 방학 특강 주니어 아트 마스터 포스터" width="945" height="1121" loading="lazy">' +
+            '<img src="sera-special-poster.jpg" alt="SERA 방학 특강 주니어 아트 마스터 포스터" width="945" height="1031" loading="lazy">' +
             '<span class="poster-zoom">🔍 크게 보기</span>' +
           '</button>' +
           '<div class="poster-facts">' + facts + '</div>' +
