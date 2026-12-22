@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light only">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>귀큰여우창작소</title>
+<meta name="description" content="귀큰여우창작소 송파위례 모바일 웹 — 수업 소개, 미술 진단, 분기 성장 리포트, 전시·공모전 안내.">
+<meta name="theme-color" content="#b9dcff">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="귀큰여우창작소">
+<meta property="og:title" content="귀큰여우창작소">
+<meta property="og:description" content="수업 소개, 미술 진단, 분기 성장 리포트, 전시·공모전 소식을 한곳에서.">
+<meta property="og:image" content="https://aejjchb1.github.io/foxart-ai/smart-gwikeuni-cover.jpg">
+<meta property="og:url" content="https://aejjchb1.github.io/foxart-ai/app.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700;800&display=swap">
+<style>
+  :root {
+    color-scheme: light;
+    --sky: #bfe4ff;
+    --sky-soft: #e8f3ff;
+    --lilac: #e6d9ff;
+    --lilac-soft: #f4eeff;
+    --bg: #f2f7ff;
+    --card: #ffffff;
+    --card-soft: #f7f9ff;
+    --ink: #2b2552;
+    --ink-soft: #3f386a;
+    --mute: #6a6590;
+    --line: #e4def5;
+    --accent: #6c4fd8;
+    --accent-deep: #5137b8;
+    --accent-soft: #efeaff;
+    --pink: #ff7a9c;
+    --kakao: #FEE500;
+    --kakao-ink: #3C1E1E;
+    --shadow: 0 12px 30px rgba(76, 58, 160, 0.13);
+    --shadow-soft: 0 6px 18px rgba(76, 58, 160, 0.09);
+    --radius: 22px;
+    --radius-sm: 16px;
+    --tabbar-h: 68px;
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { -webkit-text-size-adjust: 100%; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Noto Sans KR", system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    line-height: 1.55;
+    word-break: keep-all;
+  }
+  body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    background: linear-gradient(160deg, #d9ecff 0%, #e2e6ff 45%, #efe1ff 100%);
+    background-attachment: fixed;
+    overflow-x: hidden;
+  }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  a { color: inherit; }
+  h1, h2, h3, h4, p { margin: 0; }
+  ul { margin: 0; padding: 0; list-style: none; }
+  [hidden] { display: none !important; }
+
+  /* App frame: full width on phone, centered 540px on desktop */
+  .app-frame {
+    position: relative;
+    width: 100%;
+    max-width: 540px;
+    min-height: 100vh;
+    min-height: 100dvh;
+    margin: 0 auto;
+    background: var(--bg);
+    padding-bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom, 0px) + 18px);
+    box-shadow: 0 0 0 1px rgba(108, 79, 216, 0.08), 0 24px 70px rgba(76, 58, 160, 0.18);
+    overflow-x: hidden;
+  }
+  @media (min-width: 600px) {
+    body { padding: 0; }
+  }
+
+  .view { display: none; padding: calc(14px + env(safe-area-inset-top, 0px)) 16px 8px; }
+  .view.active { display: block; animation: viewIn 0.18s ease-out; }
+  @keyframes viewIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+  /* Brand header (home) */
+  .brand-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+  .brand-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .brand-mark {
+    width: 42px; height: 42px; flex: 0 0 42px; border-radius: 14px;
+    background: linear-gradient(135deg, #ffe3c4 0%, #ffd0a6 100%);
+    display: flex; align-items: center; justify-content: center; font-size: 24px;
+    box-shadow: inset 0 0 0 1px rgba(255, 157, 77, 0.25);
+  }
+  .brand-name { font-family: "Jua", "Noto Sans KR", sans-serif; font-size: 21px; font-weight: 400; letter-spacing: -0.01em; color: var(--ink); line-height: 1.2; }
+  .brand-sub { font-size: 12px; color: var(--mute); font-weight: 500; margin-top: 1px; }
+  .brand-pill {
+    flex: 0 0 auto; font-size: 12px; font-weight: 700; color: var(--accent-deep);
+    background: #ffffff; border: 1px solid var(--line); border-radius: 999px; padding: 6px 11px;
+    box-shadow: var(--shadow-soft); white-space: nowrap;
+  }
+
+  /* Hero card */
+  .hero {
+    position: relative; display: flex; align-items: center; gap: 12px;
+    padding: 18px 16px 18px 20px; border-radius: 24px; overflow: hidden;
+    background: linear-gradient(135deg, #6a4fd6 0%, #8160f2 48%, #a382ff 100%);
+    color: #ffffff; text-decoration: none;
+    box-shadow: 0 16px 34px rgba(108, 79, 216, 0.34);
+  }
+  .hero::before, .hero::after {
+    content: ""; position: absolute; border-radius: 50%; pointer-events: none;
+  }
+  .hero::before { width: 150px; height: 150px; right: -46px; top: -58px; background: rgba(255, 255, 255, 0.16); }
+  .hero::after { width: 110px; height: 110px; left: -42px; bottom: -60px; background: rgba(255, 214, 255, 0.18); }
+  .hero-copy { position: relative; z-index: 1; flex: 1; min-width: 0; }
+  .hero-kicker {
+    display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 0.02em;
+    background: rgba(255, 255, 255, 0.2); border: 1px solid rgba(255, 255, 255, 0.38);
+    padding: 3px 9px; border-radius: 999px; margin-bottom: 8px;
+  }
+  .hero-logo {
+    font-family: "Jua", "Noto Sans KR", sans-serif; font-size: 27px; line-height: 1.08;
+    letter-spacing: 0.01em; text-shadow: 0 2px 0 rgba(55, 30, 130, 0.25);
+  }
+  .hero-sub { font-size: 12.5px; line-height: 1.45; margin-top: 7px; color: #f1ecff; font-weight: 500; }
+  .hero-cta {
+    display: inline-flex; align-items: center; gap: 4px; margin-top: 10px;
+    background: #ffffff; color: var(--accent-deep); font-size: 12.5px; font-weight: 800;
+    padding: 7px 12px; border-radius: 999px; box-shadow: 0 4px 12px rgba(40, 20, 100, 0.22);
+  }
+  .hero-art { position: relative; z-index: 1; flex: 0 0 116px; }
+  .hero-art img {
+    display: block; width: 116px; height: 116px; object-fit: cover;
+    border-radius: 20px; border: 3px solid rgba(255, 255, 255, 0.72);
+    box-shadow: 0 10px 22px rgba(40, 20, 100, 0.32);
+    background: #7c62e8;
+  }
+
+  /* Section heading */
+  .sec-head { display: flex; align-items: flex-end; justify-content: space-between; margin: 18px 2px 10px; }
+  .sec-title { font-size: 16.5px; font-weight: 800; letter-spacing: -0.02em; }
+  .sec-sub { font-size: 12px; color: var(--mute); font-weight: 500; }
+
+  /* News cards */
+  .news-list { display: flex; flex-direction: column; gap: 9px; }
+  .news-card {
+    display: flex; align-items: center; gap: 11px; padding: 11px 12px;
+    background: var(--card); border: 1px solid var(--line); border-radius: 18px;
+    box-shadow: var(--shadow-soft); text-decoration: none; color: inherit;
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+  }
+  .news-card:active { transform: scale(0.985); }
+  .news-icon {
+    width: 46px; height: 46px; flex: 0 0 46px; border-radius: 15px;
+    display: flex; align-items: center; justify-content: center; font-size: 23px;
+  }
+  .news-icon.exhibit { background: #fff0e6; }
+  .news-icon.sera { background: #e9f2ff; }
+  .news-icon.report { background: #f0eaff; }
+  .news-body { flex: 1; min-width: 0; }
+  .news-tag {
+    display: inline-block; font-size: 10.5px; font-weight: 800; letter-spacing: 0.01em;
+    color: var(--accent-deep); background: var(--accent-soft); padding: 2px 7px; border-radius: 999px; margin-bottom: 3px;
+  }
+  .news-tag.exhibit { color: #b6531b; background: #ffe9d8; }
+  .news-tag.sera { color: #1d5bb8; background: #dfeeff; }
+  .news-title { font-size: 13.5px; font-weight: 800; line-height: 1.35; letter-spacing: -0.01em; }
+  .news-meta { font-size: 11.5px; color: var(--mute); margin-top: 3px; line-height: 1.4; }
+  .news-meta strong { color: var(--accent-deep); font-weight: 700; }
+  .news-arrow { flex: 0 0 auto; color: #b3aad8; font-size: 22px; line-height: 1; padding-right: 2px; }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    width: 100%; border: 0; border-radius: 16px; padding: 13px 16px;
+    font-size: 14.5px; font-weight: 800; letter-spacing: -0.01em;
+    text-decoration: none; text-align: center; transition: transform 0.12s ease, opacity 0.12s ease;
+  }
+  .btn:active { transform: scale(0.985); }
+  .btn-primary { background: linear-gradient(135deg, #6c4fd8 0%, #5638c2 100%); color: #ffffff; box-shadow: 0 10px 22px rgba(108, 79, 216, 0.3); }
+  .btn-kakao { background: var(--kakao); color: var(--kakao-ink); box-shadow: 0 8px 18px rgba(210, 178, 0, 0.25); }
+  .btn-soft { background: var(--accent-soft); color: var(--accent-deep); }
+  .btn-ghost { background: #ffffff; color: var(--accent-deep); border: 1px solid var(--line); box-shadow: none; }
+  .btn-big { padding: 15px 16px; font-size: 15px; border-radius: 17px; }
+  .btn-sm { padding: 9px 12px; font-size: 13px; border-radius: 12px; width: auto; }
+  .btn-note { font-size: 12px; font-weight: 600; }
+
+  .home-actions { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
+  .foot-note { text-align: center; font-size: 11px; color: #9b94bd; margin-top: 14px; line-height: 1.5; }
+
+  /* Page headers for sub views */
+  .page-head { margin: 2px 2px 12px; }
+  .page-title { font-family: "Jua", "Noto Sans KR", sans-serif; font-weight: 400; font-size: 24px; line-height: 1.2; color: var(--ink); }
+  .page-sub { font-size: 12.5px; color: var(--mute); margin-top: 4px; }
+
+  /* Menu view */
+  .menu-list { display: flex; flex-direction: column; gap: 8px; }
+  .menu-item {
+    display: flex; align-items: center; gap: 11px; width: 100%; text-align: left;
+    padding: 13px 13px; background: var(--card); border: 1px solid var(--line);
+    border-radius: 17px; box-shadow: var(--shadow-soft);
+  }
+  .menu-item:active { transform: scale(0.99); }
+  .menu-ico {
+    width: 40px; height: 40px; flex: 0 0 40px; border-radius: 13px; display: flex; align-items: center; justify-content: center;
+    font-size: 20px; background: var(--accent-soft);
+  }
+  .menu-ico.i2 { background: #e3f1ff; }
+  .menu-ico.i3 { background: #f1e6ff; }
+  .menu-ico.i4 { background: #ffeadf; }
+  .menu-ico.i5 { background: #e4f7ef; }
+  .menu-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+  .menu-txt strong { font-size: 14.5px; font-weight: 800; letter-spacing: -0.01em; }
+  .menu-txt small { font-size: 11.5px; color: var(--mute); margin-top: 1px; }
+  .menu-arrow { color: #b3aad8; font-size: 21px; line-height: 1; }
+  .menu-consult { margin-top: 12px; }
+  .menu-detail { animation: viewIn 0.16s ease-out; }
+  .detail-back {
+    display: inline-flex; align-items: center; gap: 4px; margin-bottom: 10px;
+    border: 1px solid var(--line); background: #ffffff; color: var(--accent-deep);
+    font-size: 12.5px; font-weight: 700; border-radius: 999px; padding: 7px 12px;
+  }
+  .detail-card { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 16px; box-shadow: var(--shadow-soft); display: flex; flex-direction: column; gap: 10px; }
+  .detail-title { font-size: 17px; font-weight: 800; letter-spacing: -0.02em; }
+  .detail-lead { font-size: 14px; font-weight: 700; color: var(--accent-deep); }
+  .detail-text { font-size: 13.5px; color: var(--ink-soft); line-height: 1.65; }
+  .detail-list { display: flex; flex-direction: column; gap: 8px; }
+  .detail-list li { position: relative; padding-left: 15px; font-size: 13.5px; line-height: 1.55; color: var(--ink-soft); }
+  .detail-list li::before { content: ""; position: absolute; left: 3px; top: 8px; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
+  .detail-list strong { color: var(--ink); font-weight: 800; }
+  .detail-note { font-size: 12px; color: var(--mute); }
+  .tag-row { display: flex; flex-wrap: wrap; gap: 6px; }
+  .mini-tag { font-size: 11.5px; font-weight: 700; color: var(--accent-deep); background: var(--accent-soft); border-radius: 999px; padding: 4px 10px; }
+  .link-card {
+    display: flex; flex-direction: column; gap: 3px; padding: 12px 13px;
+    background: var(--card-soft); border: 1px solid var(--line); border-radius: 14px;
+    text-decoration: none; color: inherit;
+  }
+  .link-card strong { font-size: 13.5px; font-weight: 800; line-height: 1.4; }
+  .link-card span { font-size: 12px; color: var(--mute); line-height: 1.45; }
+  .link-card .link-go { color: var(--accent-deep); font-weight: 700; font-size: 12px; margin-top: 2px; }
+
+  /* Quiz view */
+  .steps { display: flex; align-items: stretch; gap: 6px; margin: 4px 0 12px; }
+  .steps li {
+    flex: 1; display: flex; flex-direction: column; align-items: center; gap: 1px;
+    padding: 8px 4px; border-radius: 14px; background: #ffffff; border: 1px solid var(--line);
+    color: #9b94bd; text-align: center;
+  }
+  .steps .step-num { font-size: 10px; font-weight: 800; letter-spacing: 0.03em; }
+  .steps .step-lbl { font-size: 11.5px; font-weight: 700; letter-spacing: -0.01em; }
+  .steps li.active { background: var(--accent); border-color: var(--accent); color: #ffffff; box-shadow: 0 8px 18px rgba(108, 79, 216, 0.28); }
+  .steps li.done { background: var(--accent-soft); border-color: #d7cbfb; color: var(--accent-deep); }
+
+  .quiz-card { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 16px; box-shadow: var(--shadow-soft); }
+  .quiz-q { font-size: 11.5px; font-weight: 800; color: var(--accent); letter-spacing: 0.01em; margin-bottom: 4px; }
+  .quiz-title { font-size: 17.5px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.35; margin-bottom: 12px; }
+  .option-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .option-tile {
+    display: flex; flex-direction: column; align-items: flex-start; gap: 2px;
+    padding: 13px 12px; border-radius: 16px; border: 1.5px solid var(--line); background: var(--card-soft);
+    text-align: left; transition: border-color 0.12s ease, background 0.12s ease;
+  }
+  .option-tile:active { transform: scale(0.985); }
+  .option-tile.selected { border-color: var(--accent); background: var(--accent-soft); }
+  .option-emoji { font-size: 23px; line-height: 1.2; }
+  .option-label { font-size: 15px; font-weight: 800; letter-spacing: -0.01em; }
+  .option-desc { font-size: 11.5px; color: var(--mute); }
+  .option-list { display: flex; flex-direction: column; gap: 8px; }
+  .option-row {
+    display: flex; align-items: center; gap: 11px; width: 100%; text-align: left;
+    padding: 11px 12px; border-radius: 16px; border: 1.5px solid var(--line); background: var(--card-soft);
+  }
+  .option-row:active { transform: scale(0.99); }
+  .option-row.selected { border-color: var(--accent); background: var(--accent-soft); }
+  .option-row .option-emoji { flex: 0 0 auto; width: 34px; height: 34px; border-radius: 11px; background: #ffffff; display: flex; align-items: center; justify-content: center; font-size: 19px; box-shadow: inset 0 0 0 1px var(--line); }
+  .option-row .row-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+  .option-row .option-label { font-size: 14px; }
+  .option-row .option-arrow { color: #b3aad8; font-size: 20px; line-height: 1; }
+  .quiz-back-row { margin-top: 12px; display: flex; justify-content: flex-start; }
+
+  .result-head {
+    display: flex; align-items: center; gap: 11px; padding: 13px; border-radius: 17px;
+    background: linear-gradient(135deg, #efeaff 0%, #e4f1ff 100%); border: 1px solid #ddd3fb;
+    margin-bottom: 12px;
+  }
+  .result-emoji { width: 50px; height: 50px; flex: 0 0 50px; border-radius: 16px; background: #ffffff; display: flex; align-items: center; justify-content: center; font-size: 27px; box-shadow: var(--shadow-soft); }
+  .result-badge { display: inline-block; font-size: 10.5px; font-weight: 800; color: #ffffff; background: var(--accent); border-radius: 999px; padding: 2px 8px; margin-bottom: 3px; }
+  .result-name { font-size: 19px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.3; }
+  .result-tagline { font-size: 12px; color: var(--mute); margin-top: 2px; line-height: 1.4; }
+  .result-summary { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 12px; }
+  .result-summary .mini-tag { background: #ffffff; border: 1px solid var(--line); color: var(--ink-soft); }
+  .result-block { background: var(--card-soft); border: 1px solid var(--line); border-radius: 15px; padding: 12px 13px; margin-bottom: 9px; }
+  .result-block h4 { font-size: 12.5px; font-weight: 800; color: var(--accent-deep); margin-bottom: 5px; }
+  .result-block p { font-size: 13.5px; line-height: 1.6; color: var(--ink-soft); }
+  .result-activities { display: flex; flex-direction: column; gap: 5px; }
+  .result-activities li { position: relative; padding-left: 16px; font-size: 13.5px; color: var(--ink-soft); line-height: 1.5; }
+  .result-activities li::before { content: "✓"; position: absolute; left: 0; top: 0; color: var(--accent); font-weight: 800; font-size: 12.5px; }
+  .result-actions { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+
+  /* Classes view */
+  .filter-box { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 11px 12px; box-shadow: var(--shadow-soft); margin-bottom: 12px; display: flex; flex-direction: column; gap: 9px; }
+  .filter-group { display: flex; align-items: flex-start; gap: 8px; }
+  .filter-label { flex: 0 0 30px; font-size: 11.5px; font-weight: 800; color: var(--mute); padding-top: 6px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; flex: 1; min-width: 0; }
+  .chip {
+    border: 1px solid var(--line); background: var(--card-soft); color: var(--ink-soft);
+    font-size: 12px; font-weight: 700; padding: 6px 10px; border-radius: 999px; line-height: 1.2;
+    white-space: nowrap;
+  }
+  .chip.active { background: var(--accent); border-color: var(--accent); color: #ffffff; box-shadow: 0 5px 12px rgba(108, 79, 216, 0.25); }
+  .class-count { font-size: 12px; color: var(--mute); font-weight: 600; margin: 2px 2px 8px; }
+  .class-list { display: flex; flex-direction: column; gap: 10px; }
+  .class-card { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 15px; box-shadow: var(--shadow-soft); }
+  .class-top { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .class-emoji { width: 42px; height: 42px; flex: 0 0 42px; border-radius: 14px; background: var(--accent-soft); display: flex; align-items: center; justify-content: center; font-size: 22px; }
+  .class-name { font-size: 16px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.3; }
+  .class-tagline { font-size: 11.5px; color: var(--mute); margin-top: 1px; }
+  .class-desc { font-size: 13.5px; color: var(--ink-soft); line-height: 1.55; margin-bottom: 8px; }
+  .class-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 8px; }
+  .tag { font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px; }
+  .tag-age { background: #e4f1ff; color: #1d5bb8; }
+  .tag-field { background: var(--card-soft); color: var(--mute); border: 1px solid var(--line); }
+  .class-points { display: flex; flex-direction: column; gap: 4px; margin-bottom: 10px; }
+  .class-points li { position: relative; padding-left: 14px; font-size: 12.5px; color: var(--ink-soft); line-height: 1.5; }
+  .class-points li::before { content: ""; position: absolute; left: 3px; top: 7px; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
+  .class-note { font-size: 12px; color: var(--accent-deep); font-weight: 700; background: var(--accent-soft); border-radius: 12px; padding: 8px 10px; margin-bottom: 10px; line-height: 1.45; }
+  .class-actions { display: flex; gap: 7px; }
+  .class-actions .btn { flex: 1; }
+  .empty-state { text-align: center; padding: 26px 14px; background: var(--card); border: 1px dashed var(--line); border-radius: 18px; color: var(--mute); font-size: 13px; line-height: 1.6; }
+
+  /* Fixed bottom tab bar */
+  .tabbar {
+    position: fixed; left: 50%; bottom: 0; transform: translateX(-50%);
+    width: 100%; max-width: 540px; z-index: 60;
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    background: rgba(255, 255, 255, 0.96);
+    -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+    border-top: 1px solid var(--line);
+    box-shadow: 0 -8px 24px rgba(76, 58, 160, 0.1);
+    padding: 6px 6px calc(6px + env(safe-area-inset-bottom, 0px));
+  }
+  .tab-btn {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+    border: 0; background: transparent; border-radius: 15px; padding: 7px 2px 6px; min-height: 52px;
+    color: #8b84ad; font-size: 11.5px; font-weight: 700; letter-spacing: -0.01em;
+  }
+  .tab-btn svg { width: 22px; height: 22px; display: block; }
+  .tab-btn.active { color: var(--accent-deep); background: var(--accent-soft); }
+
+  /* Consult bottom sheet */
+  .sheet-backdrop {
+    position: fixed; inset: 0; z-index: 100; display: none;
+    align-items: flex-end; justify-content: center;
+    background: rgba(27, 20, 60, 0.45); padding: 0;
+  }
+  .sheet-backdrop.open { display: flex; }
+  .sheet {
+    width: 100%; max-width: 540px; max-height: 88vh; overflow: auto;
+    background: #ffffff; border-radius: 24px 24px 0 0;
+    padding: 10px 16px calc(16px + env(safe-area-inset-bottom, 0px));
+    box-shadow: 0 -12px 40px rgba(27, 20, 60, 0.25);
+    display: flex; flex-direction: column; gap: 9px;
+    animation: sheetUp 0.2s ease-out;
+  }
+  @keyframes sheetUp { from { transform: translateY(24px); opacity: 0.6; } to { transform: none; opacity: 1; } }
+  .sheet-bar { width: 42px; height: 4px; border-radius: 999px; background: #ddd6f3; margin: 0 auto 4px; }
+  .sheet-title { font-size: 18px; font-weight: 800; letter-spacing: -0.02em; }
+  .sheet-desc { font-size: 13px; color: var(--mute); line-height: 1.55; }
+  .sheet-summary { font-size: 13px; font-weight: 700; color: var(--ink); background: var(--accent-soft); border: 1px solid #ddd3fb; border-radius: 14px; padding: 10px 12px; line-height: 1.55; white-space: pre-line; }
+  .sheet-copy-msg { font-size: 12px; color: var(--accent-deep); font-weight: 700; min-height: 16px; text-align: center; }
+  .sheet-note { font-size: 11.5px; color: var(--mute); text-align: center; }
+  .sheet .btn-ghost { margin-top: 2px; }
+
+  @media (max-width: 359px) {
+    .hero-logo { font-size: 23px; }
+    .hero-art { flex-basis: 96px; }
+    .hero-art img { width: 96px; height: 96px; border-radius: 16px; }
+    .tab-btn { font-size: 10.5px; }
+  }
+</style>
+</head>
+<body>
+<div class="app-frame">
+
+  <!-- ============ VIEW: 홈 ============ -->
+  <section class="view active" id="view-home" role="tabpanel" aria-labelledby="tab-home">
+    <header class="brand-head">
+      <div class="brand-left">
+        <span class="brand-mark" aria-hidden="true">🦊</span>
+        <div>
+          <p class="brand-name">귀큰여우창작소</p>
+          <p class="brand-sub">송파위례 미술창작소</p>
+        </div>
+      </div>
+      <span class="brand-pill">송파위례</span>
+    </header>
+
+    <a class="hero" href="report.html" aria-label="SMART GWIKEUNI 분기 성장 리포트 보기">
+      <div class="hero-copy">
+        <span class="hero-kicker">우리 아이의 그림 성장 기록</span>
+        <p class="hero-logo">SMART<br>GWIKEUNI</p>
+        <p class="hero-sub">수업 흐름과 작품, 성장 포인트를<br>한눈에 담은 스마트 학습 리포트</p>
+        <span class="hero-cta">분기 성장 리포트 보기 →</span>
+      </div>
+      <div class="hero-art">
+        <img src="smart-gwikeuni-cover.jpg" alt="SMART GWIKEUNI 학습 리포트 커버 이미지" width="800" height="800">
+      </div>
+    </a>
+
+    <div class="sec-head">
+      <h2 class="sec-title">한눈에 보는 3가지 소식</h2>
+      <span class="sec-sub">최신 안내</span>
+    </div>
+    <div class="news-list">
+      <a class="news-card" href="exhibition-2026.html">
+        <span class="news-icon exhibit" aria-hidden="true">🏛️</span>
+        <div class="news-body">
+          <span class="news-tag exhibit">전시</span>
+          <p class="news-title">2026 한·프랑스 미술교류 공모전 특별 전시회</p>
+          <p class="news-meta">2026.12.8 ~ 2027.1.6 · 알파갤러리 5층 (남대문)</p>
+        </div>
+        <span class="news-arrow" aria-hidden="true">›</span>
+      </a>
+      <a class="news-card" href="https://foxart.co.kr/sera-master" target="_blank" rel="noopener">
+        <span class="news-icon sera" aria-hidden="true">❄️</span>
+        <div class="news-body">
+          <span class="news-tag sera">겨울방학 특강</span>
+          <p class="news-title">SERA 주니어 아트 마스터 겨울방학 특강</p>
+          <p class="news-meta">2027년 1~2월 · 유아 6회 / 초·중·고 4회 · <strong>정가 45만 → 특가 27만 원</strong> · 12/27 마감</p>
+        </div>
+        <span class="news-arrow" aria-hidden="true">›</span>
+      </a>
+      <a class="news-card" href="report.html">
+        <span class="news-icon report" aria-hidden="true">📊</span>
+        <div class="news-body">
+          <span class="news-tag">성장 리포트</span>
+          <p class="news-title">분기 성장 리포트 샘플 미리보기</p>
+          <p class="news-meta">수업 흐름 · 대표 작품 · 성장 포인트를 한눈에</p>
+        </div>
+        <span class="news-arrow" aria-hidden="true">›</span>
+      </a>
+    </div>
+
+    <div class="home-actions">
+      <button type="button" class="btn btn-primary btn-big" data-goto="quiz">🎨 미술 진단 받아보기</button>
+      <button type="button" class="btn btn-kakao btn-big" data-consult="home">💬 카카오 채널 상담</button>
+    </div>
+    <p class="foot-note">귀큰여우창작소 송파위례 · 모바일 웹 안내</p>
+  </section>
+
+  <!-- ============ VIEW: 메뉴 ============ -->
+  <section class="view" id="view-menu" role="tabpanel" aria-labelledby="tab-menu">
+    <div class="page-head">
+      <h2 class="page-title">메뉴</h2>
+      <p class="page-sub">귀큰여우창작소 송파위례의 안내를 한곳에서 확인하세요.</p>
+    </div>
+
+    <div id="menuHome">
+      <nav class="menu-list" id="menuList" aria-label="안내 카테고리">
+        <button type="button" class="menu-item" data-menu="story">
+          <span class="menu-ico" aria-hidden="true">🦊</span>
+          <span class="menu-txt"><strong>귀큰여우 이야기</strong><small>학원 소개와 배움의 방향</small></span>
+          <span class="menu-arrow" aria-hidden="true">›</span>
+        </button>
+        <button type="button" class="menu-item" data-menu="classes">
+          <span class="menu-ico i2" aria-hidden="true">🎨</span>
+          <span class="menu-txt"><strong>수업 과정 안내</strong><small>연령·목표별 네 가지 수업</small></span>
+          <span class="menu-arrow" aria-hidden="true">›</span>
+        </button>
+        <button type="button" class="menu-item" data-menu="report">
+          <span class="menu-ico i3" aria-hidden="true">📊</span>
+          <span class="menu-txt"><strong>분기 성장 리포트 안내</strong><small>우리 아이의 성장을 기록하는 리포트</small></span>
+          <span class="menu-arrow" aria-hidden="true">›</span>
+        </button>
+        <button type="button" class="menu-item" data-menu="exhibit">
+          <span class="menu-ico i4" aria-hidden="true">🏛️</span>
+          <span class="menu-txt"><strong>전시·공모전</strong><small>특별 전시회와 공모전 소식</small></span>
+          <span class="menu-arrow" aria-hidden="true">›</span>
+        </button>
+        <button type="button" class="menu-item" data-menu="winter">
+          <span class="menu-ico i5" aria-hidden="true">❄️</span>
+          <span class="menu-txt"><strong>겨울방학·휴강 안내</strong><small>학사 일정과 휴강 기간</small></span>
+          <span class="menu-arrow" aria-hidden="true">›</span>
+        </button>
+      </nav>
+      <button type="button" class="btn btn-kakao btn-big menu-consult" data-consult="menu">💬 상담문의 · 카카오톡 채널</button>
+    </div>
+
+    <div class="menu-detail" id="menuDetail" hidden>
+      <button type="button" class="detail-back" data-menu-back>← 메뉴로</button>
+      <div class="detail-card" id="menuDetailBody"></div>
+    </div>
+  </section>
+
+  <!-- ============ VIEW: 미술 진단 ============ -->
+  <section class="view" id="view-quiz" role="tabpanel" aria-labelledby="tab-quiz">
+    <div class="page-head">
+      <h2 class="page-title">미술 진단</h2>
+      <p class="page-sub">세 단계면 우리 아이에게 맞는 수업을 바로 추천해 드려요.</p>
+    </div>
+
+    <ol class="steps" id="quizSteps" aria-label="미술 진단 단계">
+      <li data-step="1" class="active"><span class="step-num">STEP 01</span><span class="step-lbl">연령 선택</span></li>
+      <li data-step="2"><span class="step-num">STEP 02</span><span class="step-lbl">흥미·성향 선택</span></li>
+      <li data-step="3"><span class="step-num">STEP 03</span><span class="step-lbl">추천 수업 결과</span></li>
+    </ol>
+
+    <div class="quiz-card" id="quizCard">
+      <div class="step-panel" data-panel="1">
+        <p class="quiz-q">STEP 01 · 연령 선택</p>
+        <h3 class="quiz-title">연령대를 선택해 주세요</h3>
+        <div class="option-grid" id="ageOptions"></div>
+      </div>
+
+      <div class="step-panel" data-panel="2" hidden>
+        <p class="quiz-q">STEP 02 · 흥미·성향 선택</p>
+        <h3 class="quiz-title">어떤 그림 활동을 가장 좋아하나요?</h3>
+        <div class="option-list" id="interestOptions"></div>
+        <div class="quiz-back-row">
+          <button type="button" class="btn btn-ghost btn-sm" data-quiz-back>← 이전 단계</button>
+        </div>
+      </div>
+
+      <div class="step-panel" data-panel="3" hidden>
+        <p class="quiz-q">STEP 03 · 추천 수업 결과</p>
+        <div id="quizResult"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ VIEW: 수업 소개 ============ -->
+  <section class="view" id="view-classes" role="tabpanel" aria-labelledby="tab-classes">
+    <div class="page-head">
+      <h2 class="page-title">수업 소개</h2>
+      <p class="page-sub">연령과 분야를 눌러 우리 아이에게 맞는 수업을 찾아보세요.</p>
+    </div>
+
+    <div class="filter-box" role="group" aria-label="수업 필터">
+      <div class="filter-group">
+        <span class="filter-label">연령</span>
+        <div class="chips" id="ageChips">
+          <button type="button" class="chip active" data-age-chip="전체" aria-pressed="true">전체</button>
+          <button type="button" class="chip" data-age-chip="유아" aria-pressed="false">유아</button>
+          <button type="button" class="chip" data-age-chip="초등" aria-pressed="false">초등</button>
+          <button type="button" class="chip" data-age-chip="중고등" aria-pressed="false">중고등</button>
+          <button type="button" class="chip" data-age-chip="성인" aria-pressed="false">성인</button>
+        </div>
+      </div>
+      <div class="filter-group">
+        <span class="filter-label">분야</span>
+        <div class="chips" id="fieldChips">
+          <button type="button" class="chip active" data-field-chip="전체" aria-pressed="true">전체</button>
+          <button type="button" class="chip" data-field-chip="기초미술" aria-pressed="false">기초미술</button>
+          <button type="button" class="chip" data-field-chip="드로잉" aria-pressed="false">드로잉</button>
+          <button type="button" class="chip" data-field-chip="수채화" aria-pressed="false">수채화</button>
+          <button type="button" class="chip" data-field-chip="포트폴리오" aria-pressed="false">포트폴리오</button>
+          <button type="button" class="chip" data-field-chip="디지털·SERA" aria-pressed="false">디지털·SERA</button>
+        </div>
+      </div>
+    </div>
+
+    <p class="class-count" id="classCount" role="status" aria-live="polite"></p>
+    <div class="class-list" id="classList"></div>
+  </section>
+
+</div>
+
+<!-- ============ Bottom tab bar ============ -->
+<nav class="tabbar" role="tablist" aria-label="주요 메뉴">
+  <button type="button" class="tab-btn active" id="tab-home" role="tab" aria-selected="true" aria-controls="view-home" data-view="home">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg>
+    <span>홈</span>
+  </button>
+  <button type="button" class="tab-btn" id="tab-menu" role="tab" aria-selected="false" aria-controls="view-menu" data-view="menu">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>
+    <span>메뉴</span>
+  </button>
+  <button type="button" class="tab-btn" id="tab-quiz" role="tab" aria-selected="false" aria-controls="view-quiz" data-view="quiz">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg>
+    <span>미술 진단</span>
+  </button>
+  <button type="button" class="tab-btn" id="tab-classes" role="tab" aria-selected="false" aria-controls="view-classes" data-view="classes">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.3 0 2-.8 2-1.8 0-.6-.3-1-.6-1.5-.3-.4-.5-.8-.5-1.3 0-1 .8-1.7 1.8-1.7H17a4 4 0 0 0 4-4c0-4.1-4-7.7-9-7.7z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10.5" cy="7.5" r="1"/><circle cx="14.5" cy="7.5" r="1"/><circle cx="17" cy="11" r="1"/></svg>
+    <span>수업 소개</span>
+  </button>
+</nav>
+
+<!-- ============ 상담 문의 안내 시트 ============ -->
+<div class="sheet-backdrop" id="consultSheet" aria-hidden="true">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="sheet-bar" aria-hidden="true"></div>
+    <h2 class="sheet-title" id="sheetTitle">상담 문의 안내</h2>
+    <p class="sheet-desc">궁금한 점은 카카오톡 채널 ‘귀큰여우창작소 송파위례’로 편하게 남겨 주세요. 아래 버튼을 누르면 채널 대화방으로 연결돼요.</p>
+    <div class="sheet-summary" id="sheetSummary" hidden></div>
+    <a class="btn btn-kakao btn-big" id="kakaoLink" href="https://pf.kakao.com/_SVDpT" target="_blank" rel="noopener">💬 카카오톡 채널 상담 열기</a>
+    <button type="button" class="btn btn-soft" id="copyMsgBtn">상담 메시지 복사하기</button>
+    <p class="sheet-copy-msg" id="copyMsgState" role="status" aria-live="polite"></p>
+    <p class="sheet-note">카카오톡 채널 주소 · pf.kakao.com/_SVDpT</p>
+    <button type="button" class="btn btn-ghost" data-close-sheet>닫기</button>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* =========================================================
+     데이터
+     ========================================================= */
+  var PROGRAMS = [
+    {
+      id: 'creative', name: '창의·표현반', emoji: '🦊',
+      ages: ['유아', '초등'], fields: ['기초미술', '드로잉'],
+      tagline: '상상과 이야기를 그림으로 마음껏 펼치는 반',
+      desc: '상상 속 이야기를 자유롭게 그림으로 풀어내며 색과 재료를 탐색해요.',
+      points: ['이야기·캐릭터 상상 그리기', '색과 재료 자유 탐색', '내 그림 소개하고 나누기']
+    },
+    {
+      id: 'basic', name: '기초 드로잉·수채화반', emoji: '🎨',
+      ages: ['초등', '중고등'], fields: ['기초미술', '드로잉', '수채화'],
+      tagline: '관찰과 소묘, 수채화의 기본기를 차근차근 쌓는 반',
+      desc: '사물을 관찰하며 소묘의 기본기를 다지고, 수채화의 물·색 조절을 익혀요.',
+      points: ['사물 관찰 소묘', '수채화 물·색 조절', '빛과 그림자로 입체감 표현']
+    },
+    {
+      id: 'portfolio', name: '전공·포트폴리오반', emoji: '🎓',
+      ages: ['중고등', '성인'], fields: ['드로잉', '수채화', '포트폴리오'],
+      tagline: '진로와 전공에 맞춰 포트폴리오를 완성도 있게 준비하는 반',
+      desc: '진로와 전공에 맞춰 개인 작품과 포트폴리오를 밀도 있게 완성해요.',
+      points: ['인물·정물 집중 소묘', '개인 작품 기획하고 완성', '작품 설명·포트폴리오 정리']
+    },
+    {
+      id: 'adult', name: '성인 취미미술반', emoji: '☕',
+      ages: ['성인'], fields: ['기초미술', '드로잉', '수채화'],
+      tagline: '그리고 싶은 주제를 편안하게 즐기는 반',
+      desc: '그리고 싶은 주제를 편안하게 즐기며 드로잉과 색채 표현을 배워요.',
+      points: ['좋아하는 소재로 드로잉', '수채화·색채 표현 연습', '완성한 작품으로 기록 남기기']
+    },
+    {
+      id: 'sera', name: 'SERA 주니어 아트 마스터', emoji: '✨',
+      ages: ['유아', '초등', '중고등'], fields: ['디지털·SERA'],
+      tagline: '더중앙플러스 × 귀큰여우창작소 × SDX재단 겨울방학 특강',
+      desc: '인문·예술 주제로 스케치·회화·입체 조형을 거쳐 작품 발표까지 완성하는 겨울방학 특강이에요.',
+      points: ['2027년 1~2월 · 주 1회 90~120분', '유아 6회 / 초·중·고 4회', '선정릉 · 송파위례 · 하남감일'],
+      note: '정가 450,000원 → 론칭 특가 270,000원 (40% 할인) · 선착순 100명 (12월 27일 마감)',
+      link: { href: 'https://foxart.co.kr/sera-master', label: 'SERA 특강 자세히 보기' }
+    }
+  ];
+  function programById(id) {
+    for (var i = 0; i < PROGRAMS.length; i++) { if (PROGRAMS[i].id === id) return PROGRAMS[i]; }
+    return PROGRAMS[0];
+  }
+
+  var AGES = [
+    { key: 'preschool', label: '유아', desc: '5~7세', emoji: '🧸' },
+    { key: 'elementary', label: '초등', desc: '초등학생', emoji: '🎒' },
+    { key: 'teen', label: '중·고등', desc: '중·고등학생', emoji: '🎓' },
+    { key: 'adult', label: '성인', desc: '20세 이상', emoji: '☕' }
+  ];
+  var INTERESTS = [
+    { key: 'story', label: '상상 속 이야기를 그려요', desc: '이야기 · 캐릭터 · 판타지', emoji: '🦄' },
+    { key: 'base', label: '그림의 기초부터 차근차근', desc: '선 · 색 · 관찰의 기본기', emoji: '✏️' },
+    { key: 'observe', label: '사람·사물을 자세히 관찰해요', desc: '인물 · 정물 · 풍경 소묘', emoji: '👀' },
+    { key: 'portfolio', label: '진로·전공 작품을 준비해요', desc: '포트폴리오 · 개인 작품', emoji: '📁' },
+    { key: 'hobby', label: '취미로 즐겁게 그리고 싶어요', desc: '힐링 · 자유 주제', emoji: '🌷' }
+  ];
+
+  var AGE_LINE = {
+    preschool: '유아기는 색과 형태를 자유롭게 탐색하며 그리는 즐거움을 키우는 시기예요.',
+    elementary: '초등기는 기초를 다지면서 자기만의 표현을 넓혀 가는 시기예요.',
+    teen: '중·고등기는 기본기와 진로에 맞춘 작품을 함께 준비하는 시기예요.',
+    adult: '성인은 목표에 맞춰 기본기부터 취미까지 자유롭게 선택할 수 있어요.'
+  };
+  var INTEREST_LINE = {
+    story: '상상과 이야기를 그림으로 풀어내는 걸 좋아하니',
+    base: '그림의 기초를 차근차근 배우고 싶어 하니',
+    observe: '사람이나 사물을 자세히 관찰하고 표현하는 걸 좋아하니',
+    portfolio: '진로·전공에 맞춘 작품 준비에 관심이 있으니',
+    hobby: '부담 없이 취미로 즐겁게 그리고 싶으니'
+  };
+  var CLASS_LINE = {
+    creative: '색과 재료를 자유롭게 탐색하며 생각을 그림으로 펼치는 창의·표현반을 추천해요.',
+    basic: '관찰과 소묘, 수채화의 기본기를 차근차근 쌓는 기초 드로잉·수채화반을 추천해요.',
+    portfolio: '기획부터 완성까지 작품을 밀도 있게 준비하는 전공·포트폴리오반을 추천해요.',
+    adult: '좋아하는 주제를 편안하게 이어 가며 드로잉과 색채를 즐기는 성인 취미미술반을 추천해요.'
+  };
+
+  function recommendClass(age, interest) {
+    if (age === 'preschool') return 'creative';
+    if (age === 'elementary') {
+      if (interest === 'story' || interest === 'hobby') return 'creative';
+      if (interest === 'portfolio') return 'portfolio';
+      return 'basic';
+    }
+    if (age === 'teen') {
+      return interest === 'portfolio' ? 'portfolio' : 'basic';
+    }
+    return interest === 'portfolio' ? 'portfolio' : 'adult';
+  }
+
+  /* =========================================================
+     탭 전환
+     ========================================================= */
+  var VIEW_IDS = { home: 'view-home', menu: 'view-menu', quiz: 'view-quiz', classes: 'view-classes' };
+  var tabButtons = Array.prototype.slice.call(document.querySelectorAll('.tab-btn'));
+  var viewPanels = Array.prototype.slice.call(document.querySelectorAll('.view'));
+
+  function showView(name, opts) {
+    if (!VIEW_IDS[name]) name = 'home';
+    viewPanels.forEach(function (p) { p.classList.toggle('active', p.id === VIEW_IDS[name]); });
+    tabButtons.forEach(function (t) {
+      var on = t.getAttribute('data-view') === name;
+      t.classList.toggle('active', on);
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    if (!(opts && opts.keepScroll)) {
+      try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { window.scrollTo(0, 0); }
+    }
+    try { history.replaceState(null, '', '#' + name); } catch (e) {}
+  }
+  function viewFromHash() {
+    var h = (location.hash || '').replace('#', '');
+    return VIEW_IDS[h] ? h : 'home';
+  }
+
+  /* =========================================================
+     메뉴 카테고리 상세
+     ========================================================= */
+  var MENU_HTML = {
+    story:
+      '<h3 class="detail-title">귀큰여우 이야기</h3>' +
+      '<p class="detail-lead">아이의 생각과 이야기를 그림으로 풀어내는 미술창작소예요.</p>' +
+      '<p class="detail-text">귀큰여우창작소 송파위례는 유아부터 성인까지 연령과 목표에 맞춰 미술을 배우는 공간이에요. 아이의 상상력을 존중하고, 관찰하고 표현하고 끝까지 완성하는 과정을 함께해요.</p>' +
+      '<div class="tag-row"><span class="mini-tag">상상력 존중</span><span class="mini-tag">관찰 · 표현 · 완성</span><span class="mini-tag">연령별 맞춤 수업</span></div>',
+    classes:
+      '<h3 class="detail-title">수업 과정 안내</h3>' +
+      '<p class="detail-text">연령과 목표에 맞춰 네 가지 수업을 운영해요. 겨울방학에는 SERA 주니어 아트 마스터 특강도 열려요.</p>' +
+      '<ul class="detail-list">' +
+        '<li><strong>창의·표현반</strong> — 상상과 이야기를 마음껏 그림으로 펼쳐요 (유아·초등)</li>' +
+        '<li><strong>기초 드로잉·수채화반</strong> — 관찰과 소묘, 수채화 기본기를 차근차근 (초등·중고등)</li>' +
+        '<li><strong>전공·포트폴리오반</strong> — 진로·전공에 맞춘 작품과 포트폴리오 준비 (중고등·성인)</li>' +
+        '<li><strong>성인 취미미술반</strong> — 그리고 싶은 주제를 편안하게 즐기기 (성인)</li>' +
+      '</ul>' +
+      '<button type="button" class="btn btn-primary" data-goto="classes">수업 소개에서 자세히 보기 →</button>',
+    report:
+      '<h3 class="detail-title">분기 성장 리포트 안내</h3>' +
+      '<p class="detail-text">분기마다 아이의 수업 흐름과 대표 작품, 성장 포인트, 출석·일정을 한눈에 볼 수 있는 성장 리포트를 정리해요.</p>' +
+      '<p class="detail-text">재원생 학부모님께는 아이별 맞춤 리포트로 따로 안내드리고, 아래 버튼에서는 일반 분기 성장 리포트를 확인할 수 있어요.</p>' +
+      '<a class="btn btn-primary" href="report.html">분기 성장 리포트 보기 →</a>' +
+      '<p class="detail-note">재원생 학부모님께는 아이별 맞춤 리포트가 따로 안내돼요.</p>',
+    exhibit:
+      '<h3 class="detail-title">전시·공모전</h3>' +
+      '<a class="link-card" href="exhibition-2026.html"><strong>2026 한·프랑스 미술교류 공모전 수상작 특별 전시회</strong><span>2026.12.8 ~ 2027.1.6 · 알파갤러리 5층 (남대문)</span><span class="link-go">전시 안내 보기 →</span></a>' +
+      '<a class="link-card" href="contest.html"><strong>2026 한·프랑스 미술교류 공모전</strong><span>SDG를 주제로 한 자유화 공모 · 수상작 파리·도쿄·뉴욕 전시 기회</span><span class="link-go">공모전 안내 보기 →</span></a>',
+    winter:
+      '<h3 class="detail-title">겨울방학·휴강 안내</h3>' +
+      '<ul class="detail-list">' +
+        '<li><strong>12월 25일(금)</strong> 크리스마스 정상 수업</li>' +
+        '<li><strong>5주차 휴강</strong> 2026.12.27 ~ 2027.1.2 / 2027.2.7 ~ 2.13 (보강만 가능)</li>' +
+        '<li><strong>센터 겨울방학</strong> 2026.12.30 ~ 2027.1.1 (보강 미진행)</li>' +
+        '<li><strong>보강 예약</strong> 수업 1일 전까지 예약 필수</li>' +
+      '</ul>' +
+      '<a class="link-card" href="https://foxart.co.kr/sera-master" target="_blank" rel="noopener"><strong>SERA 주니어 아트 마스터 겨울방학 특강</strong><span>2027년 1~2월 · 유아 6회 / 초·중·고 4회 · 12월 27일 마감</span><span class="link-go">특강 자세히 보기 →</span></a>'
+  };
+
+  var menuHome = document.getElementById('menuHome');
+  var menuDetail = document.getElementById('menuDetail');
+  var menuDetailBody = document.getElementById('menuDetailBody');
+
+  function openMenuDetail(key) {
+    if (!MENU_HTML[key]) return;
+    menuDetailBody.innerHTML = MENU_HTML[key];
+    menuHome.hidden = true;
+    menuDetail.hidden = false;
+    try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { window.scrollTo(0, 0); }
+  }
+  function closeMenuDetail() {
+    menuDetail.hidden = true;
+    menuHome.hidden = false;
+  }
+
+  /* =========================================================
+     미술 진단 (3단계)
+     ========================================================= */
+  var quizState = { step: 1, age: null, interest: null, resultId: null };
+  var ageOptionsEl = document.getElementById('ageOptions');
+  var interestOptionsEl = document.getElementById('interestOptions');
+  var quizResultEl = document.getElementById('quizResult');
+  var stepItems = Array.prototype.slice.call(document.querySelectorAll('#quizSteps li'));
+  var stepPanels = Array.prototype.slice.call(document.querySelectorAll('.step-panel'));
+
+  function renderAgeOptions() {
+    ageOptionsEl.innerHTML = AGES.map(function (a) {
+      var sel = quizState.age === a.key;
+      return '<button type="button" class="option-tile' + (sel ? ' selected' : '') + '" data-age="' + a.key + '" aria-pressed="' + (sel ? 'true' : 'false') + '">' +
+        '<span class="option-emoji" aria-hidden="true">' + a.emoji + '</span>' +
+        '<span class="option-label">' + a.label + '</span>' +
+        '<span class="option-desc">' + a.desc + '</span></button>';
+    }).join('');
+  }
+  function renderInterestOptions() {
+    interestOptionsEl.innerHTML = INTERESTS.map(function (it) {
+      var sel = quizState.interest === it.key;
+      return '<button type="button" class="option-row' + (sel ? ' selected' : '') + '" data-interest="' + it.key + '" aria-pressed="' + (sel ? 'true' : 'false') + '">' +
+        '<span class="option-emoji" aria-hidden="true">' + it.emoji + '</span>' +
+        '<span class="row-txt"><span class="option-label">' + it.label + '</span><span class="option-desc">' + it.desc + '</span></span>' +
+        '<span class="option-arrow" aria-hidden="true">›</span></button>';
+    }).join('');
+  }
+  function labelOfAge(key) {
+    for (var i = 0; i < AGES.length; i++) { if (AGES[i].key === key) return AGES[i]; }
+    return null;
+  }
+  function labelOfInterest(key) {
+    for (var i = 0; i < INTERESTS.length; i++) { if (INTERESTS[i].key === key) return INTERESTS[i]; }
+    return null;
+  }
+  function renderQuizResult() {
+    var id = recommendClass(quizState.age, quizState.interest);
+    quizState.resultId = id;
+    var p = programById(id);
+    var age = labelOfAge(quizState.age);
+    var it = labelOfInterest(quizState.interest);
+    var reason = AGE_LINE[quizState.age] + ' ' + INTEREST_LINE[quizState.interest] + ' ' + CLASS_LINE[id];
+    var acts = p.points.map(function (x) { return '<li>' + x + '</li>'; }).join('');
+    quizResultEl.innerHTML =
+      '<div class="result-head">' +
+        '<span class="result-emoji" aria-hidden="true">' + p.emoji + '</span>' +
+        '<div><span class="result-badge">추천 수업</span>' +
+        '<h3 class="result-name">' + p.name + '</h3>' +
+        '<p class="result-tagline">' + p.tagline + '</p></div>' +
+      '</div>' +
+      '<div class="result-summary">' +
+        '<span class="mini-tag">' + age.emoji + ' ' + age.label + '</span>' +
+        '<span class="mini-tag">' + it.emoji + ' ' + it.label + '</span>' +
+      '</div>' +
+      '<div class="result-block"><h4>맞춤 추천 이유</h4><p>' + reason + '</p></div>' +
+      '<div class="result-block"><h4>추천 활동</h4><ul class="result-activities">' + acts + '</ul></div>' +
+      '<div class="result-actions">' +
+        '<button type="button" class="btn btn-primary btn-big" data-consult="quiz">💬 상담 요청하기</button>' +
+        '<button type="button" class="btn btn-ghost" data-quiz-reset>다시 진단하기</button>' +
+      '</div>';
+  }
+  function setQuizStep(step) {
+    quizState.step = step;
+    stepPanels.forEach(function (p) { p.hidden = Number(p.getAttribute('data-panel')) !== step; });
+    stepItems.forEach(function (li) {
+      var n = Number(li.getAttribute('data-step'));
+      li.classList.toggle('active', n === step);
+      li.classList.toggle('done', n < step);
+      if (n === step) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current');
+    });
+    if (step === 1) renderAgeOptions();
+    if (step === 2) renderInterestOptions();
+    if (step === 3) renderQuizResult();
+  }
+  function resetQuiz() {
+    quizState.age = null;
+    quizState.interest = null;
+    quizState.resultId = null;
+    setQuizStep(1);
+  }
+  function quizSummaryText() {
+    if (!quizState.age || !quizState.interest || !quizState.resultId) return '';
+    var p = programById(quizState.resultId);
+    var age = labelOfAge(quizState.age);
+    var it = labelOfInterest(quizState.interest);
+    return '[미술 진단 결과]\n연령: ' + age.label + ' · 흥미·성향: ' + it.label + '\n추천 수업: ' + p.name;
+  }
+
+  /* =========================================================
+     수업 소개 (필터)
+     ========================================================= */
+  var ageFilter = '전체';
+  var fieldFilter = '전체';
+  var classListEl = document.getElementById('classList');
+  var classCountEl = document.getElementById('classCount');
+
+  function renderClasses() {
+    var list = PROGRAMS.filter(function (c) {
+      var okAge = ageFilter === '전체' || c.ages.indexOf(ageFilter) !== -1;
+      var okField = fieldFilter === '전체' || c.fields.indexOf(fieldFilter) !== -1;
+      return okAge && okField;
+    });
+    classCountEl.textContent = '조건에 맞는 수업 ' + list.length + '개';
+    if (!list.length) {
+      classListEl.innerHTML = '<div class="empty-state">조건에 맞는 수업이 없어요.<br>다른 조건을 눌러 보시거나 상담으로 문의해 주세요.</div>';
+      return;
+    }
+    classListEl.innerHTML = list.map(function (c) {
+      var tags = c.ages.map(function (a) { return '<span class="tag tag-age">' + a + '</span>'; }).join('') +
+        c.fields.map(function (f) { return '<span class="tag tag-field">' + f + '</span>'; }).join('');
+      var points = c.points.map(function (x) { return '<li>' + x + '</li>'; }).join('');
+      var note = c.note ? '<p class="class-note">' + c.note + '</p>' : '';
+      var linkBtn = c.link ? '<a class="btn btn-primary" href="' + c.link.href + '" target="_blank" rel="noopener">' + c.link.label + '</a>' : '';
+      var consultBtn = '<button type="button" class="btn btn-soft" data-consult="class" data-class-name="' + c.name + '">상담 문의</button>';
+      return '<article class="class-card" data-class-id="' + c.id + '">' +
+        '<div class="class-top"><span class="class-emoji" aria-hidden="true">' + c.emoji + '</span>' +
+        '<div><h3 class="class-name">' + c.name + '</h3><p class="class-tagline">' + c.tagline + '</p></div></div>' +
+        '<p class="class-desc">' + c.desc + '</p>' +
+        '<div class="class-tags">' + tags + '</div>' +
+        '<ul class="class-points">' + points + '</ul>' +
+        note +
+        '<div class="class-actions">' + linkBtn + consultBtn + '</div>' +
+      '</article>';
+    }).join('');
+  }
+
+  /* =========================================================
+     상담 문의 안내 시트
+     ========================================================= */
+  var sheet = document.getElementById('consultSheet');
+  var sheetSummaryEl = document.getElementById('sheetSummary');
+  var copyMsgState = document.getElementById('copyMsgState');
+  var copyText = '';
+  var lastFocus = null;
+
+  function openSheet(summaryText) {
+    lastFocus = document.activeElement;
+    if (summaryText) {
+      sheetSummaryEl.textContent = summaryText;
+      sheetSummaryEl.hidden = false;
+      copyText = '안녕하세요, 귀큰여우창작소 송파위례 상담 문의드립니다.\n' + summaryText;
+    } else {
+      sheetSummaryEl.hidden = true;
+      sheetSummaryEl.textContent = '';
+      copyText = '안녕하세요, 귀큰여우창작소 송파위례 상담 문의드립니다.';
+    }
+    copyMsgState.textContent = '';
+    sheet.classList.add('open');
+    sheet.setAttribute('aria-hidden', 'false');
+    var closeBtn = sheet.querySelector('[data-close-sheet]');
+    if (closeBtn) { try { closeBtn.focus(); } catch (e) {} }
+  }
+  function closeSheet() {
+    sheet.classList.remove('open');
+    sheet.setAttribute('aria-hidden', 'true');
+    if (lastFocus && typeof lastFocus.focus === 'function') { try { lastFocus.focus(); } catch (e) {} }
+  }
+  function copyConsultMessage() {
+    var text = copyText;
+    function done(ok) {
+      copyMsgState.textContent = ok ? '복사했어요. 카카오톡 채널 대화방에 붙여넣어 주세요.' : '복사가 되지 않으면 위 버튼으로 채널을 열어 상담을 남겨 주세요.';
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(true); }, function () { fallbackCopy(text, done); });
+    } else {
+      fallbackCopy(text, done);
+    }
+  }
+  function fallbackCopy(text, done) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      ta.style.top = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      done(!!ok);
+    } catch (e) { done(false); }
+  }
+
+  /* =========================================================
+     이벤트 (위임)
+     ========================================================= */
+  document.addEventListener('click', function (e) {
+    var el = e.target;
+    if (!el || !el.closest) return;
+
+    var tabBtn = el.closest('.tab-btn[data-view]');
+    if (tabBtn) { showView(tabBtn.getAttribute('data-view')); return; }
+
+    var gotoBtn = el.closest('[data-goto]');
+    if (gotoBtn) { showView(gotoBtn.getAttribute('data-goto')); return; }
+
+    var menuBtn = el.closest('[data-menu]');
+    if (menuBtn) { openMenuDetail(menuBtn.getAttribute('data-menu')); return; }
+
+    var backBtn = el.closest('[data-menu-back]');
+    if (backBtn) { closeMenuDetail(); return; }
+
+    var ageBtn = el.closest('[data-age]');
+    if (ageBtn) {
+      quizState.age = ageBtn.getAttribute('data-age');
+      setQuizStep(2);
+      return;
+    }
+    var intBtn = el.closest('[data-interest]');
+    if (intBtn) {
+      quizState.interest = intBtn.getAttribute('data-interest');
+      setQuizStep(3);
+      return;
+    }
+    var qBack = el.closest('[data-quiz-back]');
+    if (qBack) { setQuizStep(1); return; }
+    var qReset = el.closest('[data-quiz-reset]');
+    if (qReset) { resetQuiz(); return; }
+
+    var ageChip = el.closest('[data-age-chip]');
+    if (ageChip) {
+      ageFilter = ageChip.getAttribute('data-age-chip');
+      Array.prototype.forEach.call(document.querySelectorAll('[data-age-chip]'), function (c) {
+        var on = c === ageChip;
+        c.classList.toggle('active', on);
+        c.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      renderClasses();
+      return;
+    }
+    var fieldChip = el.closest('[data-field-chip]');
+    if (fieldChip) {
+      fieldFilter = fieldChip.getAttribute('data-field-chip');
+      Array.prototype.forEach.call(document.querySelectorAll('[data-field-chip]'), function (c) {
+        var on = c === fieldChip;
+        c.classList.toggle('active', on);
+        c.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      renderClasses();
+      return;
+    }
+
+    var consultBtn = el.closest('[data-consult]');
+    if (consultBtn) {
+      var kind = consultBtn.getAttribute('data-consult');
+      if (kind === 'quiz') {
+        openSheet(quizSummaryText() || '미술 진단 상담 문의드립니다.');
+      } else if (kind === 'class') {
+        var cname = consultBtn.getAttribute('data-class-name') || '';
+        openSheet(cname ? '관심 수업: ' + cname : '');
+      } else {
+        openSheet('');
+      }
+      return;
+    }
+
+    if (el.closest('[data-close-sheet]')) { closeSheet(); return; }
+    if (el === sheet) { closeSheet(); return; }
+  });
+
+  document.getElementById('copyMsgBtn').addEventListener('click', copyConsultMessage);
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && sheet.classList.contains('open')) closeSheet();
+  });
+
+  /* =========================================================
+     초기화
+     ========================================================= */
+  renderClasses();
+  setQuizStep(1);
+  showView(viewFromHash(), { keepScroll: true });
+  window.addEventListener('hashchange', function () { showView(viewFromHash()); });
+})();
+</script>
+</body>
+</html>
