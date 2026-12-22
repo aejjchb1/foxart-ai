@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>귀큰여우창작소 월간 성장 리포트 — 카카오톡으로 공유</title>
+<meta name="description" content="귀큰여우창작소 월간 성장 리포트를 카카오톡으로 보내 보세요.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="귀큰여우창작소">
+<meta property="og:title" content="귀큰여우창작소 월간 성장 리포트">
+<meta property="og:description" content="우리 아이의 수업 현황, 작품 분석, 성장 비교를 한눈에 확인해 보세요.">
+<meta property="og:image" content="https://aejjchb1.github.io/foxart-ai/smart-gwikeuni-cover.jpg">
+<meta property="og:image:width" content="800">
+<meta property="og:image:height" content="800">
+<meta property="og:url" content="https://aejjchb1.github.io/foxart-ai/share.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="귀큰여우창작소 월간 성장 리포트">
+<meta name="twitter:description" content="우리 아이의 수업 현황, 작품 분석, 성장 비교를 한눈에 확인해 보세요.">
+<meta name="twitter:image" content="https://aejjchb1.github.io/foxart-ai/smart-gwikeuni-cover.jpg">
+<meta name="theme-color" content="#b9dcff">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700;800&display=swap">
+<style>
+:root{
+  --sky:#bfe4ff;
+  --lilac:#e6d9ff;
+  --ink:#2b2552;
+  --mute:#6a6590;
+  --white:#ffffff;
+  --line:#e7e1f5;
+  --accent:#6c4fd8;
+  --accent-deep:#5137b8;
+  --kakao:#FEE500;
+  --kakao-ink:#3C1E1E;
+  --shadow:0 18px 44px rgba(76,58,160,.18);
+}
+*{box-sizing:border-box}
+html,body{min-height:100%}
+body{
+  margin:0;
+  color:var(--ink);
+  font-family:"Noto Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  word-break:keep-all;
+  background:linear-gradient(160deg,#a9d9ff 0%,#c7dcff 38%,#dccdff 72%,#f1d9ff 100%);
+  background-attachment:fixed;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  padding:28px 16px 40px;
+  padding-top:calc(env(safe-area-inset-top,0px) + 28px);
+  padding-bottom:calc(env(safe-area-inset-bottom,0px) + 40px);
+  position:relative;
+  overflow-x:hidden;
+}
+/* 배경 장식 별 */
+body::before,body::after{
+  content:"";
+  position:fixed;
+  width:280px;height:280px;
+  border-radius:50%;
+  filter:blur(46px);
+  opacity:.55;
+  pointer-events:none;
+  z-index:0;
+}
+body::before{background:#8fd0ff;top:-90px;left:-80px}
+body::after{background:#d6b6ff;bottom:-110px;right:-90px}
+
+.wrap{width:100%;max-width:470px;position:relative;z-index:1}
+
+header.hero{text-align:center;margin-bottom:18px}
+.brand{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:7px 15px;border-radius:999px;
+  background:rgba(255,255,255,.72);
+  border:1px solid rgba(255,255,255,.95);
+  font-size:13px;font-weight:700;color:#5b45b8;
+  letter-spacing:-.01em;
+  box-shadow:0 4px 14px rgba(91,69,184,.12);
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+}
+.brand .spark{font-size:15px;line-height:1}
+h1.page-title{
+  font-family:"Jua","Noto Sans KR",sans-serif;
+  font-size:clamp(25px,6.6vw,31px);
+  line-height:1.3;
+  margin:14px 0 6px;
+  letter-spacing:-.02em;
+  color:#33237a;
+  text-shadow:0 2px 0 rgba(255,255,255,.65);
+}
+p.page-sub{margin:0;color:#5a5490;font-size:14.5px;font-weight:500}
+
+/* 미리보기 카드 */
+.card{
+  background:var(--white);
+  border-radius:24px;
+  overflow:hidden;
+  box-shadow:var(--shadow);
+  border:1px solid rgba(255,255,255,.9);
+}
+.cover-box{position:relative;background:#e9e2ff;aspect-ratio:1/1}
+.cover-box img{display:block;width:100%;height:100%;object-fit:cover}
+.cover-tag{
+  position:absolute;top:14px;left:14px;
+  background:rgba(51,35,122,.78);color:#fff;
+  font-size:12px;font-weight:700;letter-spacing:.02em;
+  padding:5px 11px;border-radius:999px;
+  backdrop-filter:blur(6px);
+  -webkit-backdrop-filter:blur(6px);
+}
+.card-body{padding:20px 20px 17px}
+.card-body h2{
+  margin:0 0 8px;
+  font-size:20px;line-height:1.38;font-weight:800;
+  letter-spacing:-.02em;color:var(--ink);
+}
+.card-body p{
+  margin:0;color:var(--mute);font-size:15px;line-height:1.62;
+}
+.card-foot{
+  padding:0 20px 20px;
+}
+.preview-btn{
+  display:block;width:100%;text-align:center;
+  padding:12px 16px;border-radius:13px;
+  background:#f4f0ff;color:var(--accent-deep);
+  font-weight:700;font-size:15px;
+  border:1px solid #e2d8ff;
+  pointer-events:none;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+
+/* 공유 버튼 */
+.share-area{margin-top:18px}
+.btn-kakao{
+  display:flex;align-items:center;justify-content:center;gap:9px;
+  width:100%;
+  border:0;cursor:pointer;
+  padding:18px 20px;
+  border-radius:18px;
+  background:var(--kakao);
+  color:var(--kakao-ink);
+  font-family:inherit;
+  font-size:18px;font-weight:800;letter-spacing:-.01em;
+  box-shadow:0 10px 24px rgba(180,150,0,.28), inset 0 -2px 0 rgba(0,0,0,.05);
+  transition:transform .12s ease, box-shadow .12s ease, filter .12s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.btn-kakao svg{flex:none}
+.btn-kakao:hover{filter:brightness(.97)}
+.btn-kakao:active{transform:translateY(2px);box-shadow:0 4px 12px rgba(180,150,0,.25)}
+.btn-kakao:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.btn-kakao[disabled]{opacity:.6;cursor:wait}
+.share-hint{
+  margin:10px 2px 0;text-align:center;
+  font-size:12.5px;color:#625d8c;line-height:1.5;
+}
+
+/* 안내 메시지 */
+.msg{
+  display:none;
+  margin-top:12px;
+  padding:13px 15px;
+  border-radius:14px;
+  font-size:13.5px;line-height:1.55;
+  background:#fff;
+  border:1px solid var(--line);
+  color:var(--ink);
+  box-shadow:0 6px 18px rgba(76,58,160,.08);
+}
+.msg.show{display:block;animation:pop .18s ease-out}
+.msg.error{background:#fff3f1;border-color:#ffd3cb;color:#8e2c1c}
+.msg.ok{background:#f0fbf3;border-color:#c8eed5;color:#1d6b3a}
+.msg strong{display:block;font-weight:700;margin-bottom:2px}
+.msg .code{display:inline-block;margin-top:6px;font-size:12px;color:#9a4a3a;background:#ffe6e0;padding:2px 8px;border-radius:6px}
+@keyframes pop{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+
+/* 편집 영역 */
+details.edit{
+  margin-top:14px;
+  background:rgba(255,255,255,.78);
+  border:1px solid rgba(255,255,255,.95);
+  border-radius:18px;
+  box-shadow:0 8px 22px rgba(76,58,160,.10);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+  overflow:hidden;
+}
+details.edit summary{
+  list-style:none;
+  cursor:pointer;
+  padding:15px 18px;
+  font-size:14.5px;font-weight:700;color:#4a3fa0;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  -webkit-tap-highlight-color:transparent;
+  user-select:none;
+}
+details.edit summary::-webkit-details-marker{display:none}
+details.edit summary .chev{
+  width:24px;height:24px;border-radius:50%;
+  background:#efe9ff;color:var(--accent);
+  display:grid;place-items:center;
+  font-size:12px;transition:transform .18s ease;
+  flex:none;
+}
+details.edit[open] summary .chev{transform:rotate(180deg)}
+details.edit .fields{
+  padding:2px 18px 18px;
+  display:grid;gap:13px;
+}
+.field label{
+  display:block;
+  font-size:12.5px;font-weight:700;color:#5a5490;
+  margin-bottom:6px;
+}
+.field input,.field textarea{
+  width:100%;
+  font-family:inherit;
+  font-size:15px;color:var(--ink);
+  background:#fff;
+  border:1.5px solid #ddd5f2;
+  border-radius:11px;
+  padding:11px 13px;
+  line-height:1.5;
+  transition:border-color .15s ease, box-shadow .15s ease;
+  -webkit-appearance:none;
+}
+.field textarea{resize:vertical;min-height:76px}
+.field input:focus,.field textarea:focus{
+  outline:none;
+  border-color:var(--accent);
+  box-shadow:0 0 0 3px rgba(108,79,216,.14);
+}
+.field .counter{font-size:11.5px;color:#8b86ad;text-align:right;margin-top:4px}
+.field .counter.warn{color:#b5541e}
+.reset-row{display:flex;justify-content:flex-end}
+.btn-reset{
+  border:1px solid #ddd5f2;background:#fff;color:#5a5490;
+  font-family:inherit;font-size:12.5px;font-weight:700;
+  padding:7px 13px;border-radius:999px;cursor:pointer;
+}
+.btn-reset:hover{background:#f6f3ff}
+
+footer.foot{
+  margin-top:22px;text-align:center;
+  font-size:12px;color:#6b6694;line-height:1.6;
+}
+footer.foot a{color:#51409e;text-decoration:underline;text-underline-offset:2px}
+
+@media (max-width:360px){
+  .card-body{padding:17px 16px 14px}
+  .card-foot{padding:0 16px 16px}
+  .btn-kakao{font-size:17px;padding:16px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <span class="brand"><span class="spark" aria-hidden="true">✨</span>귀큰여우창작소</span>
+    <h1 class="page-title">카카오톡으로 공유하기</h1>
+    <p class="page-sub">아래 카드가 그대로 카카오톡에 전해져요.</p>
+  </header>
+
+  <main class="card" aria-label="공유 미리보기 카드">
+    <div class="cover-box">
+      <span class="cover-tag">미리보기</span>
+      <img id="previewImage" src="https://aejjchb1.github.io/foxart-ai/smart-gwikeuni-cover.jpg"
+           alt="귀큰여우창작소 월간 성장 리포트 커버" width="800" height="800">
+    </div>
+    <div class="card-body">
+      <h2 id="previewTitle">귀큰여우창작소 월간 성장 리포트</h2>
+      <p id="previewDesc">우리 아이의 수업 현황, 작품 분석, 성장 비교를 한눈에 확인해 보세요.</p>
+    </div>
+    <div class="card-foot">
+      <span class="preview-btn" id="previewBtn">자세히 보기</span>
+    </div>
+  </main>
+
+  <section class="share-area">
+    <button type="button" class="btn-kakao" id="kakaoShareBtn">
+      <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+        <path fill="#3C1E1E" d="M12 3C6.48 3 2 6.54 2 10.9c0 2.79 1.86 5.24 4.65 6.63-.2.72-.73 2.62-.84 3.03-.14.5.19.49.4.35.17-.11 2.64-1.79 3.71-2.52.66.1 1.35.16 2.08.16 5.52 0 10-3.54 10-7.9C22 6.54 17.52 3 12 3z"/>
+      </svg>
+      카카오톡으로 보내기
+    </button>
+    <p class="share-hint">누르면 카카오톡 대화방을 고를 수 있는 창이 열려요.</p>
+
+    <div class="msg" id="msgBox" role="status" aria-live="polite"></div>
+  </section>
+
+  <details class="edit">
+    <summary>
+      <span>제목 · 설명 · 링크 바꿔서 보내기</span>
+      <span class="chev" aria-hidden="true">▾</span>
+    </summary>
+    <div class="fields">
+      <div class="field">
+        <label for="inTitle">제목</label>
+        <input id="inTitle" type="text" maxlength="60" value="귀큰여우창작소 월간 성장 리포트" autocomplete="off">
+        <div class="counter" id="titleCount">0 / 60</div>
+      </div>
+      <div class="field">
+        <label for="inDesc">설명</label>
+        <textarea id="inDesc" maxlength="120" rows="2">우리 아이의 수업 현황, 작품 분석, 성장 비교를 한눈에 확인해 보세요.</textarea>
+        <div class="counter" id="descCount">0 / 120</div>
+      </div>
+      <div class="field">
+        <label for="inLink">이동 링크 (주소)</label>
+        <input id="inLink" type="url" inputmode="url" value="https://pickle.com/m/tnQhobsmHe9ZlyydbMVvtw" autocomplete="off" spellcheck="false">
+      </div>
+      <div class="field">
+        <label for="inBtn">버튼 문구</label>
+        <input id="inBtn" type="text" maxlength="14" value="자세히 보기" autocomplete="off">
+      </div>
+      <div class="reset-row">
+        <button type="button" class="btn-reset" id="resetBtn">기본값으로 되돌리기</button>
+      </div>
+    </div>
+  </details>
+
+  <footer class="foot">
+    문의 · <a href="https://pickle.com/m/tnQhobsmHe9ZlyydbMVvtw">귀큰여우창작소 월간 성장 리포트</a>
+  </footer>
+</div>
+
+<script src="https://t1.kakaocdn.net/kakao_js_sdk/2.7.4/kakao.min.js" crossorigin="anonymous"></script>
+<script>
+(function () {
+  'use strict';
+
+  // Kakao Developers > 내 애플리케이션 > 귀큰여우창작소 > JavaScript 키 (클라이언트 공개용 키)
+  var KAKAO_JS_KEY = '567bc69dc534859bb4710463fd0d5a9a';
+  var IMAGE_URL = 'https://aejjchb1.github.io/foxart-ai/smart-gwikeuni-cover.jpg';
+  var IMAGE_WIDTH = 800;
+  var IMAGE_HEIGHT = 800;
+
+  var DEFAULTS = {
+    title: '귀큰여우창작소 월간 성장 리포트',
+    description: '우리 아이의 수업 현황, 작품 분석, 성장 비교를 한눈에 확인해 보세요.',
+    link: 'https://pickle.com/m/tnQhobsmHe9ZlyydbMVvtw',
+    button: '자세히 보기'
+  };
+
+  var inTitle = document.getElementById('inTitle');
+  var inDesc = document.getElementById('inDesc');
+  var inLink = document.getElementById('inLink');
+  var inBtn = document.getElementById('inBtn');
+  var titleCount = document.getElementById('titleCount');
+  var descCount = document.getElementById('descCount');
+  var previewTitle = document.getElementById('previewTitle');
+  var previewDesc = document.getElementById('previewDesc');
+  var previewBtn = document.getElementById('previewBtn');
+  var shareBtn = document.getElementById('kakaoShareBtn');
+  var msgBox = document.getElementById('msgBox');
+  var resetBtn = document.getElementById('resetBtn');
+
+  var sdkReady = false;
+  var initError = '';
+
+  function hideMsg() {
+    msgBox.className = 'msg';
+    msgBox.textContent = '';
+  }
+
+  function showMsg(kind, title, detail, code) {
+    msgBox.textContent = '';
+    var strong = document.createElement('strong');
+    strong.textContent = title;
+    msgBox.appendChild(strong);
+    if (detail) {
+      msgBox.appendChild(document.createTextNode(detail));
+    }
+    if (code) {
+      var span = document.createElement('span');
+      span.className = 'code';
+      span.textContent = '오류 코드: ' + code;
+      msgBox.appendChild(document.createElement('br'));
+      msgBox.appendChild(span);
+    }
+    msgBox.className = 'msg show ' + kind;
+  }
+
+  function refreshPreview() {
+    var title = inTitle.value.trim();
+    var desc = inDesc.value.trim();
+    var btn = inBtn.value.trim();
+
+    previewTitle.textContent = title || '제목을 입력해 주세요';
+    previewDesc.textContent = desc || '설명을 입력해 주세요';
+    previewBtn.textContent = btn || '자세히 보기';
+
+    titleCount.textContent = inTitle.value.length + ' / 60';
+    descCount.textContent = inDesc.value.length + ' / 120';
+    titleCount.classList.toggle('warn', inTitle.value.length >= 54);
+    descCount.classList.toggle('warn', inDesc.value.length >= 108);
+    hideMsg();
+  }
+
+  function isValidHttpUrl(value) {
+    try {
+      var u = new URL(value);
+      return u.protocol === 'http:' || u.protocol === 'https:';
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function describeError(err) {
+    // Kakao SDK 오류: 문자열, Error 객체, {code, msg} 등 형태가 다양함
+    var code = '';
+    var text = '';
+    if (err == null) return { code: '', text: '' };
+    if (typeof err === 'string') {
+      text = err;
+    } else {
+      code = err.code || err.status || (err.error && (err.error.code || err.error.status)) || '';
+      text = err.msg || err.message || (err.error && (err.error.msg || err.error.message)) || '';
+    }
+    return { code: String(code || ''), text: String(text || '') };
+  }
+
+  function showShareError(err) {
+    var info = describeError(err);
+    var combined = (info.code + ' ' + info.text).toUpperCase();
+    var detail;
+
+    if (combined.indexOf('KOE101') >= 0 || combined.indexOf('4010') >= 0 || combined.indexOf('DOMAIN') >= 0 || combined.indexOf('도메인') >= 0) {
+      detail = '이 페이지의 주소(도메인)가 카카오 Developers에 등록되어 있지 않아요. Kakao Developers > 내 애플리케이션 > 귀큰여우창작소 > 플랫폼 > Web에 https://aejjchb1.github.io 를 등록해 주세요.';
+    } else if (combined.indexOf('KOE') >= 0 || combined.indexOf('40') === 0) {
+      detail = '카카오톡 공유를 보내지 못했어요. 도메인 등록 여부와 JavaScript 키 설정을 확인해 주세요.';
+    } else {
+      detail = '카카오톡 공유를 보내지 못했어요. 잠시 후 다시 시도하거나, 도메인 등록 여부를 확인해 주세요.';
+    }
+    showMsg('error', '공유할 수 없어요', detail, info.code || info.text);
+  }
+
+  function initKakao() {
+    try {
+      if (typeof window.Kakao === 'undefined') {
+        initError = '카카오 SDK를 불러오지 못했어요. 인터넷 연결을 확인한 뒤 새로고침해 주세요.';
+        return;
+      }
+      if (!window.Kakao.isInitialized()) {
+        window.Kakao.init(KAKAO_JS_KEY);
+      }
+      if (window.Kakao.isInitialized()) {
+        sdkReady = true;
+      } else {
+        initError = '카카오 SDK 초기화에 실패했어요. JavaScript 키와 도메인 등록 여부를 확인해 주세요.';
+      }
+    } catch (e) {
+      sdkReady = false;
+      var info = describeError(e);
+      initError = '카카오 SDK 초기화에 실패했어요. 도메인 등록 여부를 확인해 주세요.';
+      if (info.code || info.text) {
+        initError += ' (' + (info.code ? info.code + (info.text ? ' ' : '') : '') + info.text + ')';
+      }
+    }
+  }
+
+  function sendShare() {
+    var title = inTitle.value.trim();
+    var desc = inDesc.value.trim();
+    var link = inLink.value.trim();
+    var button = inBtn.value.trim();
+
+    if (!title) {
+      showMsg('error', '제목을 확인해 주세요', '제목을 한 글자 이상 입력해 주세요.');
+      inTitle.focus();
+      return;
+    }
+    if (!desc) {
+      showMsg('error', '설명을 확인해 주세요', '설명을 한 글자 이상 입력해 주세요.');
+      inDesc.focus();
+      return;
+    }
+    if (!button) {
+      showMsg('error', '버튼 문구를 확인해 주세요', '버튼 문구를 한 글자 이상 입력해 주세요.');
+      inBtn.focus();
+      return;
+    }
+    if (!isValidHttpUrl(link)) {
+      showMsg('error', '링크 주소를 확인해 주세요', '이동 링크는 http:// 또는 https://로 시작하는 올바른 주소여야 해요.');
+      inLink.focus();
+      return;
+    }
+    if (!sdkReady) {
+      initKakao();
+      if (!sdkReady) {
+        showMsg('error', '카카오톡 공유를 준비하지 못했어요', initError || '도메인 등록 여부를 확인해 주세요.');
+        return;
+      }
+    }
+
+    var linkObj = { mobileWebUrl: link, webUrl: link };
+    var params = {
+      objectType: 'feed',
+      content: {
+        title: title,
+        description: desc,
+        imageUrl: IMAGE_URL,
+        imageWidth: IMAGE_WIDTH,
+        imageHeight: IMAGE_HEIGHT,
+        link: linkObj
+      },
+      buttons: [
+        {
+          title: button,
+          link: linkObj
+        }
+      ]
+    };
+
+    hideMsg();
+    shareBtn.disabled = true;
+    try {
+      var result = window.Kakao.Share.sendDefault(params);
+      if (result && typeof result.then === 'function') {
+        result.then(function () {
+          shareBtn.disabled = false;
+          showMsg('ok', '카카오톡 공유 창을 열었어요', '보낼 대화방을 선택해 주세요.');
+        }).catch(function (err) {
+          shareBtn.disabled = false;
+          showShareError(err);
+        });
+      } else {
+        shareBtn.disabled = false;
+      }
+    } catch (e) {
+      shareBtn.disabled = false;
+      showShareError(e);
+    }
+  }
+
+  inTitle.addEventListener('input', refreshPreview);
+  inDesc.addEventListener('input', refreshPreview);
+  inBtn.addEventListener('input', refreshPreview);
+  inLink.addEventListener('input', hideMsg);
+
+  resetBtn.addEventListener('click', function () {
+    inTitle.value = DEFAULTS.title;
+    inDesc.value = DEFAULTS.description;
+    inLink.value = DEFAULTS.link;
+    inBtn.value = DEFAULTS.button;
+    refreshPreview();
+  });
+
+  shareBtn.addEventListener('click', sendShare);
+
+  initKakao();
+  refreshPreview();
+
+  if (!sdkReady) {
+    showMsg('error', '카카오톡 공유를 준비하지 못했어요', initError || '도메인 등록 여부를 확인해 주세요.');
+  }
+})();
+</script>
+</body>
+</html>
