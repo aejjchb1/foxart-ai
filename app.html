@@ -460,6 +460,52 @@
   .place-actions { display: flex; flex-direction: column; gap: 6px; }
   .place-actions .btn { width: 100%; padding: 10px 12px; font-size: 12.5px; border-radius: 13px; }
 
+  /* 함께한 이야기 (예시 문구) */
+  .story-sec { margin-top: 14px; }
+  .story-sec .sec-head { margin: 0 2px 8px; gap: 8px; }
+  .story-note {
+    flex: 0 0 auto; font-size: 10px; font-weight: 800; color: var(--accent-deep);
+    background: var(--accent-soft); border-radius: 999px; padding: 3px 8px; white-space: nowrap;
+  }
+  .story-scroll {
+    display: flex; gap: 9px; overflow-x: auto; scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch; padding-bottom: 4px;
+  }
+  .story-card {
+    flex: 0 0 78%; scroll-snap-align: start; display: flex; flex-direction: column; gap: 7px;
+    background: var(--card); border: 1px solid var(--line); border-radius: 18px;
+    padding: 12px 13px; box-shadow: var(--shadow-soft);
+  }
+  .story-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+  .story-age { font-size: 10.5px; font-weight: 800; border-radius: 999px; padding: 2px 8px; }
+  .story-age.baby { background: #e4f1ff; color: #1d5bb8; }
+  .story-age.elem { background: var(--accent-soft); color: var(--accent-deep); }
+  .story-age.adult { background: #e4f7ef; color: #1e6b52; }
+  .story-sample {
+    font-size: 9.5px; font-weight: 800; color: var(--mute); background: var(--card-soft);
+    border: 1px solid var(--line); border-radius: 999px; padding: 1px 6px; white-space: nowrap;
+  }
+  .story-quote { font-size: 12.5px; line-height: 1.6; color: var(--ink-soft); }
+  .story-who { font-size: 11px; font-weight: 800; color: var(--ink); margin-top: auto; }
+  .story-foot { font-size: 10.5px; color: #9b94bd; margin: 6px 2px 0; line-height: 1.45; }
+
+  /* 심화 미술재능검사 */
+  .deep-test-card {
+    display: flex; align-items: center; gap: 11px; margin-top: 10px; padding: 13px;
+    background: #ffffff; border: 1px solid var(--line); border-radius: 18px;
+    box-shadow: var(--shadow-soft); text-decoration: none; color: inherit;
+  }
+  .deep-test-card:active { transform: scale(0.99); }
+  .deep-test-ico {
+    width: 40px; height: 40px; flex: 0 0 40px; border-radius: 13px; background: #e3f1ff;
+    display: flex; align-items: center; justify-content: center; font-size: 20px;
+  }
+  .deep-test-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+  .deep-test-txt strong { font-size: 14px; font-weight: 800; letter-spacing: -0.01em; color: var(--ink); }
+  .deep-test-txt small { font-size: 11.5px; color: var(--mute); line-height: 1.4; }
+  .deep-test-txt em { font-style: normal; font-size: 10.5px; color: #9b94bd; line-height: 1.4; }
+  .deep-test-go { flex: 0 0 auto; color: var(--accent-deep); font-size: 16px; font-weight: 800; line-height: 1; }
+
 
   .branch { border: 1px solid var(--line); border-radius: 14px; padding: 11px; background: var(--card-soft); display: flex; flex-direction: column; gap: 8px; }
   .branch-head { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
@@ -606,6 +652,40 @@
         </button>
       </div>
     </div>
+
+    <section class="story-sec" id="homeStories" aria-labelledby="homeStoriesTitle">
+      <div class="sec-head">
+        <h2 class="sec-title" id="homeStoriesTitle">귀큰여우와 함께한 이야기</h2>
+        <span class="story-note">예시 문구 · 실제 후기로 교체 예정</span>
+      </div>
+      <div class="story-scroll" role="list" aria-label="유아 · 초등 · 성인 예시 이야기">
+        <article class="story-card" role="listitem">
+          <div class="story-top">
+            <span class="story-age baby">유아</span>
+            <span class="story-sample">예시 문구</span>
+          </div>
+          <p class="story-quote">“그리기 전에 무엇을 그리고 싶은지 먼저 이야기해요. 재료를 자유롭게 만지며 즐거워하는 모습이 보여요.”</p>
+          <p class="story-who">유아반 학부모님</p>
+        </article>
+        <article class="story-card" role="listitem">
+          <div class="story-top">
+            <span class="story-age elem">초등</span>
+            <span class="story-sample">예시 문구</span>
+          </div>
+          <p class="story-quote">“자기 그림을 설명하는 시간을 좋아해요. 생각한 것을 끝까지 그려 보려는 시간이 길어졌어요.”</p>
+          <p class="story-who">초등반 학부모님</p>
+        </article>
+        <article class="story-card" role="listitem">
+          <div class="story-top">
+            <span class="story-age adult">성인</span>
+            <span class="story-sample">예시 문구</span>
+          </div>
+          <p class="story-quote">“퇴근 후 좋아하는 색을 천천히 고르며 나만의 시간을 가져요. 잘 그리지 못해도 괜찮다는 말이 좋았어요.”</p>
+          <p class="story-who">성인 취미반 수강생</p>
+        </article>
+      </div>
+      <p class="story-foot">※ 위 문구는 실제 후기가 아닌 예시이며, 실제 학부모님·수강생 후기로 교체 예정입니다.</p>
+    </section>
 
     <section class="place-card" aria-label="오시는 길 · 지점 안내">
       <div class="place-head">
@@ -797,6 +877,16 @@
         <div id="quizResult"></div>
       </div>
     </div>
+
+    <a class="deep-test-card" href="./test.html" target="_blank" rel="noopener noreferrer">
+      <span class="deep-test-ico" aria-hidden="true">🧠</span>
+      <span class="deep-test-txt">
+        <strong>심화 미술재능검사 (40문항)</strong>
+        <small>아이의 미술 성향을 더 자세히 알아보고 싶다면</small>
+        <em>학원에서 안내받은 아이디로 로그인 후 이용</em>
+      </span>
+      <span class="deep-test-go" aria-hidden="true">↗</span>
+    </a>
   </section>
 
   <!-- ============ VIEW: 수업 소개 ============ -->
