@@ -147,10 +147,15 @@
     white-space: normal; word-break: keep-all; overflow-wrap: anywhere; line-height: 1.3;
     max-width: 100%;
   }
+  .stat-chip.attend .stat-val { white-space: nowrap; }
+  .stat-chip.attend .stat-lbl {
+    color: #047857; font-weight: 700; font-size: 10px; letter-spacing: -0.04em;
+  }
   @media (max-width: 350px) {
     .stat-chip { padding: 8px 2px; }
     .stat-val { font-size: 11.5px; }
     .stat-lbl { font-size: 9.5px; letter-spacing: -0.03em; }
+    .stat-chip.attend .stat-lbl { font-size: 9px; letter-spacing: -0.04em; }
   }
   .stat-note {
     font-size: 10.5px; color: var(--ink-muted); margin-top: 6px; line-height: 1.45; letter-spacing: -0.01em;
@@ -590,9 +595,9 @@
         <div class="profile-meta">귀큰여우창작소 위례 · 일요일 12:00~13:20 · 방학 월요일 오후 4:00<br>기간: 2026.12.01 ~ 2027.02.28</div>
         <div class="profile-remain">잔여 <b>11회</b></div>
         <div class="stat-row">
-          <div class="stat-chip">
-            <div class="stat-val">2회</div>
-            <div class="stat-lbl">12월 출석</div>
+          <div class="stat-chip attend">
+            <div class="stat-val">1회 출석</div>
+            <div class="stat-lbl">1회 보강 완료</div>
           </div>
           <div class="stat-chip">
             <div class="stat-val">2점</div>
@@ -603,7 +608,7 @@
             <div class="stat-lbl">전시·입상</div>
           </div>
         </div>
-        <div class="stat-note">※ 12/6(이전 회차 마감), 12/21(새 12회 1회차 → 잔여 11회).<br>9~11월 기록(12회·6점)은 아래 '지난 기록'에 있어요.</div>
+        <div class="stat-note">※ 12/6 보강 완료(이전 회차 마감), 12/21 출석(새 12회 1회차 → 잔여 11회).<br>9~11월 기록(12회·6점)은 아래 '지난 기록'에 있어요.</div>
       </div>
     </section>
 
@@ -654,12 +659,12 @@
           <div class="tl-item">
             <div class="tl-dot"></div>
             <div class="tl-date">2026.12.06 (일)</div>
-            <div class="tl-text">《새우깡》 봉지 연필 드로잉 — 구겨진 주름·글씨·새우 그림·과자까지 관찰해 연필로 옮기고 빨간 부분을 첫 채색 (기존 과정 마지막 회차)</div>
+            <div class="tl-text">《새우깡》 봉지 연필 드로잉 — 구겨진 주름·글씨·새우 그림·과자까지 관찰해 연필로 옮기고 빨간 부분을 첫 채색 (보강 완료 · 기존 과정 마지막 회차)</div>
           </div>
           <div class="tl-item">
             <div class="tl-dot special"></div>
             <div class="tl-date">2026.12.21 (월)</div>
-            <div class="tl-text">《새우깡》 봉지 수채화 — 물의 양을 조절해 맑게 겹쳐 칠하며 색을 깊이 채색 (새 12회 과정 1회차 · 방학 월요일 오후 4시 첫 수업)</div>
+            <div class="tl-text">《새우깡》 봉지 수채화 — 물의 양을 조절해 맑게 겹쳐 칠하며 색을 깊이 채색 (출석 · 새 12회 과정 1회차 · 방학 월요일 오후 4시 첫 수업)</div>
           </div>
         </div>
         <p class="card-sub" style="margin:10px 0 0;">방학 기간 수업은 월요일 오후 4시예요. 12월 28일(월)은 5주차 휴강 기간(12/27~1/2)에 해당해 보강 예약 시에만 진행돼요. 자세한 일정은 ‘출석·일정’ 탭에 정리했어요.</p>
@@ -787,8 +792,8 @@
             <div class="info-val">2026.12.01 ~ 2027.02.28</div>
           </div>
           <div class="info-box">
-            <div class="info-lbl">이번 기간 출석 (12/1~12/24)</div>
-            <div class="info-val">2회 · 12/6, 12/21</div>
+            <div class="info-lbl">이번 기간 출석·보강 (12/1~12/24)</div>
+            <div class="info-val">1회 출석(12/21) · 1회 보강 완료(12/6)</div>
           </div>
           <div class="info-box">
             <div class="info-lbl">정규 수업 시간</div>
@@ -813,10 +818,10 @@
             <span class="date-chip past">11월 8일</span>
             <span class="date-chip past">11월 15일</span>
             <span class="date-chip past">11월 29일</span>
-            <span class="date-chip">12월 6일</span>
-            <span class="date-chip">12월 21일</span>
+            <span class="date-chip">12월 6일 · 보강 완료</span>
+            <span class="date-chip">12월 21일 · 출석</span>
           </div>
-          <p class="card-sub" style="margin:8px 0 0;">회색 칩 3개(11/8·11/15·11/29)는 지난 기록이에요. 12월 1일 이후 출석은 <b>12월 6일·12월 21일 2회</b>이고, 그중 12월 21일이 새 12회 과정 1회차예요. 12월 6일 성남사랑상품권으로 새 12회를 결제했어요(540,000원). 출석부에는 11월 2일 이후 기록이 남아 있고, 9월 12일~11월 1일 수업은 카카오 채널 브리핑·사진 기록 기준입니다.</p>
+          <p class="card-sub" style="margin:8px 0 0;">회색 칩 3개(11/8·11/15·11/29)는 지난 기록이에요. 12월 1일 이후 기록은 <b>1회 출석(12/21) · 1회 보강 완료(12/6)</b>예요. 12월 21일은 출석(새 12회 과정 1회차), 12월 6일은 이전 회차를 마감한 보강 수업이에요. 12월 6일 성남사랑상품권으로 새 12회를 결제했어요(540,000원). 출석부에는 11월 2일 이후 기록이 남아 있고, 9월 12일~11월 1일 수업은 카카오 채널 브리핑·사진 기록 기준입니다.</p>
         </div>
       </div>
 
@@ -825,7 +830,7 @@
         <div class="info-grid">
           <div class="info-box" style="border-color:#a7f3d0; background:#f0fdf4;">
             <div class="info-lbl">이번 기간 · 12월 2회</div>
-            <div class="info-val">6(일) · 21(월, 새 과정 1회차)</div>
+            <div class="info-val">12/6(일) 보강 완료 · 12/21(월) 출석(새 과정 1회차)</div>
           </div>
           <div class="info-box">
             <div class="info-lbl">지난 기록 · 9월 4회</div>
@@ -840,7 +845,7 @@
             <div class="info-val">1(보강) · 8 · 15 · 29</div>
           </div>
         </div>
-        <p class="card-sub" style="margin:10px 0 0;">※ 누적 참고: 2026.09.12 ~ 12.21 총 14회(지난 기록 12회 + 이번 기간 2회). 12월 6일은 기존 과정의 마지막 회차이자 새 12회 결제일, 12월 21일은 새 12회 과정 1회차예요. 9월 12일(토)·13일(일)은 토·일 수업, 10월 9일(금)은 금요일 수업, 11월 1일(일)은 5주차 보강이었어요. 10월 25일은 5주차 휴강, 11월 22일·12월 13일·12월 20일은 사전 결석입니다.</p>
+        <p class="card-sub" style="margin:10px 0 0;">※ 누적 참고: 2026.09.12 ~ 12.21 총 14회(지난 기록 12회 + 이번 기간 2회). 12월 6일은 보강 완료(기존 과정 마지막 회차)이자 새 12회 결제일, 12월 21일은 출석(새 12회 과정 1회차)이에요. 9월 12일(토)·13일(일)은 토·일 수업, 10월 9일(금)은 금요일 수업, 11월 1일(일)은 5주차 보강이었어요. 10월 25일은 5주차 휴강, 11월 22일·12월 13일·12월 20일은 사전 결석입니다.</p>
       </div>
 
       <div class="card">
