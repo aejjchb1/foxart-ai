@@ -91,6 +91,7 @@
     background: var(--surface); border-radius: var(--radius-lg);
     padding: 18px; box-shadow: var(--shadow);
     display: flex; align-items: center; gap: 16px;
+    flex-wrap: wrap; max-width: 100%; min-width: 0;
     border: 1px solid var(--line);
   }
   .avatar {
@@ -100,47 +101,61 @@
     display: flex; align-items: center; justify-content: center;
     box-shadow: inset 0 0 0 1px rgba(139, 92, 246, 0.18);
   }
-  .profile-info { flex: 1; min-width: 0; }
+  .profile-info { flex: 1 1 150px; min-width: 0; max-width: 100%; }
   .profile-name-row {
     display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px;
+    min-width: 0; max-width: 100%;
   }
-  .profile-name { font-size: 20px; font-weight: 800; letter-spacing: -0.02em; margin: 0; }
+  .profile-name { font-size: 20px; font-weight: 800; letter-spacing: -0.02em; margin: 0; max-width: 100%; overflow-wrap: anywhere; }
   .profile-badge {
     font-size: 12px; font-weight: 700; padding: 3px 9px;
     border-radius: var(--radius-pill); background: #ede9fe; color: #6d28d9;
+    max-width: 100%; white-space: normal; overflow-wrap: anywhere; line-height: 1.35;
   }
   .profile-meta {
     font-size: 13px; color: var(--ink-muted); margin-top: 4px;
+    max-width: 100%; min-width: 0; white-space: normal;
+    word-break: keep-all; overflow-wrap: anywhere; line-height: 1.5;
   }
   .profile-remain {
-    display: inline-block;
+    display: inline-block; max-width: 100%; box-sizing: border-box;
     margin-top: 8px; padding: 4px 10px;
     border-radius: var(--radius-pill);
     background: #ecfdf5; color: #047857;
     border: 1px solid #a7f3d0;
     font-size: 12px; font-weight: 700; letter-spacing: -0.01em;
-    line-height: 1.35; white-space: nowrap;
+    line-height: 1.35; white-space: normal; word-break: keep-all; overflow-wrap: anywhere;
   }
   .profile-remain b { font-weight: 800; color: #065f46; }
   .stat-row {
-    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px;
-    margin-top: 12px;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(min(3.7rem, 100%), 1fr)); gap: 8px;
+    margin-top: 12px; width: 100%; max-width: 100%;
   }
   .stat-chip {
     background: var(--surface-soft); border-radius: 12px; padding: 8px 4px;
-    text-align: center; border: 1px solid var(--line); min-width: 0;
+    text-align: center; border: 1px solid var(--line); min-width: 0; max-width: 100%;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    white-space: normal; word-break: keep-all; overflow-wrap: anywhere;
   }
   .stat-val {
     font-size: 13.5px; font-weight: 800; color: var(--ink);
-    white-space: nowrap; letter-spacing: -0.02em;
+    white-space: normal; letter-spacing: -0.02em; line-height: 1.3;
+    max-width: 100%; overflow-wrap: anywhere;
   }
-  .stat-lbl { font-size: 10.5px; color: var(--ink-muted); margin-top: 1px; letter-spacing: -0.02em; white-space: nowrap; }
+  .stat-lbl {
+    font-size: 10.5px; color: var(--ink-muted); margin-top: 1px; letter-spacing: -0.02em;
+    white-space: normal; word-break: keep-all; overflow-wrap: anywhere; line-height: 1.3;
+    max-width: 100%;
+  }
   @media (max-width: 350px) {
     .stat-chip { padding: 8px 2px; }
     .stat-val { font-size: 11.5px; }
     .stat-lbl { font-size: 9.5px; letter-spacing: -0.03em; }
   }
-  .stat-note { font-size: 10.5px; color: var(--ink-muted); margin-top: 6px; line-height: 1.45; letter-spacing: -0.01em; }
+  .stat-note {
+    font-size: 10.5px; color: var(--ink-muted); margin-top: 6px; line-height: 1.45; letter-spacing: -0.01em;
+    max-width: 100%; white-space: normal; word-break: keep-all; overflow-wrap: anywhere;
+  }
 
   /* Section Card */
   .card {
@@ -300,31 +315,36 @@
   .history-entry.opt3 {
     gap: 8px;
     padding: 14px 13px 14px 15px;
+    align-items: center; flex-wrap: nowrap; max-width: 100%; min-width: 0;
     background: linear-gradient(135deg, #2F7CF6 0%, #1D5BD6 100%);
     border: 1px solid rgba(255, 255, 255, 0.22);
     border-radius: 16px;
     box-shadow: 0 7px 18px rgba(29, 91, 214, 0.34), 0 2px 4px rgba(15, 44, 68, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.22);
   }
-  .history-entry.opt3 .history-entry-body { gap: 2px; }
+  .history-entry.opt3 .history-entry-body { flex: 1 1 auto; min-width: 0; gap: 2px; overflow: visible; }
   .history-entry.opt3 .history-entry-title {
-    display: block; min-width: 0; overflow: hidden; text-overflow: ellipsis;
-    font-size: 14px; font-weight: 800; color: #FFFFFF; letter-spacing: -0.02em; white-space: nowrap;
+    display: block; min-width: 0; overflow: visible; text-overflow: clip;
+    font-size: 14px; font-weight: 800; color: #FFFFFF; letter-spacing: -0.02em;
+    white-space: normal; word-break: keep-all; overflow-wrap: anywhere; line-height: 1.35;
   }
+  .history-entry.opt3 .history-entry-title .t-tail { display: inline-block; white-space: nowrap; }
   .history-entry.opt3 .history-entry-title b {
+    display: inline-block; vertical-align: baseline; white-space: nowrap;
     color: #FFFFFF; font-weight: 800;
     background: rgba(255, 255, 255, 0.22); border-radius: 999px;
     padding: 1px 7px; margin-left: 2px;
   }
   .history-entry.opt3 .history-entry-sub {
-    display: block; min-width: 0; overflow: hidden; text-overflow: ellipsis;
-    font-size: 11.8px; color: #D6E6FF; letter-spacing: -0.02em; white-space: nowrap;
+    display: block; min-width: 0; overflow: visible; text-overflow: clip;
+    font-size: 11.8px; color: #D6E6FF; letter-spacing: -0.02em;
+    white-space: normal; word-break: keep-all; overflow-wrap: anywhere; line-height: 1.4;
   }
-  .history-entry.opt3 .history-entry-body { flex: 1 1 auto; min-width: 0; }
   @media (max-width: 350px) {
     .history-entry.opt3 .history-entry-title { font-size: 12.8px; }
     .history-entry.opt3 .history-entry-sub { font-size: 10.8px; }
   }
   .history-entry.opt3 .history-entry-go {
+    flex: 0 0 auto; align-self: center; white-space: nowrap;
     padding: 7px 12px; border-radius: 999px;
     background: rgba(255, 255, 255, 0.18); color: #FFFFFF;
     border: 1px solid rgba(255, 255, 255, 0.55);
@@ -568,7 +588,7 @@
           <span class="profile-badge">10세 · 12월~2월 리포트</span>
         </div>
         <div class="profile-meta">귀큰여우창작소 위례 · 일요일 12:00~13:20 · 방학 월요일 오후 4:00<br>기간: 2026.12.01 ~ 2027.02.28</div>
-        <div class="profile-remain">12회 중 1회 수강 · 잔여 <b>11회</b></div>
+        <div class="profile-remain">잔여 <b>11회</b></div>
         <div class="stat-row">
           <div class="stat-chip">
             <div class="stat-val">2회</div>
@@ -583,14 +603,14 @@
             <div class="stat-lbl">전시·입상</div>
           </div>
         </div>
-        <div class="stat-note">※ 2026.12.01~12.24 기준 · 12월 21일이 새 12회 과정 1회차(잔여 11회)<br>9~11월 지난 기록(12회·6점)은 아래 '지난 기록'에 따로 정리했어요.</div>
+        <div class="stat-note">※ 12/6(이전 회차 마감), 12/21(새 12회 1회차 → 잔여 11회).<br>9~11월 기록(12회·6점)은 아래 '지난 기록'에 있어요.</div>
       </div>
     </section>
 
     <!-- Profile → full history entry -->
     <button class="history-entry opt3" id="historyEntry" type="button" aria-label="전시·공모전·수상 전체 이력 5건 보기">
       <span class="history-entry-body">
-        <span class="history-entry-title">🏆 전시·공모전·수상 이력 <b>5건</b></span>
+        <span class="history-entry-title">🏆 전시·공모전·수상 <span class="t-tail">이력 <b>5건</b></span></span>
         <span class="history-entry-sub">2024 파리 → 2025 뉴욕·조선일보 입상</span>
       </span>
       <span class="history-entry-go" aria-hidden="true">보기 ›</span>
