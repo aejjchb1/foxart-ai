@@ -123,22 +123,24 @@
   }
   .profile-remain b { font-weight: 800; color: #065f46; }
   .stat-row {
-    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) max-content; gap: 8px;
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px;
     margin-top: 12px;
   }
   .stat-chip {
-    background: var(--surface-soft); border-radius: 12px; padding: 8px 6px;
+    background: var(--surface-soft); border-radius: 12px; padding: 8px 4px;
     text-align: center; border: 1px solid var(--line); min-width: 0;
   }
   .stat-val {
     font-size: 13.5px; font-weight: 800; color: var(--ink);
     white-space: nowrap; letter-spacing: -0.02em;
   }
-  @media (max-width: 350px) {
-    .stat-chip { padding: 8px 3px; }
-    .stat-val { font-size: 11.5px; }
-  }
   .stat-lbl { font-size: 10.5px; color: var(--ink-muted); margin-top: 1px; letter-spacing: -0.02em; white-space: nowrap; }
+  @media (max-width: 350px) {
+    .stat-chip { padding: 8px 2px; }
+    .stat-val { font-size: 11.5px; }
+    .stat-lbl { font-size: 9.5px; letter-spacing: -0.03em; }
+  }
+  .stat-note { font-size: 10.5px; color: var(--ink-muted); margin-top: 6px; line-height: 1.45; letter-spacing: -0.01em; }
 
   /* Section Card */
   .card {
@@ -296,7 +298,7 @@
 
   /* ===== 시안 3: 💙 진한 블루 포인트 배너 ===== */
   .history-entry.opt3 {
-    gap: 10px;
+    gap: 8px;
     padding: 14px 13px 14px 15px;
     background: linear-gradient(135deg, #2F7CF6 0%, #1D5BD6 100%);
     border: 1px solid rgba(255, 255, 255, 0.22);
@@ -305,6 +307,7 @@
   }
   .history-entry.opt3 .history-entry-body { gap: 2px; }
   .history-entry.opt3 .history-entry-title {
+    display: block; min-width: 0; overflow: hidden; text-overflow: ellipsis;
     font-size: 14px; font-weight: 800; color: #FFFFFF; letter-spacing: -0.02em; white-space: nowrap;
   }
   .history-entry.opt3 .history-entry-title b {
@@ -313,15 +316,39 @@
     padding: 1px 7px; margin-left: 2px;
   }
   .history-entry.opt3 .history-entry-sub {
+    display: block; min-width: 0; overflow: hidden; text-overflow: ellipsis;
     font-size: 11.8px; color: #D6E6FF; letter-spacing: -0.02em; white-space: nowrap;
+  }
+  .history-entry.opt3 .history-entry-body { flex: 1 1 auto; min-width: 0; }
+  @media (max-width: 350px) {
+    .history-entry.opt3 .history-entry-title { font-size: 12.8px; }
+    .history-entry.opt3 .history-entry-sub { font-size: 10.8px; }
   }
   .history-entry.opt3 .history-entry-go {
     padding: 7px 12px; border-radius: 999px;
     background: rgba(255, 255, 255, 0.18); color: #FFFFFF;
     border: 1px solid rgba(255, 255, 255, 0.55);
-    font-size: 12px; font-weight: 800; letter-spacing: -0.01em;
+    font-size: 12px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.25;
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
   }
+
+  /* Period grouping / archive */
+  .archive-tag {
+    display: inline-block; font-size: 10.5px; font-weight: 800; padding: 1px 8px;
+    border-radius: 999px; background: #eef2f7; color: #475569; border: 1px solid #d7e0ea;
+    vertical-align: 2px; white-space: nowrap; letter-spacing: -0.01em;
+  }
+  .briefing-group-title {
+    display: flex; align-items: center; gap: 6px; margin: 2px 0 0;
+    font-size: 13px; font-weight: 800; color: var(--ink); letter-spacing: -0.01em;
+  }
+  .briefing-group-title .count {
+    font-size: 11px; font-weight: 800; color: var(--blue); background: #eff6ff;
+    border: 1px solid #bfdbfe; border-radius: 999px; padding: 1px 8px; white-space: nowrap;
+  }
+  .briefing-group-title.past { margin-top: 10px; color: var(--ink-muted); }
+  .briefing-group-title.past .count { color: #475569; background: #eef2f7; border-color: #d7e0ea; }
+  .date-chip.past { background: #f1f5f9; color: #64748b; border-color: #e2e8f0; }
 
   /* Full history timeline */
   #historyCard { scroll-margin-top: 118px; }
@@ -504,7 +531,7 @@
       <button class="tab-btn" data-tab="growth">성장 포인트</button>
       <button class="tab-btn" data-tab="schedule">출석·일정</button>
       <button class="tab-btn" data-tab="awards">성취·상장</button>
-      <button class="tab-btn" data-tab="next">다음 분기 방향</button>
+      <button class="tab-btn" data-tab="next">앞으로의 방향</button>
     </nav>
   </header>
 
@@ -538,24 +565,25 @@
       <div class="profile-info">
         <div class="profile-name-row">
           <h2 class="profile-name">최하늘</h2>
-          <span class="profile-badge">10세 · 분기 리포트</span>
+          <span class="profile-badge">10세 · 12월~2월 리포트</span>
         </div>
-        <div class="profile-meta">귀큰여우창작소 위례 · 일요일 12:00~13:20 · 방학 월요일 오후 4:00<br>기간: 2026.09.12 ~ 2026.12.21</div>
-        <div class="profile-remain">잔여 수업 <b>11회</b></div>
+        <div class="profile-meta">귀큰여우창작소 위례 · 일요일 12:00~13:20 · 방학 월요일 오후 4:00<br>기간: 2026.12.01 ~ 2027.02.28</div>
+        <div class="profile-remain">12회 중 1회 수강 · 잔여 <b>11회</b></div>
         <div class="stat-row">
           <div class="stat-chip">
-            <div class="stat-val">14회</div>
-            <div class="stat-lbl">수업 브리핑</div>
+            <div class="stat-val">2회</div>
+            <div class="stat-lbl">12월 출석</div>
           </div>
           <div class="stat-chip">
-            <div class="stat-val">8작품</div>
-            <div class="stat-lbl">대표 기록</div>
+            <div class="stat-val">2점</div>
+            <div class="stat-lbl">12월 작품</div>
           </div>
           <div class="stat-chip">
-            <div class="stat-val">전시·입상</div>
-            <div class="stat-lbl">특별 성취</div>
+            <div class="stat-val">5건</div>
+            <div class="stat-lbl">전시·입상</div>
           </div>
         </div>
+        <div class="stat-note">※ 2026.12.01~12.24 기준 · 12월 21일이 새 12회 과정 1회차(잔여 11회)<br>9~11월 지난 기록(12회·6점)은 아래 '지난 기록'에 따로 정리했어요.</div>
       </div>
     </section>
 
@@ -563,7 +591,7 @@
     <button class="history-entry opt3" id="historyEntry" type="button" aria-label="전시·공모전·수상 전체 이력 5건 보기">
       <span class="history-entry-body">
         <span class="history-entry-title">🏆 전시·공모전·수상 이력 <b>5건</b></span>
-        <span class="history-entry-sub">2024 파리 초대전 → 2025 뉴욕 초대전 · 조선일보 입상</span>
+        <span class="history-entry-sub">2024 파리 → 2025 뉴욕·조선일보 입상</span>
       </span>
       <span class="history-entry-go" aria-hidden="true">보기 ›</span>
     </button>
@@ -583,25 +611,44 @@
     <!-- TAB 1: 수업 흐름 -->
     <section class="tab-panel active" id="tab-overview">
       <div class="card">
-        <h3 class="card-title">🎨 이번 분기 대표 작품</h3>
-        <p class="card-sub">사진을 누르면 큰 화면으로 자세히 볼 수 있어요.</p>
+        <h3 class="card-title">🎨 이번 기간 대표 작품 <span class="archive-tag">2026.12.01 ~ 2027.02.28</span></h3>
+        <p class="card-sub">이번 기간에 만든 작품 2점이에요. 사진을 누르면 큰 화면으로 자세히 볼 수 있어요.</p>
         <div class="gallery-grid" id="galleryGrid"></div>
       </div>
 
       <div class="card">
-        <h3 class="card-title">💬 이번 분기, 가장 빛났던 순간</h3>
+        <h3 class="card-title">💬 이번 기간, 가장 빛났던 순간</h3>
         <div class="highlight-box" style="margin-bottom: 10px;">
-          <p class="quote-text">“자전거를 직접 만들어보고 싶고, 부품을 조립하거나 고장 난 부분도 스스로 고쳐보고 싶어요”</p>
-          <p class="quote-note">10/11 자전거 작품 채색 — 좋아하는 것에 대한 호기심과 탐구심이 관찰 드로잉과 수채화 작품으로 이어졌어요.</p>
+          <p class="quote-text">“일상의 포장지를 예술로 승화한 앤디 워홀처럼”</p>
+          <p class="quote-note">12/21 《새우깡》 봉지 수채화 — 빨강·주황·노랑의 선명한 색감과 봉지 바깥의 푸른 그림자까지 입체감 있게 표현했어요. 실제 봉지를 옆에 두고 무늬 하나하나 대조하며 긴 시간 집중했습니다.</p>
         </div>
         <div class="highlight-box">
-          <p class="quote-text">“일상의 포장지를 예술로 승화한 앤디 워홀처럼”</p>
-          <p class="quote-note">12/21 《새우깡》 봉지 수채화 — 실제 봉지를 옆에 두고 무늬 하나하나 대조하며 긴 시간 집중했어요.</p>
+          <p class="quote-text">12/6 《새우깡》 봉지 연필 드로잉</p>
+          <p class="quote-note">구겨진 주름과 ‘새우깡’ 글씨, 새우 그림, 바닥에 쌓인 과자까지 연필로 차분히 옮긴 뒤 봉지의 빨간 부분을 첫 채색했어요. 봉지의 비례와 접힘을 먼저 잡고 세부로 들어가는 순서를 배웠습니다.</p>
         </div>
       </div>
 
       <div class="card">
-        <h3 class="card-title">🧭 작품 흐름 한눈에</h3>
+        <h3 class="card-title">🧭 이번 기간 작품 흐름 한눈에</h3>
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-date">2026.12.06 (일)</div>
+            <div class="tl-text">《새우깡》 봉지 연필 드로잉 — 구겨진 주름·글씨·새우 그림·과자까지 관찰해 연필로 옮기고 빨간 부분을 첫 채색 (기존 과정 마지막 회차)</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot special"></div>
+            <div class="tl-date">2026.12.21 (월)</div>
+            <div class="tl-text">《새우깡》 봉지 수채화 — 물의 양을 조절해 맑게 겹쳐 칠하며 색을 깊이 채색 (새 12회 과정 1회차 · 방학 월요일 오후 4시 첫 수업)</div>
+          </div>
+        </div>
+        <p class="card-sub" style="margin:10px 0 0;">방학 기간 수업은 월요일 오후 4시예요. 12월 28일(월)은 5주차 휴강 기간(12/27~1/2)에 해당해 보강 예약 시에만 진행돼요. 자세한 일정은 ‘출석·일정’ 탭에 정리했어요.</p>
+      </div>
+
+      <div class="card" id="pastRecordCard">
+        <h3 class="card-title">🗂 지난 기록 · 2026.09.12 ~ 11.29 <span class="archive-tag">12회 · 6점</span></h3>
+        <p class="card-sub">이번 기간(12월~2월) 이전의 지난 분기 기록이에요. 참고용으로 그대로 남겨 두었어요.</p>
+        <div class="gallery-grid" id="galleryGridPast" style="margin-bottom:14px;"></div>
         <div class="timeline">
           <div class="tl-item">
             <div class="tl-dot special"></div>
@@ -628,11 +675,10 @@
             <div class="tl-date">2026.11.08 ~ 11.29</div>
             <div class="tl-text">SERA 미술철학 《한 계단 두 계단》 — ‘나의 한 칸’ 워크시트 → 1점 소실점 스케치 → 수채화 채색</div>
           </div>
-          <div class="tl-item">
-            <div class="tl-dot special"></div>
-            <div class="tl-date">2026.12.06 ~ 12.21</div>
-            <div class="tl-text">《새우깡》 봉지 연필 드로잉(12.6) → 수채화로 색을 깊이 채색(12.21, 새 12회 과정 1회차)</div>
-          </div>
+        </div>
+        <div class="highlight-box" style="margin-top:12px;">
+          <p class="quote-text">“자전거를 직접 만들어보고 싶고, 부품을 조립하거나 고장 난 부분도 스스로 고쳐보고 싶어요”</p>
+          <p class="quote-note">10/11 자전거 작품 채색 — 좋아하는 것에 대한 호기심과 탐구심이 관찰 드로잉과 수채화 작품으로 이어졌어요.</p>
         </div>
       </div>
     </section>
@@ -640,8 +686,8 @@
     <!-- TAB 2: 작품·브리핑 -->
     <section class="tab-panel" id="tab-works">
       <div class="card">
-        <h3 class="card-title">📝 선생님 수업 브리핑 전체 기록 (14회)</h3>
-        <p class="card-sub">카카오 채널에 실제 발송된 브리핑 원문을 날짜순으로 모았어요.</p>
+        <h3 class="card-title">📝 선생님 수업 브리핑 전체 기록 <span class="archive-tag">누적 14회</span></h3>
+        <p class="card-sub">카카오 채널에 실제 발송된 브리핑 원문을 날짜순으로 모았어요. 이번 기간(12월~2월) 2회 + 지난 기록(9~11월) 12회예요.</p>
         <div id="briefingList" style="display:flex; flex-direction:column; gap:12px;"></div>
       </div>
     </section>
@@ -649,8 +695,8 @@
     <!-- TAB 3: 성장 포인트 -->
     <section class="tab-panel" id="tab-growth">
       <div class="card">
-        <h3 class="card-title">🌱 이번 분기 확인된 4대 성장 영역</h3>
-        <p class="card-sub">점수 대신 실제 수업 기록과 브리핑에서 확인된 배움으로 정리했어요.</p>
+        <h3 class="card-title">🌱 수업 기록에서 확인된 4대 성장 영역</h3>
+        <p class="card-sub">점수 대신 실제 수업 기록과 브리핑(2026년 9~12월)에서 확인된 배움으로 정리했어요. 12월 6일·21일 수업이 이번 기간 기록이고, 그 앞의 날짜는 지난 기록이에요.</p>
         <div class="pillar-list">
           <div class="pillar blue">
             <div class="pillar-head">
@@ -717,6 +763,14 @@
         <h3 class="card-title">📅 수업 정보 및 출석 기록</h3>
         <div class="info-grid">
           <div class="info-box">
+            <div class="info-lbl">리포트 기간</div>
+            <div class="info-val">2026.12.01 ~ 2027.02.28</div>
+          </div>
+          <div class="info-box">
+            <div class="info-lbl">이번 기간 출석 (12/1~12/24)</div>
+            <div class="info-val">2회 · 12/6, 12/21</div>
+          </div>
+          <div class="info-box">
             <div class="info-lbl">정규 수업 시간</div>
             <div class="info-val">일요일 12:00~13:20</div>
           </div>
@@ -725,48 +779,48 @@
             <div class="info-val">월요일 오후 4:00</div>
           </div>
           <div class="info-box">
-            <div class="info-lbl">연령</div>
-            <div class="info-val">10세</div>
+            <div class="info-lbl">수강권 (새 12회)</div>
+            <div class="info-val">12/21 1회차 수강 · 잔여 11회</div>
           </div>
           <div class="info-box">
-            <div class="info-lbl">수강권 (12회)</div>
-            <div class="info-val">12/21 1회차 · 잔여 11회</div>
+            <div class="info-lbl">연령</div>
+            <div class="info-val">10세</div>
           </div>
         </div>
         <div style="margin-top:14px;">
           <div class="info-lbl">위례출석부 2026 기록 (11~12월 기준)</div>
           <div class="date-chips">
-            <span class="date-chip">11월 8일</span>
-            <span class="date-chip">11월 15일</span>
-            <span class="date-chip">11월 29일</span>
+            <span class="date-chip past">11월 8일</span>
+            <span class="date-chip past">11월 15일</span>
+            <span class="date-chip past">11월 29일</span>
             <span class="date-chip">12월 6일</span>
             <span class="date-chip">12월 21일</span>
           </div>
-          <p class="card-sub" style="margin:8px 0 0;">출석부에는 11월 2일 이후 기록이 남아 있어요. 9월 12일~11월 1일 수업은 카카오 채널 브리핑·사진 기록 기준입니다. 12월 6일 성남사랑상품권으로 새 12회를 결제했어요(540,000원).</p>
+          <p class="card-sub" style="margin:8px 0 0;">회색 칩 3개(11/8·11/15·11/29)는 지난 기록이에요. 12월 1일 이후 출석은 <b>12월 6일·12월 21일 2회</b>이고, 그중 12월 21일이 새 12회 과정 1회차예요. 12월 6일 성남사랑상품권으로 새 12회를 결제했어요(540,000원). 출석부에는 11월 2일 이후 기록이 남아 있고, 9월 12일~11월 1일 수업은 카카오 채널 브리핑·사진 기록 기준입니다.</p>
         </div>
       </div>
 
       <div class="card">
-        <h3 class="card-title">🗓 이번 분기 실제 수업 기록 (14회)</h3>
+        <h3 class="card-title">🗓 실제 수업 기록 — 이번 기간 2회 · 지난 기록 12회 <span class="archive-tag">누적 14회</span></h3>
         <div class="info-grid">
+          <div class="info-box" style="border-color:#a7f3d0; background:#f0fdf4;">
+            <div class="info-lbl">이번 기간 · 12월 2회</div>
+            <div class="info-val">6(일) · 21(월, 새 과정 1회차)</div>
+          </div>
           <div class="info-box">
-            <div class="info-lbl">9월 · 4회</div>
+            <div class="info-lbl">지난 기록 · 9월 4회</div>
             <div class="info-val">12(토) · 13(일) · 20 · 27</div>
           </div>
           <div class="info-box">
-            <div class="info-lbl">10월 · 4회</div>
+            <div class="info-lbl">지난 기록 · 10월 4회</div>
             <div class="info-val">4 · 9(금) · 11 · 18</div>
           </div>
           <div class="info-box">
-            <div class="info-lbl">11월 · 4회</div>
+            <div class="info-lbl">지난 기록 · 11월 4회</div>
             <div class="info-val">1(보강) · 8 · 15 · 29</div>
           </div>
-          <div class="info-box">
-            <div class="info-lbl">12월 · 2회</div>
-            <div class="info-val">6 · 21(월, 새 과정 1회차)</div>
-          </div>
         </div>
-        <p class="card-sub" style="margin:10px 0 0;">9월 12일(토)과 13일(일)은 토·일 수업, 10월 9일(금)은 금요일 수업, 11월 1일(일)은 5주차 보강이었어요. 10월 25일은 5주차 휴강, 11월 22일·12월 13일·12월 20일은 사전 결석입니다.</p>
+        <p class="card-sub" style="margin:10px 0 0;">※ 누적 참고: 2026.09.12 ~ 12.21 총 14회(지난 기록 12회 + 이번 기간 2회). 12월 6일은 기존 과정의 마지막 회차이자 새 12회 결제일, 12월 21일은 새 12회 과정 1회차예요. 9월 12일(토)·13일(일)은 토·일 수업, 10월 9일(금)은 금요일 수업, 11월 1일(일)은 5주차 보강이었어요. 10월 25일은 5주차 휴강, 11월 22일·12월 13일·12월 20일은 사전 결석입니다.</p>
       </div>
 
       <div class="card">
@@ -789,26 +843,33 @@
             <div class="info-val">수업 1일 전 예약</div>
           </div>
         </div>
+        <p class="card-sub" style="margin:10px 0 0;">※ 12월 28일(월)은 5주차 휴강 기간(12/27~1/2)에 해당해요. 이 기간에는 보강 수업만 진행되고, 센터 겨울방학(12/30~1/1)에는 보강도 진행하지 않아요.</p>
       </div>
     </section>
 
     <!-- TAB 5: 성취·상장 -->
     <section class="tab-panel" id="tab-awards">
       <div class="card">
-        <h3 class="card-title">🏆 이번 분기 빛나는 성취</h3>
+        <h3 class="card-title">🏆 이번 기간 빛나는 성취</h3>
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          <div class="award-card">
+            <div class="award-icon">🍤</div>
+            <div>
+              <p class="award-title">《새우깡》 봉지 수채화</p>
+              <p class="award-desc">12/6 연필 드로잉에서 12/21 색을 깊이 채색까지. 새 12회 과정의 첫 작품(1회차)으로, 실제 봉지의 무늬를 하나하나 관찰해 담았어요.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title">🗂 지난 기록 · 9~11월 성취</h3>
         <div style="display:flex; flex-direction:column; gap:10px;">
           <div class="award-card">
             <div class="award-icon">🎓</div>
             <div>
               <p class="award-title">SERA 미술철학 《한 계단 두 계단》</p>
               <p class="award-desc">‘나의 한 칸’ 워크시트부터 1점 소실점 스케치, 수채화 채색까지. ‘문, 계단, 자기 자신’으로 도전과 희망의 이야기를 담았어요. (11/8~11/29)</p>
-            </div>
-          </div>
-          <div class="award-card">
-            <div class="award-icon">🍤</div>
-            <div>
-              <p class="award-title">《새우깡》 봉지 수채화</p>
-              <p class="award-desc">12/6 연필 드로잉에서 12/21 색을 깊이 채색까지. 새 12회 과정의 첫 작품(1회차)으로, 실제 봉지의 무늬를 하나하나 관찰해 담았어요.</p>
             </div>
           </div>
           <div class="award-card">
@@ -823,7 +884,7 @@
 
       <div class="card" id="historyCard">
         <h3 class="card-title">🎨 전시·공모전·수상 전체 이력</h3>
-        <p class="card-sub">2024년부터 지금까지, 하늘이의 5가지 기록과 2026년 도쿄 전시 작품 제작을 시간순으로 정리했어요.</p>
+        <p class="card-sub">2024년부터 지금까지, 하늘이의 5가지 기록과 2026년 도쿄 전시 작품 제작을 시간순으로 정리했어요. (리포트 기간과 관계없는 누적 이력이에요.)</p>
         <div class="hist-list">
           <div class="hist-item exhibit">
             <div class="hist-head">
@@ -889,11 +950,11 @@
       </div>
     </section>
 
-    <!-- TAB 6: 다음 분기 방향 -->
+    <!-- TAB 6: 앞으로의 방향 -->
     <section class="tab-panel" id="tab-next">
       <div class="card">
-        <h3 class="card-title">🚀 다음 분기 지도 방향</h3>
-        <p class="card-sub">이번 분기 브리핑에서 선생님이 남긴 다음 단계 계획이에요.</p>
+        <h3 class="card-title">🚀 앞으로의 지도 방향</h3>
+        <p class="card-sub">수업 브리핑(2026년 9~12월)에서 선생님이 남긴 다음 단계 계획이에요.</p>
         <div style="display:flex; flex-direction:column; gap:10px;">
           <div class="step-card">
             <div class="step-num">1</div>
@@ -928,13 +989,13 @@
             실제 봉지를 옆에 두고 무늬 하나하나 대조하며 긴 시간 집중하고, 색이 마르기를 기다리며 차근차근 붓 터치를 쌓아 가는 인내심이 돋보였어요.
             서두르지 않고 단계를 밟아 나가는 경험은 어떤 일이든 스스로 해내는 단단한 힘이 됩니다. 하늘이를 많이 칭찬해 주세요!
           </p>
-          <p class="quote-note" style="text-align:right; margin-top:8px;">— 귀큰여우창작소 위례센터 선생님</p>
+          <p class="quote-note" style="text-align:right; margin-top:8px;">— 귀큰여우창작소 위례센터 선생님 (2026년 9~12월 브리핑 기준)</p>
         </div>
       </div>
     </section>
 
     <div class="footer-note">
-      귀큰여우창작소 위례 · 2026년 9~12월 실제 수업 브리핑·작품 기록 기반
+      귀큰여우창작소 위례 · 2026년 12월~2027년 2월 리포트 (지난 기록 2026년 9~11월 포함)
     </div>
   </main>
 </div>
@@ -1168,9 +1229,11 @@ function openArt(id) {
 document.getElementById("modalClose").addEventListener("click", () => modal.classList.remove("open"));
 modal.addEventListener("click", e => { if (e.target === modal) modal.classList.remove("open"); });
 
-// Render Gallery
+// Render Gallery (이번 기간: 2026.12.01~ / 지난 기록: ~2026.11.30)
+const PERIOD_START = "2026.12.01";
 const gGrid = document.getElementById("galleryGrid");
-ARTWORKS.forEach(art => {
+const gGridPast = document.getElementById("galleryGridPast");
+function artTile(art) {
   const btn = document.createElement("button");
   btn.className = "art-tile";
   btn.innerHTML = `<img class="art-thumb" src="${art.src}" alt="${art.title}" loading="lazy">
@@ -1179,12 +1242,14 @@ ARTWORKS.forEach(art => {
       <div class="art-name">${art.title}</div>
     </div>`;
   btn.addEventListener("click", () => openArt(art.id));
-  gGrid.appendChild(btn);
-});
+  return btn;
+}
+ARTWORKS.filter(a => a.date >= PERIOD_START).forEach(a => gGrid.appendChild(artTile(a)));
+ARTWORKS.filter(a => a.date < PERIOD_START).forEach(a => gGridPast.appendChild(artTile(a)));
 
-// Render Briefings
+// Render Briefings (이번 기간 먼저, 지난 기록은 아래에 구분)
 const bList = document.getElementById("briefingList");
-BRIEFINGS.forEach((b, idx) => {
+function briefingCard(b, idx) {
   const card = document.createElement("div");
   card.className = "briefing-item";
   const art = b.imgId ? ARTWORKS.find(a => a.id === b.imgId) : null;
@@ -1208,8 +1273,19 @@ BRIEFINGS.forEach((b, idx) => {
     const isCollapsed = p.classList.toggle("collapsed");
     tBtn.textContent = isCollapsed ? "전체 읽기" : "접기";
   });
-  bList.appendChild(card);
-});
+  return card;
+}
+function addBriefingGroup(title, count, past) {
+  const h = document.createElement("div");
+  h.className = "briefing-group-title" + (past ? " past" : "");
+  h.innerHTML = `<span>${title}</span><span class="count">${count}</span>`;
+  bList.appendChild(h);
+}
+const isCurrentBriefing = b => b.date >= PERIOD_START;
+addBriefingGroup("이번 기간 브리핑 · 12월~2월", "2회", false);
+BRIEFINGS.forEach((b, idx) => { if (isCurrentBriefing(b)) bList.appendChild(briefingCard(b, idx)); });
+addBriefingGroup("지난 기록 · 9~11월 브리핑", "12회", true);
+BRIEFINGS.forEach((b, idx) => { if (!isCurrentBriefing(b)) bList.appendChild(briefingCard(b, idx)); });
 
 // Render Stickers (persisted locally)
 const sKey = "choihaneul_report_stickers_v1";
@@ -1248,7 +1324,7 @@ if (historyEntry) {
 // Share (카톡으로 보내기 / 링크 복사)
 const SHARE_URL = "https://aejjchb1.github.io/foxart-ai/reports/choihaneul-84405db0cf67.html";
 const SHARE_TITLE = "[귀큰여우창작소] 최하늘(10세) 분기 성장 리포트";
-const SHARE_TEXT = "하늘이의 2026년 9~12월 수업 기록·작품·전시 및 공모전 이력을 담은 성장 리포트예요.";
+const SHARE_TEXT = "하늘이의 2026년 12월~2027년 2월 수업 기록·작품·전시 및 공모전 이력을 담은 성장 리포트예요. (지난 기록 2026년 9~11월 포함)";
 const shareToast = document.getElementById("shareToast");
 let shareToastTimer = null;
 function showShareToast(msg) {
