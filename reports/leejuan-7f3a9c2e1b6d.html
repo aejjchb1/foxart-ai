@@ -246,6 +246,52 @@
     border: 1px solid var(--line); color: var(--ink-muted); white-space: nowrap;
   }
   .pillar-desc { font-size: 13px; color: var(--ink); margin: 0; }
+  /* SERA Growth Pillars */
+  .sera-legend { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; }
+  .sera-legend-item {
+    display: inline-flex; align-items: baseline; gap: 5px; flex-wrap: wrap;
+    font-size: 11px; font-weight: 800; color: var(--ink); line-height: 1.35;
+    background: var(--surface-soft); border: 1px solid var(--line);
+    border-radius: 999px; padding: 4px 10px;
+  }
+  .sera-legend-item b { font-size: 12px; font-weight: 900; }
+  .sera-legend-item em { font-style: normal; font-weight: 600; font-size: 10.5px; color: var(--ink-muted); }
+  .sera-legend-item.s b { color: var(--blue); }
+  .sera-legend-item.e b { color: #d9483a; }
+  .sera-legend-item.r b { color: #16926a; }
+  .sera-legend-item.a b { color: var(--violet); }
+  .sera-list { display: flex; flex-direction: column; gap: 10px; }
+  .sera-card {
+    background: var(--surface-soft); border-radius: 14px;
+    padding: 13px 14px; border: 1px solid var(--line);
+    border-left: 5px solid var(--blue);
+  }
+  .sera-card.e { border-left-color: var(--coral); }
+  .sera-card.r { border-left-color: var(--emerald); }
+  .sera-card.a { border-left-color: var(--violet); }
+  .sera-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 5px; }
+  .sera-badge {
+    width: 30px; height: 30px; flex: 0 0 30px; border-radius: 10px;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 16px; font-weight: 900; color: #fff; background: var(--blue);
+    box-shadow: 0 2px 6px rgba(59, 130, 246, 0.28);
+  }
+  .sera-card.e .sera-badge { background: var(--coral); box-shadow: 0 2px 6px rgba(255, 107, 91, 0.28); }
+  .sera-card.r .sera-badge { background: var(--emerald); box-shadow: 0 2px 6px rgba(40, 184, 126, 0.28); }
+  .sera-card.a .sera-badge { background: var(--violet); box-shadow: 0 2px 6px rgba(139, 92, 246, 0.28); }
+  .sera-label { display: inline-flex; align-items: baseline; gap: 5px; flex-wrap: wrap; }
+  .sera-en { font-size: 13px; font-weight: 900; letter-spacing: 0.01em; color: var(--blue); }
+  .sera-card.e .sera-en { color: #d9483a; }
+  .sera-card.r .sera-en { color: #16926a; }
+  .sera-card.a .sera-en { color: var(--violet); }
+  .sera-ko { font-size: 11.5px; font-weight: 700; color: var(--ink-muted); }
+  .sera-date {
+    margin-left: auto; font-size: 11px; font-weight: 700; padding: 2px 8px;
+    border-radius: var(--radius-pill); background: var(--surface);
+    border: 1px solid var(--line); color: var(--ink-muted); white-space: nowrap;
+  }
+  .sera-title { font-size: 14px; font-weight: 800; margin: 0 0 6px; }
+  .sera-desc { font-size: 13px; color: var(--ink); margin: 0; }
   .tag-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
   .tag {
     font-size: 11.5px; font-weight: 600; padding: 3px 9px;
@@ -638,7 +684,6 @@
           <span class="profile-badge">8세 · 10월~12월 리포트</span>
         </div>
         <div class="profile-meta">귀큰여우창작소 위례 · 토·일 오후 조율<br>기간: 2026.10.01 ~ 2026.12.31</div>
-        <div class="profile-remain">잔여 <b>확인 필요</b></div>
         <div class="stat-row">
           <div class="stat-chip attend">
             <div class="stat-val">11회 출석</div>
@@ -653,7 +698,7 @@
             <div class="stat-lbl">수상 이력</div>
           </div>
         </div>
-        <div class="stat-note">※ 이번 기간(10/1~12/31) 출석 11회 — 10월 10/5·10/18·10/25 · 11월 11/1·11/14·11/15·11/21 · 12월 12/5·12/6·12/19·12/20.<br>10/5 상품권 590,000원 결제(10월~12월 12회) · 10/31(토) 수업 진행 미확인 → 잔여 확인 필요.<br>9월 기록(9/20 · 1회)은 아래 '지난 기록'에 있어요.</div>
+        <div class="stat-note">※ 이번 기간(10/1~12/31) 출석 11회 — 10월 10/5·10/18·10/25 · 11월 11/1·11/14·11/15·11/21 · 12월 12/5·12/6·12/19·12/20.<br>9월 기록(9/20 · 1회)은 아래 '지난 기록'에 있어요.</div>
       </div>
     </section>
 
@@ -728,7 +773,7 @@
           <div class="tl-item">
             <div class="tl-dot"></div>
             <div class="tl-date">2026.11.14 (토)</div>
-            <div class="tl-text">SERA 미술철학 《한 계단 두 계단》 워크시트 · 스케치 시작 (출석 · 사진 기록)</div>
+            <div class="tl-text">SERA 미술철학 《한 계단 두 계단》 워크시트 · 스케치 시작 (출석)</div>
           </div>
           <div class="tl-item">
             <div class="tl-dot special"></div>
@@ -743,7 +788,7 @@
           <div class="tl-item">
             <div class="tl-dot"></div>
             <div class="tl-date">2026.12.05 (토)</div>
-            <div class="tl-text">《크리스마스 루돌프》 캔버스 — 파란 하늘 캔버스에 루돌프 밑그림을 잡고 아크릴 채색 시작 (출석 · 사진 기록)</div>
+            <div class="tl-text">《크리스마스 루돌프》 캔버스 — 파란 하늘 캔버스에 루돌프 밑그림을 잡고 아크릴 채색 시작 (출석)</div>
           </div>
           <div class="tl-item">
             <div class="tl-dot special"></div>
@@ -761,7 +806,7 @@
             <div class="tl-text">《새우깡》 봉지 수채화 이어서 — 색을 깊이 채색 · SERA 《나라는 이야기의 첫 문장》 워크시트 (출석)</div>
           </div>
         </div>
-        <p class="card-sub" style="margin:10px 0 0;">10/31(토)은 채팅에서 오후 3시 수업 예약 정황만 있고 사진·브리핑 기록이 없어 횟수에 넣지 않았어요. 12/25(금) 크리스마스는 정상 수업, 5주차 휴강은 12/27~1/2(보강만), 센터 겨울방학은 12/30~1/1이에요. 다음 수업 일정은 ‘출석·일정’ 탭에 정리했어요.</p>
+        <p class="card-sub" style="margin:10px 0 0;">12/25(금) 크리스마스는 정상 수업, 5주차 휴강은 12/27~1/2(보강만), 센터 겨울방학은 12/30~1/1이에요. 다음 수업 일정은 ‘출석·일정’ 탭에 정리했어요.</p>
       </div>
 
       <div class="card" id="pastRecordCard">
@@ -782,7 +827,7 @@
     <section class="tab-panel" id="tab-works">
       <div class="card">
         <h3 class="card-title">📝 선생님 수업 브리핑 전체 기록 <span class="archive-tag">누적 12회</span></h3>
-        <p class="card-sub">카카오 채널에 실제 발송된 브리핑 원문과 수업 사진 기록을 날짜순으로 모았어요. 이번 기간(10~12월) 11회 + 지난 기록(9월) 1회예요. (11/14·12/5는 별도 브리핑 글 없이 사진 기록만 있어요.)</p>
+        <p class="card-sub">카카오 채널로 보내드린 브리핑과 수업 사진을 날짜순으로 모았어요. 이번 기간(10~12월) 11회 + 지난 기록(9월) 1회예요.</p>
         <div id="briefingList" style="display:flex; flex-direction:column; gap:12px;"></div>
       </div>
     </section>
@@ -790,43 +835,23 @@
     <!-- TAB 3: 성장 포인트 -->
     <section class="tab-panel" id="tab-growth">
       <div class="card">
-        <h3 class="card-title">🌱 수업 기록에서 확인된 4대 성장 영역</h3>
-        <p class="card-sub">점수 대신 실제 수업 기록과 브리핑(2026년 9~12월)에서 확인된 배움으로 정리했어요. 10월 5일~12월 20일 수업이 이번 기간 기록이고, 9월 20일은 지난 기록이에요.</p>
-        <div class="pillar-list">
-          <div class="pillar blue">
-            <div class="pillar-head">
-              <span class="pillar-name">관찰 드로잉 · 형태와 비례</span>
-              <span class="pill">9/20 · 10/18 · 12/6</span>
+        <h3 class="card-title">🌱 SERA 4대 성장 영역</h3>
+        <div class="sera-legend" aria-label="SERA 4대 성장 영역">
+          <span class="sera-legend-item s"><b>S</b> Story <em>이야기 구성 · 표현력</em></span>
+          <span class="sera-legend-item e"><b>E</b> Empathy <em>관찰 · 감정 이해 · 소통</em></span>
+          <span class="sera-legend-item r"><b>R</b> Resilience <em>도전 · 끝까지 해내는 힘 · 과정의 태도</em></span>
+          <span class="sera-legend-item a"><b>A</b> Achievement <em>기법 습득 · 작품 완성 · 수상·전시 성취</em></span>
+        </div>
+        <p class="card-sub" style="margin:0 0 12px;">점수 대신 수업 기록과 브리핑(2026년 9~12월)을 바탕으로 배움을 SERA의 네 가지 성장 영역으로 정리했어요. 10월 5일~12월 20일 수업이 이번 기간 기록이고, 9월 20일은 지난 기록이에요.</p>
+        <div class="sera-list">
+          <div class="sera-card s">
+            <div class="sera-head">
+              <span class="sera-badge" aria-hidden="true">S</span>
+              <span class="sera-label"><span class="sera-en">Story</span><span class="sera-ko">스토리</span></span>
+              <span class="sera-date">10/5 · 11/15 · 11/21</span>
             </div>
-            <p class="pillar-desc">수탉의 몸통·날개·볏·다리·꼬리, 손가락의 길이와 관절, 새우깡 봉지의 구겨진 주름과 글씨까지 — 복잡한 대상을 부분별로 나누어 관찰하고, 연결 구조와 비례를 먼저 잡은 뒤 세부로 들어가는 순서를 익혔어요.</p>
-            <div class="tag-row">
-              <span class="tag">#관찰드로잉</span>
-              <span class="tag">#형태와비례</span>
-              <span class="tag">#부분관찰</span>
-              <span class="tag">#구조이해</span>
-            </div>
-          </div>
-
-          <div class="pillar violet">
-            <div class="pillar-head">
-              <span class="pillar-name">수채화 · 색채 표현</span>
-              <span class="pill">10/18 · 11/21 · 12/19 · 12/20</span>
-            </div>
-            <p class="pillar-desc">붓으로 가볍게 터치하며 색을 쌓기, 물의 양을 조절해 짙고 맑은 색 나누기, 겹쳐 칠하기와 흰 여백 남기기, 큰 색면부터 칠하는 구도 감각까지 — 채색의 기초를 꾸준히 쌓았어요.</p>
-            <div class="tag-row">
-              <span class="tag">#물양조절</span>
-              <span class="tag">#겹쳐칠하기</span>
-              <span class="tag">#여백의힘</span>
-              <span class="tag">#색의대비</span>
-            </div>
-          </div>
-
-          <div class="pillar coral">
-            <div class="pillar-head">
-              <span class="pillar-name">공간감 · 이야기 구성</span>
-              <span class="pill">10/5 · 11/15 · 11/21</span>
-            </div>
-            <p class="pillar-desc">이상원 작가의 파도를 ‘인생의 굴곡’과 연결해 재구성하고, 《한 계단 두 계단》에서는 계단을 오를수록 좋아하는 일이 쌓여 마지막에 트로피로 만나는 이야기를 색의 조화와 명암, 공간감을 살려 표현했어요.</p>
+            <p class="sera-title">공간감 · 이야기 구성</p>
+            <p class="sera-desc">이상원 작가의 파도를 ‘인생의 굴곡’과 연결해 재구성하고, 《한 계단 두 계단》에서는 계단을 오를수록 좋아하는 일이 쌓여 마지막에 트로피로 만나는 이야기를 색의 조화와 명암, 공간감을 살려 표현했어요.</p>
             <div class="tag-row">
               <span class="tag">#스토리텔링</span>
               <span class="tag">#공간감</span>
@@ -835,17 +860,51 @@
             </div>
           </div>
 
-          <div class="pillar emerald">
-            <div class="pillar-head">
-              <span class="pillar-name">자기주도 · 도전 태도</span>
-              <span class="pill">9/20 · 11/1 · 12/20</span>
+          <div class="sera-card e">
+            <div class="sera-head">
+              <span class="sera-badge" aria-hidden="true">E</span>
+              <span class="sera-label"><span class="sera-en">Empathy</span><span class="sera-ko">공감</span></span>
+              <span class="sera-date">9/20 · 10/18 · 12/6</span>
             </div>
-            <p class="pillar-desc">잘하는 것만 반복하기보다 어려운 과정을 만나고 다시 해보고 스스로 해냈다는 경험을 쌓는 것의 중요성을 나누었어요. 《나라는 이야기의 첫 문장》 워크시트에는 고양이를 잘한다는 멋진 점과 좋아하는 일을 스스로 적었습니다.</p>
+            <p class="sera-title">관찰 드로잉 · 형태와 비례</p>
+            <p class="sera-desc">수탉의 몸통·날개·볏·다리·꼬리, 손가락의 길이와 관절, 새우깡 봉지의 구겨진 주름과 글씨까지 — 복잡한 대상을 부분별로 나누어 관찰하고, 연결 구조와 비례를 먼저 잡은 뒤 세부로 들어가는 순서를 익혔어요.</p>
+            <div class="tag-row">
+              <span class="tag">#관찰드로잉</span>
+              <span class="tag">#형태와비례</span>
+              <span class="tag">#부분관찰</span>
+              <span class="tag">#구조이해</span>
+            </div>
+          </div>
+
+          <div class="sera-card r">
+            <div class="sera-head">
+              <span class="sera-badge" aria-hidden="true">R</span>
+              <span class="sera-label"><span class="sera-en">Resilience</span><span class="sera-ko">회복탄력성</span></span>
+              <span class="sera-date">9/20 · 11/1 · 12/20</span>
+            </div>
+            <p class="sera-title">자기주도 · 도전 태도</p>
+            <p class="sera-desc">잘하는 것만 반복하기보다 어려운 과정을 만나고 다시 해보고 스스로 해냈다는 경험을 쌓는 것의 중요성을 나누었어요. 《나라는 이야기의 첫 문장》 워크시트에는 고양이를 잘한다는 멋진 점과 좋아하는 일을 스스로 적었습니다.</p>
             <div class="tag-row">
               <span class="tag">#자기이해</span>
               <span class="tag">#자기주도</span>
               <span class="tag">#꾸준함</span>
               <span class="tag">#용기</span>
+            </div>
+          </div>
+
+          <div class="sera-card a">
+            <div class="sera-head">
+              <span class="sera-badge" aria-hidden="true">A</span>
+              <span class="sera-label"><span class="sera-en">Achievement</span><span class="sera-ko">성취</span></span>
+              <span class="sera-date">10/18 · 11/21 · 12/19 · 12/20</span>
+            </div>
+            <p class="sera-title">수채화 · 색채 표현</p>
+            <p class="sera-desc">붓으로 가볍게 터치하며 색을 쌓기, 물의 양을 조절해 짙고 맑은 색 나누기, 겹쳐 칠하기와 흰 여백 남기기, 큰 색면부터 칠하는 구도 감각까지 — 채색의 기초를 꾸준히 쌓았어요.</p>
+            <div class="tag-row">
+              <span class="tag">#물양조절</span>
+              <span class="tag">#겹쳐칠하기</span>
+              <span class="tag">#여백의힘</span>
+              <span class="tag">#색의대비</span>
             </div>
           </div>
         </div>
@@ -879,16 +938,12 @@
             <div class="info-val">11회 출석(10월 3 · 11월 4 · 12월 4)</div>
           </div>
           <div class="info-box">
-            <div class="info-lbl">정규 수업 시간 (시간표)</div>
-            <div class="info-val">토요일 09:00~10:30</div>
-          </div>
-          <div class="info-box">
-            <div class="info-lbl">실제 수업 진행</div>
-            <div class="info-val">토·일 오후 2:30~3:00 조율(채팅)</div>
+            <div class="info-lbl">수업 시간</div>
+            <div class="info-val">토·일 오후 2:30~3:00 (개별 조율)</div>
           </div>
           <div class="info-box">
             <div class="info-lbl">수강권 (10월~12월 12회)</div>
-            <div class="info-val">10/5 결제 590,000원 · 잔여 확인 필요</div>
+            <div class="info-val">10/5 결제 590,000원</div>
           </div>
           <div class="info-box">
             <div class="info-lbl">연령</div>
@@ -896,7 +951,7 @@
           </div>
         </div>
         <div style="margin-top:14px;">
-          <div class="info-lbl">위례출석부 2026 기록 (11월 14일 이후)</div>
+          <div class="info-lbl">출석 기록 (11월 14일 ~ 12월 20일)</div>
           <div class="date-chips">
             <span class="date-chip">11월 14일 · 출석</span>
             <span class="date-chip">11월 15일 · 출석</span>
@@ -905,12 +960,11 @@
             <span class="date-chip">12월 19일 · 출석</span>
             <span class="date-chip">12월 20일 · 출석</span>
           </div>
-          <p class="card-sub" style="margin:8px 0 0;">출석부에는 11월 14일 이후 기록만 남아 있어요. 10/5·10/18·10/25·11/1 수업과 12/5(토) 수업은 카카오 채널 사진·브리핑으로 확인됐고 출석부에는 빠져 있어요. 출석부의 결제일은 12/4, 결제 완료 칸은 비어 있어요.</p>
         </div>
       </div>
 
       <div class="card">
-        <h3 class="card-title">🗓 실제 수업 기록 — 이번 기간 11회 · 지난 기록 1회 <span class="archive-tag">누적 12회</span></h3>
+        <h3 class="card-title">🗓 수업 기록 — 이번 기간 11회 · 지난 기록 1회 <span class="archive-tag">누적 12회</span></h3>
         <div class="info-grid">
           <div class="info-box" style="border-color:#a7f3d0; background:#f0fdf4;">
             <div class="info-lbl">이번 기간 · 10월 3회</div>
@@ -929,7 +983,7 @@
             <div class="info-val">20(일)</div>
           </div>
         </div>
-        <p class="card-sub" style="margin:10px 0 0;">※ 채팅 브리핑·사진으로 확인된 2026.09.20 ~ 12.20 수업 12회(이번 기간 11회 + 9월 1회). 10/5에는 590,000원(상품권)으로 10월~12월 12회를 결제했어요. 10/31(토)은 채팅에서 오후 3시 수업 예약 정황이 있으나 사진·브리핑·출석부 기록이 없어 횟수에 넣지 않았어요 — 진행했다면 12회를 모두 채운 것이라 잔여 확인 필요. 11/14(토)·12/5(토)는 별도 브리핑 글 없이 사진 기록으로 확인됐어요. 11/8은 사전 결석, 11/28~29는 원장님 프랑스 전시로 수업 기록이 없어요. 10/31과 12/27~1/2는 5주차 휴강(보강만) 기간이에요.</p>
+        <p class="card-sub" style="margin:10px 0 0;">※ 2026.09.20 ~ 12.20 수업 12회(이번 기간 11회 + 9월 1회). 10/5에 10월~12월 12회를 결제했어요(590,000원). 11/8은 사전 결석, 11/28~29는 원장님 프랑스 전시로 수업이 없었어요. 10/31과 12/27~1/2는 5주차 휴강(보강만) 기간이에요.</p>
       </div>
 
       <div class="card">
@@ -1022,7 +1076,7 @@
 
       <div class="card" id="historyCard">
         <h3 class="card-title">🎨 전시·공모전·수상 전체 이력</h3>
-        <p class="card-sub">채널 기록과 공모전 홈페이지에서 확인된 이주안의 수상 이력을 시간순으로 정리했어요. (리포트 기간과 관계없는 누적 이력이에요.)</p>
+        <p class="card-sub">이주안의 전시·공모전·수상 이력을 시간순으로 정리했어요. (리포트 기간과 관계없는 누적 이력이에요.)</p>
         <div class="hist-list">
           <div class="hist-item exhibit">
             <div class="hist-head">
@@ -1030,7 +1084,7 @@
               <span class="hist-tag">공모전 참가</span>
             </div>
             <p class="hist-title">2026 한·프랑스 미술교류 공모전 참가</p>
-            <p class="hist-desc">10/24 참가비 9,000원 입금 · 10/25 출품작 《우리의 여름은 함께 뛴다》 리뉴얼 완성<br>기존 작품을 공모전 취지에 맞게 보완하고 색의 대비와 세부 표현을 더했어요.</p>
+            <p class="hist-desc">10/25 출품작 《우리의 여름은 함께 뛴다》 리뉴얼 완성<br>기존 작품을 공모전 취지에 맞게 보완하고 색의 대비와 세부 표현을 더했어요.</p>
           </div>
 
           <div class="hist-item award featured">
@@ -1039,7 +1093,7 @@
               <span class="hist-tag award">수상</span>
             </div>
             <p class="hist-title">표현상 — Expression Award · UN FLML 총재상</p>
-            <p class="hist-desc">수상작: 《우리의 여름은 함께 뛴다》<br>2026 한·프랑스 미술교류 공모전 수상자 발표 (공모전 홈페이지 확인)</p>
+            <p class="hist-desc">수상작: 《우리의 여름은 함께 뛴다》<br>2026 한·프랑스 미술교류 공모전 수상자 발표</p>
           </div>
 
           <div class="hist-item register">
@@ -1048,7 +1102,7 @@
               <span class="hist-tag register">상장 수령</span>
             </div>
             <p class="hist-title">상장 — 센터에서 수령 예정</p>
-            <p class="hist-desc">12/12(토) 시상식 불참을 알리고 센터에서 상장을 수령하기로 했어요 (어머니 12/6 메시지).<br>※ 실제 수령 여부는 아직 확인되지 않았어요.</p>
+            <p class="hist-desc">12/12(토) 시상식에는 참석하지 않고 센터에서 상장을 수령하기로 했어요.</p>
           </div>
 
           <div class="hist-item exhibit">
@@ -1057,10 +1111,8 @@
               <span class="hist-tag">전시 안내</span>
             </div>
             <p class="hist-title">수상작 특별 전시회 — 알파갤러리 5층</p>
-            <p class="hist-desc">※ 전시 참가 신청 여부는 채팅 기록에서 확인되지 않았어요. (참가비 20만 원 · 신청 마감 11/20)</p>
           </div>
         </div>
-        <p class="hist-note">※ 2025년 성수동 GG2 갤러리 《추억》 기획전, 2025년 뉴욕 Space 776 초대전, 조선일보 미술대회, 2026년 도쿄 《나를 찾아서》·파리 《비상》 해외전시는 안내만 있고 이주안의 참여 기록은 채널에서 확인되지 않았어요.</p>
       </div>
 
       <div class="card">
@@ -1244,10 +1296,10 @@ const BRIEFINGS = [
   },
   {
     "date": "2026.11.14 (토)",
-    "title": "SERA 《한 계단 두 계단》 워크시트 · 스케치 시작 (사진 기록)",
+    "title": "SERA 《한 계단 두 계단》 워크시트 · 스케치 시작",
     "imgId": 5,
     "special": false,
-    "body": "이 날은 별도 브리핑 글이 없어 수업 사진으로 확인했어요.\n\nSERA 미술철학 ‘한 계단 두 계단’ 워크시트를 쓰고, 계단을 한 칸씩 올라가며 자신의 이야기를 그림으로 구성하는 스케치를 시작했습니다. (수업 사진 기록)"
+    "body": "SERA 미술철학 ‘한 계단 두 계단’ 워크시트를 쓰고, 계단을 한 칸씩 올라가며 자신의 이야기를 그림으로 구성하는 스케치를 시작했습니다."
   },
   {
     "date": "2026.11.15 (일)",
@@ -1265,10 +1317,10 @@ const BRIEFINGS = [
   },
   {
     "date": "2026.12.05 (토)",
-    "title": "《크리스마스 루돌프》 캔버스 시작 (사진 기록)",
+    "title": "《크리스마스 루돌프》 캔버스 시작",
     "imgId": 6,
     "special": false,
-    "body": "이 날은 별도 브리핑 글이 없어 수업 사진으로 확인했어요.\n\n파란 하늘을 깐 캔버스에 루돌프의 뿔과 얼굴, 목도리 밑그림을 잡고 아크릴 물감 채색을 시작했습니다. (수업 사진 기록)"
+    "body": "파란 하늘을 깐 캔버스에 루돌프의 뿔과 얼굴, 목도리 밑그림을 잡고 아크릴 물감 채색을 시작했습니다."
   },
   {
     "date": "2026.12.06 (일)",
