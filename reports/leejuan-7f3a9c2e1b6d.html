@@ -198,6 +198,8 @@
     width: 100%; aspect-ratio: 3 / 4; object-fit: cover; display: block;
     background: #dbeafe;
   }
+  /* 문서형 작품(워크시트 등)은 잘리지 않게 전체를 흰 바탕에 담는다 */
+  .art-thumb.contain { object-fit: contain; background: #fff; }
   .art-cap { padding: 9px 10px 10px; }
   .art-date { font-size: 11px; font-weight: 700; color: var(--blue); }
   .art-name {
@@ -538,9 +540,27 @@
   .modal-cap { margin-top: 10px; padding: 0 2px; }
   .modal-title { font-size: 15px; font-weight: 800; margin: 0; }
   .modal-desc { font-size: 13px; color: var(--ink-muted); margin: 4px 0 10px; }
+  .modal-actions { display: flex; flex-direction: column; gap: 8px; }
+  .modal-save {
+    width: 100%; border: none; border-radius: 12px; padding: 11px;
+    background: var(--blue); color: #fff; font-weight: 800; font-size: 14.5px;
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+    cursor: pointer; transition: transform 0.12s, opacity 0.12s;
+  }
+  .modal-save:active { transform: scale(0.98); }
+  .modal-save:disabled { opacity: 0.6; }
   .modal-close {
-    width: 100%; border: none; border-radius: 12px; padding: 10px;
-    background: var(--blue); color: #fff; font-weight: 700; font-size: 14px;
+    width: 100%; border: 1px solid var(--line); border-radius: 12px; padding: 10px;
+    background: var(--surface); color: var(--ink-muted); font-weight: 700; font-size: 14px;
+    cursor: pointer;
+  }
+  .modal-save-hint {
+    display: none; margin: 2px 2px 4px; font-size: 12px; line-height: 1.45;
+    color: var(--ink-muted); text-align: center; word-break: keep-all;
+  }
+  @media (max-width: 640px) {
+    .modal-save-hint { display: block; }
+    .modal-img { max-height: 56vh; }
   }
 
   .pillar-head { flex-wrap: wrap; row-gap: 4px; }
@@ -639,7 +659,7 @@
 <section class="tab-panel active" id="tab-overview">
       <div class="card">
         <h3 class="card-title">🎨 이번 기간 대표 작품 <span class="archive-tag">2026.12.01 ~ 2027.02.28</span></h3>
-        <p class="card-sub">이번 기간에 만든 작품 4점이에요. 사진을 누르면 큰 화면으로 자세히 볼 수 있어요. (공식 제목이 없는 작품은 소재·프로젝트 이름으로 표기했어요.)</p>
+        <p class="card-sub">이번 기간에 만든 작품 4점이에요. 사진을 누르면 크게 보고 저장할 수 있어요. (공식 제목이 없는 작품은 소재·프로젝트 이름으로 표기했어요.)</p>
         <div class="gallery-grid" id="galleryGrid"></div>
       </div>
 
@@ -1069,7 +1089,11 @@
     <div class="modal-cap">
       <p class="modal-title" id="modalTitle"></p>
       <p class="modal-desc" id="modalDesc"></p>
-      <button class="modal-close" id="modalClose">닫기</button>
+      <div class="modal-actions">
+        <button class="modal-save" id="modalSave" type="button">📥 사진 저장</button>
+        <p class="modal-save-hint">카카오톡 등 앱 안에서 저장이 안 되면, 사진을 길게 눌러 '이미지 저장'을 선택해 주세요.</p>
+        <button class="modal-close" id="modalClose" type="button">닫기</button>
+      </div>
     </div>
   </div>
 </div>
@@ -1137,7 +1161,8 @@ const ARTWORKS = [
     "date": "2026.12.20",
     "title": "SERA 《나라는 이야기의 첫 문장》 워크시트",
     "desc": "SERA 첫 시간 워크시트. ‘나의 멋진 점’, ‘좋아하는 일’, ‘조금 더 연습하고 싶은 것’을 적고 초록 마커로 블록 캐릭터를 그렸어요.",
-    "src": "assets/leejuan/09_2026-12-20-SERA-워크시트.jpg?v=20261225"
+    "src": "assets/leejuan/09_2026-12-20-SERA-워크시트.jpg?v=20261225",
+    "thumbFit": "contain"
   }
 ];
 
@@ -1277,6 +1302,7 @@ const modal = document.getElementById("modalBackdrop");
 const modalImg = document.getElementById("modalImg");
 const modalTitle = document.getElementById("modalTitle");
 const modalDesc = document.getElementById("modalDesc");
+let modalArt = null;
 function openPhoto(src, title, desc) {
   modalImg.src = src;
   modalTitle.textContent = title;
@@ -1286,10 +1312,67 @@ function openPhoto(src, title, desc) {
 function openArt(id) {
   const art = ARTWORKS.find(a => a.id === id);
   if (!art) return;
+  modalArt = art;
   openPhoto(art.src, art.date + " · " + art.title, art.desc);
 }
 document.getElementById("modalClose").addEventListener("click", () => modal.classList.remove("open"));
 modal.addEventListener("click", e => { if (e.target === modal) modal.classList.remove("open"); });
+
+// 사진 저장: 모달에 크게 띄운 원본 이미지를 '이주안_작품명.jpg'로 내려받는다.
+const STUDENT_NAME = "이주안";
+const DOWNLOAD_HINT = "사진을 길게 눌러 '이미지 저장'을 선택해 주세요.";
+function photoFileName(art) {
+  const m = /《([^》]+)》/.exec(art.title || "");
+  const name = (m ? m[1] : (art.title || "작품"))
+    .replace(/[\\/:*?"<>|]+/g, " ").replace(/\s+/g, " ").trim() || "작품";
+  return STUDENT_NAME + "_" + name + ".jpg";
+}
+function isInAppBrowser() {
+  return /KAKAOTALK|NAVER\(in-app|Instagram|FBAN|FBAV|Line\//i.test(navigator.userAgent || "");
+}
+function triggerAnchorDownload(href, name) {
+  const a = document.createElement("a");
+  a.href = href;
+  a.download = name;
+  a.rel = "noopener";
+  a.style.display = "none";
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+}
+async function saveCurrentPhoto() {
+  if (!modalArt) return;
+  const fileName = photoFileName(modalArt);
+  if (isInAppBrowser()) {
+    showShareToast(DOWNLOAD_HINT, 3500);
+    return;
+  }
+  const src = new URL(modalArt.src, window.location.href).href;
+  const saveBtn = document.getElementById("modalSave");
+  saveBtn.disabled = true;
+  try {
+    let ok = false;
+    try {
+      const res = await fetch(src, { cache: "force-cache" });
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      const blob = await res.blob();
+      const blobUrl = URL.createObjectURL(blob);
+      triggerAnchorDownload(blobUrl, fileName);
+      setTimeout(() => URL.revokeObjectURL(blobUrl), 5000);
+      ok = true;
+    } catch (e) {
+      triggerAnchorDownload(src, fileName); // fetch가 막혔을 때는 원본 주소로 직접 시도
+      ok = true;
+    }
+    showShareToast(ok ? "사진을 저장했어요!" : DOWNLOAD_HINT, 3200);
+  } catch (e2) {
+    showShareToast(DOWNLOAD_HINT, 3500);
+  } finally {
+    saveBtn.disabled = false;
+  }
+}
+const modalSaveBtn = document.getElementById("modalSave");
+if (modalSaveBtn) modalSaveBtn.addEventListener("click", saveCurrentPhoto);
 
 // Render Gallery (이번 기간: 2026.12.01~ / 지난 기록: ~2026.11.30)
 const PERIOD_START = "2026.12.01";
@@ -1298,7 +1381,8 @@ const gGridPast = document.getElementById("galleryGridPast");
 function artTile(art) {
   const btn = document.createElement("button");
   btn.className = "art-tile";
-  btn.innerHTML = `<img class="art-thumb" src="${art.src}" alt="${art.title}" loading="lazy">
+  const thumbCls = art.thumbFit === "contain" ? "art-thumb contain" : "art-thumb";
+  btn.innerHTML = `<img class="${thumbCls}" src="${art.src}" alt="${art.title}" loading="lazy">
     <div class="art-cap">
       <div class="art-date">${art.date}</div>
       <div class="art-name">${art.title}</div>
@@ -1389,11 +1473,11 @@ const SHARE_TITLE = "[귀큰여우창작소] 이주안(8세) 분기 성장 리�
 const SHARE_TEXT = "주안이의 2026년 12월~2027년 2월 수업 기록·작품·수상 이력을 담은 성장 리포트예요. (지난 기록 2026년 9~11월 포함)";
 const shareToast = document.getElementById("shareToast");
 let shareToastTimer = null;
-function showShareToast(msg) {
+function showShareToast(msg, ms) {
   shareToast.textContent = msg;
   shareToast.classList.add("show");
   clearTimeout(shareToastTimer);
-  shareToastTimer = setTimeout(() => shareToast.classList.remove("show"), 2500);
+  shareToastTimer = setTimeout(() => shareToast.classList.remove("show"), ms || 2500);
 }
 function fallbackCopy(text) {
   const ta = document.createElement("textarea");
