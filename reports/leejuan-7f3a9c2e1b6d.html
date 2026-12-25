@@ -445,6 +445,14 @@
   }
   .sched-img { display: block; width: 100%; height: auto; }
   .sched-cap { margin: 8px 0 0; font-size: 12px; color: var(--ink-muted); text-align: center; line-height: 1.45; }
+  .sched-legend {
+    display: flex; align-items: center; justify-content: center; gap: 5px;
+    margin: 6px 0 0; font-size: 12px; font-weight: 700; color: #C2401F; letter-spacing: -0.01em;
+  }
+  .sched-legend-ring {
+    display: inline-block; width: 11px; height: 11px; border-radius: 50%;
+    border: 2.5px solid #FF5A36; box-sizing: border-box; flex: none;
+  }
 
   /* Full history timeline */
   #historyCard { scroll-margin-top: 118px; }
@@ -698,7 +706,6 @@
             <div class="stat-lbl">수상 이력</div>
           </div>
         </div>
-        <div class="stat-note">※ 이번 기간(10/1~12/31) 출석 11회 — 10월 10/5·10/18·10/25 · 11월 11/1·11/14·11/15·11/21 · 12월 12/5·12/6·12/19·12/20.<br>9월 기록(9/20 · 1회)은 아래 '지난 기록'에 있어요.</div>
       </div>
     </section>
 
@@ -921,9 +928,10 @@
           <button class="sched-chip" type="button" role="tab" aria-selected="false" data-sched="winter">겨울 (12~2월)</button>
         </div>
         <button class="sched-view" id="schedView" type="button" aria-label="학원 일정표 크게 보기">
-          <img class="sched-img" id="schedImg" src="assets/schedule/2026-autumn.jpg?v=20261225" alt="2026 foxart Autumn 학원 일정표 (9~11월)">
+          <img class="sched-img" id="schedImg" src="assets/leejuan/schedule-autumn-checked.png?v=20261225b" alt="2026 foxart Autumn 학원 일정표 (9~11월, 출석일 동그라미 표시)">
         </button>
         <p class="sched-cap" id="schedCap">가을 (9~11월) · 2026 foxart Autumn — 누르면 크게 보고 저장할 수 있어요.</p>
+        <p class="sched-legend"><span class="sched-legend-ring" aria-hidden="true"></span>동그라미 = 출석일 (10~12월 11회)</p>
       </div>
 
       <div class="card">
@@ -945,10 +953,6 @@
             <div class="info-lbl">수강권 (10월~12월 12회)</div>
             <div class="info-val">10/5 결제 590,000원</div>
           </div>
-          <div class="info-box">
-            <div class="info-lbl">연령</div>
-            <div class="info-val">8세</div>
-          </div>
         </div>
         <div style="margin-top:14px;">
           <div class="info-lbl">출석 기록 (11월 14일 ~ 12월 20일)</div>
@@ -961,29 +965,6 @@
             <span class="date-chip">12월 20일 · 출석</span>
           </div>
         </div>
-      </div>
-
-      <div class="card">
-        <h3 class="card-title">🗓 수업 기록 — 이번 기간 11회 · 지난 기록 1회 <span class="archive-tag">누적 12회</span></h3>
-        <div class="info-grid">
-          <div class="info-box" style="border-color:#a7f3d0; background:#f0fdf4;">
-            <div class="info-lbl">이번 기간 · 10월 3회</div>
-            <div class="info-val">5(월) · 18(일) · 25(일)</div>
-          </div>
-          <div class="info-box" style="border-color:#a7f3d0; background:#f0fdf4;">
-            <div class="info-lbl">이번 기간 · 11월 4회</div>
-            <div class="info-val">1(일) · 14(토) · 15(일) · 21(토)</div>
-          </div>
-          <div class="info-box" style="border-color:#a7f3d0; background:#f0fdf4;">
-            <div class="info-lbl">이번 기간 · 12월 4회</div>
-            <div class="info-val">5(토) · 6(일) · 19(토) · 20(일)</div>
-          </div>
-          <div class="info-box">
-            <div class="info-lbl">지난 기록 · 9월 1회</div>
-            <div class="info-val">20(일)</div>
-          </div>
-        </div>
-        <p class="card-sub" style="margin:10px 0 0;">※ 2026.09.20 ~ 12.20 수업 12회(이번 기간 11회 + 9월 1회). 10/5에 10월~12월 12회를 결제했어요(590,000원). 11/8은 사전 결석, 11/28~29는 원장님 프랑스 전시로 수업이 없었어요. 10/31과 12/27~1/2는 5주차 휴강(보강만) 기간이에요.</p>
       </div>
 
       <div class="card">
@@ -1413,20 +1394,20 @@ modal.addEventListener("click", e => { if (e.target === modal) modal.classList.r
 // 학원 일정표 (가을 9~11월 · 겨울 12~2월): 칩으로 전환, 이미지 누르면 크게 보기 모달(사진 저장 포함)
 const SCHEDULES = {
   autumn: {
-    src: "assets/schedule/2026-autumn.jpg?v=20261225",
+    src: "assets/leejuan/schedule-autumn-checked.png?v=20261225b",
     label: "가을 (9~11월)",
     name: "2026 foxart Autumn",
     caption: "2026년 9~11월 공식 학원 일정표",
-    title: "《가을 학원 일정표》 2026 foxart Autumn (9~11월)",
-    desc: "2026년 9~11월 공식 학원 일정표예요."
+    title: "《가을 학원 일정표》 2026 foxart Autumn (9~11월) — 출석일 표시",
+    desc: "2026년 9~11월 공식 학원 일정표예요. 동그라미 표시는 이주안 출석일(10~12월 11회)이에요."
   },
   winter: {
-    src: "assets/schedule/2026-2027-winter.jpg?v=20261225",
+    src: "assets/leejuan/schedule-winter-checked.png?v=20261225b",
     label: "겨울 (12~2월)",
     name: "2026-2027 foxart Winter",
     caption: "2026년 12월~2027년 2월 공식 학원 일정표",
-    title: "《겨울 학원 일정표》 2026-2027 foxart Winter (12~2월)",
-    desc: "2026년 12월~2027년 2월 공식 학원 일정표예요."
+    title: "《겨울 학원 일정표》 2026-2027 foxart Winter (12~2월) — 출석일 표시",
+    desc: "2026년 12월~2027년 2월 공식 학원 일정표예요. 동그라미 표시는 이주안 출석일(10~12월 11회)이에요."
   }
 };
 let currentSched = "autumn";
@@ -1462,7 +1443,8 @@ function photoFileName(art) {
   const m = /《([^》]+)》/.exec(art.title || "");
   const name = (m ? m[1] : (art.title || "작품"))
     .replace(/[\\/:*?"<>|]+/g, " ").replace(/\s+/g, " ").trim() || "작품";
-  return STUDENT_NAME + "_" + name + ".jpg";
+  const ext = /\.png(\?|$)/i.test(art.src || "") ? ".png" : ".jpg";
+  return STUDENT_NAME + "_" + name + ext;
 }
 function isInAppBrowser() {
   return /KAKAOTALK|NAVER\(in-app|Instagram|FBAN|FBAV|Line\//i.test(navigator.userAgent || "");
