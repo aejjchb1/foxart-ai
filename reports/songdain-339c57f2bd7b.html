@@ -91,6 +91,7 @@
     background: var(--surface); border-radius: var(--radius-lg);
     padding: 18px; box-shadow: var(--shadow);
     display: flex; align-items: center; gap: 16px;
+    flex-wrap: wrap; max-width: 100%; min-width: 0;
     border: 1px solid var(--line);
   }
   .avatar {
@@ -100,45 +101,70 @@
     display: flex; align-items: center; justify-content: center;
     box-shadow: inset 0 0 0 1px rgba(139, 92, 246, 0.18);
   }
-  .profile-info { flex: 1; min-width: 0; }
+  .profile-info { flex: 1 1 150px; min-width: 0; max-width: 100%; }
   .profile-name-row {
     display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px;
+    min-width: 0; max-width: 100%;
   }
-  .profile-name { font-size: 20px; font-weight: 800; letter-spacing: -0.02em; margin: 0; }
+  .profile-name { font-size: 20px; font-weight: 800; letter-spacing: -0.02em; margin: 0; max-width: 100%; overflow-wrap: anywhere; }
   .profile-badge {
     font-size: 12px; font-weight: 700; padding: 3px 9px;
     border-radius: var(--radius-pill); background: #ede9fe; color: #6d28d9;
+    max-width: 100%; white-space: normal; overflow-wrap: anywhere; line-height: 1.35;
   }
   .profile-meta {
     font-size: 13px; color: var(--ink-muted); margin-top: 4px;
+    max-width: 100%; min-width: 0; white-space: normal;
+    word-break: keep-all; overflow-wrap: anywhere; line-height: 1.5;
   }
   .profile-remain {
-    display: inline-block;
+    display: inline-block; max-width: 100%; box-sizing: border-box;
     margin-top: 8px; padding: 4px 10px;
     border-radius: var(--radius-pill);
     background: #ecfdf5; color: #047857;
     border: 1px solid #a7f3d0;
     font-size: 12px; font-weight: 700; letter-spacing: -0.01em;
-    line-height: 1.35; white-space: nowrap;
+    line-height: 1.35; white-space: normal; word-break: keep-all; overflow-wrap: anywhere;
   }
   .profile-remain b { font-weight: 800; color: #065f46; }
   .stat-row {
-    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) max-content; gap: 8px;
-    margin-top: 12px;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(min(3.7rem, 100%), 1fr)); gap: 8px;
+    margin-top: 12px; width: 100%; max-width: 100%;
   }
   .stat-chip {
-    background: var(--surface-soft); border-radius: 12px; padding: 8px 6px;
-    text-align: center; border: 1px solid var(--line); min-width: 0;
+    background: var(--surface-soft); border-radius: 12px; padding: 8px 4px;
+    text-align: center; border: 1px solid var(--line); min-width: 0; max-width: 100%;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    white-space: normal; word-break: keep-all; overflow-wrap: anywhere;
   }
   .stat-val {
     font-size: 13.5px; font-weight: 800; color: var(--ink);
-    white-space: nowrap; letter-spacing: -0.02em;
+    white-space: normal; letter-spacing: -0.02em; line-height: 1.3;
+    max-width: 100%; overflow-wrap: anywhere;
+  }
+  .stat-lbl {
+    font-size: 10.5px; color: var(--ink-muted); margin-top: 1px; letter-spacing: -0.02em;
+    white-space: normal; word-break: keep-all; overflow-wrap: anywhere; line-height: 1.3;
+    max-width: 100%;
+  }
+  .stat-chip.attend .stat-val { white-space: nowrap; }
+  .stat-chip.attend .stat-lbl {
+    color: #047857; font-weight: 700; font-size: 10px; letter-spacing: -0.04em;
+  }
+  @media (max-width: 380px) {
+    .stat-chip.attend .stat-val { white-space: normal; font-size: 12px; }
   }
   @media (max-width: 350px) {
-    .stat-chip { padding: 8px 3px; }
+    .stat-chip { padding: 8px 2px; }
     .stat-val { font-size: 11.5px; }
+    .stat-chip.attend .stat-val { font-size: 11.5px; }
+    .stat-lbl { font-size: 9.5px; letter-spacing: -0.03em; }
+    .stat-chip.attend .stat-lbl { font-size: 9px; letter-spacing: -0.04em; }
   }
-  .stat-lbl { font-size: 10.5px; color: var(--ink-muted); margin-top: 1px; letter-spacing: -0.02em; white-space: nowrap; }
+  .stat-note {
+    font-size: 10.5px; color: var(--ink-muted); margin-top: 6px; line-height: 1.45; letter-spacing: -0.01em;
+    max-width: 100%; white-space: normal; word-break: keep-all; overflow-wrap: anywhere;
+  }
 
   /* Section Card */
   .card {
@@ -165,6 +191,7 @@
   @media (min-width: 640px) {
     .gallery-grid { grid-template-columns: repeat(3, 1fr); }
   }
+  #galleryGridPast:empty { display: none; }
   .art-tile {
     background: var(--surface-soft); border-radius: 14px; overflow: hidden;
     border: 1px solid var(--line); padding: 0; text-align: left;
@@ -176,6 +203,8 @@
     width: 100%; aspect-ratio: 3 / 4; object-fit: cover; display: block;
     background: #dbeafe;
   }
+  /* 문서형 작품(워크시트 등)은 잘리지 않게 전체를 흰 바탕에 담는다 */
+  .art-thumb.contain { object-fit: contain; background: #fff; }
   .art-cap { padding: 9px 10px 10px; }
   .art-date { font-size: 11px; font-weight: 700; color: var(--blue); }
   .art-name {
@@ -217,6 +246,52 @@
     border: 1px solid var(--line); color: var(--ink-muted); white-space: nowrap;
   }
   .pillar-desc { font-size: 13px; color: var(--ink); margin: 0; }
+  /* SERA Growth Pillars */
+  .sera-legend { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; }
+  .sera-legend-item {
+    display: inline-flex; align-items: baseline; gap: 5px; flex-wrap: wrap;
+    font-size: 11px; font-weight: 800; color: var(--ink); line-height: 1.35;
+    background: var(--surface-soft); border: 1px solid var(--line);
+    border-radius: 999px; padding: 4px 10px;
+  }
+  .sera-legend-item b { font-size: 12px; font-weight: 900; }
+  .sera-legend-item em { font-style: normal; font-weight: 600; font-size: 10.5px; color: var(--ink-muted); }
+  .sera-legend-item.s b { color: var(--blue); }
+  .sera-legend-item.e b { color: #d9483a; }
+  .sera-legend-item.r b { color: #16926a; }
+  .sera-legend-item.a b { color: var(--violet); }
+  .sera-list { display: flex; flex-direction: column; gap: 10px; }
+  .sera-card {
+    background: var(--surface-soft); border-radius: 14px;
+    padding: 13px 14px; border: 1px solid var(--line);
+    border-left: 5px solid var(--blue);
+  }
+  .sera-card.e { border-left-color: var(--coral); }
+  .sera-card.r { border-left-color: var(--emerald); }
+  .sera-card.a { border-left-color: var(--violet); }
+  .sera-head { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; margin-bottom: 5px; }
+  .sera-badge {
+    width: 30px; height: 30px; flex: 0 0 30px; border-radius: 10px;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 16px; font-weight: 900; color: #fff; background: var(--blue);
+    box-shadow: 0 2px 6px rgba(59, 130, 246, 0.28);
+  }
+  .sera-card.e .sera-badge { background: var(--coral); box-shadow: 0 2px 6px rgba(255, 107, 91, 0.28); }
+  .sera-card.r .sera-badge { background: var(--emerald); box-shadow: 0 2px 6px rgba(40, 184, 126, 0.28); }
+  .sera-card.a .sera-badge { background: var(--violet); box-shadow: 0 2px 6px rgba(139, 92, 246, 0.28); }
+  .sera-label { display: inline-flex; align-items: baseline; gap: 5px; flex-wrap: wrap; }
+  .sera-en { font-size: 12.5px; font-weight: 900; letter-spacing: 0.01em; color: var(--blue); }
+  .sera-card.e .sera-en { color: #d9483a; }
+  .sera-card.r .sera-en { color: #16926a; }
+  .sera-card.a .sera-en { color: var(--violet); }
+  .sera-ko { font-size: 11px; font-weight: 700; color: var(--ink-muted); }
+  .sera-date {
+    margin-left: auto; font-size: 10.5px; font-weight: 700; padding: 2px 7px;
+    border-radius: var(--radius-pill); background: var(--surface);
+    border: 1px solid var(--line); color: var(--ink-muted); white-space: nowrap;
+  }
+  .sera-title { font-size: 14px; font-weight: 800; margin: 0 0 6px; }
+  .sera-desc { font-size: 13px; color: var(--ink); margin: 0; }
   .tag-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
   .tag {
     font-size: 11.5px; font-weight: 600; padding: 3px 9px;
@@ -296,31 +371,87 @@
 
   /* ===== 시안 3: 💙 진한 블루 포인트 배너 ===== */
   .history-entry.opt3 {
-    gap: 10px;
+    gap: 8px;
     padding: 14px 13px 14px 15px;
+    align-items: center; flex-wrap: nowrap; max-width: 100%; min-width: 0;
     background: linear-gradient(135deg, #2F7CF6 0%, #1D5BD6 100%);
     border: 1px solid rgba(255, 255, 255, 0.22);
     border-radius: 16px;
     box-shadow: 0 7px 18px rgba(29, 91, 214, 0.34), 0 2px 4px rgba(15, 44, 68, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.22);
   }
-  .history-entry.opt3 .history-entry-body { gap: 2px; }
+  .history-entry.opt3 .history-entry-body { flex: 1 1 auto; min-width: 0; gap: 2px; overflow: visible; }
   .history-entry.opt3 .history-entry-title {
-    font-size: 14px; font-weight: 800; color: #FFFFFF; letter-spacing: -0.02em; white-space: nowrap;
+    display: block; min-width: 0; overflow: visible; text-overflow: clip;
+    font-size: 14px; font-weight: 800; color: #FFFFFF; letter-spacing: -0.02em;
+    white-space: normal; word-break: keep-all; overflow-wrap: anywhere; line-height: 1.35;
   }
+  .history-entry.opt3 .history-entry-title .t-tail { display: inline-block; white-space: nowrap; }
   .history-entry.opt3 .history-entry-title b {
+    display: inline-block; vertical-align: baseline; white-space: nowrap;
     color: #FFFFFF; font-weight: 800;
     background: rgba(255, 255, 255, 0.22); border-radius: 999px;
     padding: 1px 7px; margin-left: 2px;
   }
   .history-entry.opt3 .history-entry-sub {
-    font-size: 11.8px; color: #D6E6FF; letter-spacing: -0.02em; white-space: nowrap;
+    display: block; min-width: 0; overflow: visible; text-overflow: clip;
+    font-size: 11.8px; color: #D6E6FF; letter-spacing: -0.02em;
+    white-space: normal; word-break: keep-all; overflow-wrap: anywhere; line-height: 1.4;
+  }
+  @media (max-width: 350px) {
+    .history-entry.opt3 .history-entry-title { font-size: 12.8px; }
+    .history-entry.opt3 .history-entry-sub { font-size: 10.8px; }
   }
   .history-entry.opt3 .history-entry-go {
+    flex: 0 0 auto; align-self: center; white-space: nowrap;
     padding: 7px 12px; border-radius: 999px;
     background: rgba(255, 255, 255, 0.18); color: #FFFFFF;
     border: 1px solid rgba(255, 255, 255, 0.55);
-    font-size: 12px; font-weight: 800; letter-spacing: -0.01em;
+    font-size: 12px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.25;
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  }
+
+  /* Period grouping / archive */
+  .archive-tag {
+    display: inline-block; font-size: 10.5px; font-weight: 800; padding: 1px 8px;
+    border-radius: 999px; background: #eef2f7; color: #475569; border: 1px solid #d7e0ea;
+    vertical-align: 2px; white-space: nowrap; letter-spacing: -0.01em;
+  }
+  .briefing-group-title {
+    display: flex; align-items: center; gap: 6px; margin: 2px 0 0;
+    font-size: 13px; font-weight: 800; color: var(--ink); letter-spacing: -0.01em;
+  }
+  .briefing-group-title .count {
+    font-size: 11px; font-weight: 800; color: var(--blue); background: #eff6ff;
+    border: 1px solid #bfdbfe; border-radius: 999px; padding: 1px 8px; white-space: nowrap;
+  }
+  .briefing-group-title.past { margin-top: 10px; color: var(--ink-muted); }
+  .briefing-group-title.past .count { color: #475569; background: #eef2f7; border-color: #d7e0ea; }
+  .date-chip.past { background: #f1f5f9; color: #64748b; border-color: #e2e8f0; }
+
+  /* 학원 일정표 (가을·겨울) */
+  .sched-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .sched-chip {
+    flex: 1 1 0; min-width: 0; padding: 9px 10px; border-radius: var(--radius-pill);
+    border: 1.5px solid #bfdbfe; background: #eff6ff; color: #1d4ed8;
+    font-size: 13px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.3;
+    white-space: normal; word-break: keep-all; overflow-wrap: anywhere;
+    cursor: pointer; transition: background 0.12s, color 0.12s, border-color 0.12s;
+  }
+  .sched-chip.active { background: var(--blue); color: #fff; border-color: var(--blue); }
+  .sched-view {
+    display: block; width: 100%; padding: 0; margin-top: 12px;
+    border: 1px solid var(--line); border-radius: 14px; overflow: hidden;
+    background: #fff; cursor: zoom-in;
+  }
+  .sched-img { display: block; width: 100%; height: auto; }
+  .sched-cap { margin: 8px 0 0; font-size: 12px; color: var(--ink-muted); text-align: center; line-height: 1.45; }
+  .sched-legend {
+    display: flex; align-items: center; justify-content: center; gap: 5px;
+    margin: 6px 0 0; font-size: 12px; font-weight: 700; color: #C2401F; letter-spacing: -0.01em;
+  }
+  .sched-legend-ring {
+    display: inline-block; width: 11px; height: 11px; border-radius: 50%;
+    border: 2.5px solid #FF5A36; box-sizing: border-box; flex: none;
   }
 
   /* Full history timeline */
@@ -508,6 +639,7 @@
     .modal-save-hint { display: block; }
     .modal-img { max-height: 56vh; }
   }
+  .pillar-head { flex-wrap: wrap; row-gap: 4px; }
 </style>
 </head>
 <body>
@@ -556,7 +688,7 @@
       <div class="profile-info">
         <div class="profile-name-row">
           <h2 class="profile-name">송다인</h2>
-          <span class="profile-badge">14세 · 분기 리포트</span>
+          <span class="profile-badge">14세 · 9월~12월 리포트</span>
         </div>
         <div class="profile-meta">귀큰여우창작소 송파위례 · 금요일 오후 3:30~5:30<br>기간: 2026.09.11 ~ 2026.12.31</div>
         <div class="profile-remain">잔여 수업 <b>2회</b></div>
@@ -662,62 +794,73 @@
     <!-- TAB 3: 성장 포인트 -->
     <section class="tab-panel" id="tab-growth">
       <div class="card">
-        <h3 class="card-title">🌱 이번 분기 4대 성장 영역</h3>
-        <p class="card-sub">점수 대신 수업 기록과 브리핑을 바탕으로 배움을 정리했어요.</p>
-        <div class="pillar-list">
-          <div class="pillar blue">
-            <div class="pillar-head">
-              <span class="pillar-name">기초디자인 · 수채화 기본기</span>
-              <span class="pill">9/11 · 10/9</span>
+        <h3 class="card-title">🌱 SERA 4대 성장 영역</h3>
+        <div class="sera-legend" aria-label="SERA 4대 성장 영역">
+          <span class="sera-legend-item s"><b>S</b> Story <em>이야기 구성 · 표현력</em></span>
+          <span class="sera-legend-item e"><b>E</b> Empathy <em>관찰 · 감정 이해 · 소통</em></span>
+          <span class="sera-legend-item r"><b>R</b> Resilience <em>도전 · 끝까지 해내는 힘 · 과정의 태도</em></span>
+          <span class="sera-legend-item a"><b>A</b> Achievement <em>기법 습득 · 작품 완성 · 수상·전시 성취</em></span>
+        </div>
+        <p class="card-sub" style="margin:0 0 12px;">점수 대신 수업 기록과 브리핑(2026년 9~12월)을 바탕으로 배움을 SERA의 네 가지 성장 영역으로 정리했어요. 9월 11일~12월 21일 수업 기록을 담았어요.</p>
+        <div class="sera-list">
+          <div class="sera-card s">
+            <div class="sera-head">
+              <span class="sera-badge" aria-hidden="true">S</span>
+              <span class="sera-label"><span class="sera-en">Story</span><span class="sera-ko">스토리</span></span>
+              <span class="sera-date">10/9 · 10/16 · 10/23</span>
             </div>
-            <p class="pillar-desc">작년에 배운 기본기를 스스로 다시 꺼내 유리병의 투명함, 빛의 반사, 과일의 입체감, 물 조절과 겹쳐 칠하기를 자연스럽게 연결해 완성했어요.</p>
-            <div class="tag-row">
-              <span class="tag">#투명표현</span>
-              <span class="tag">#빛의반사</span>
-              <span class="tag">#물조절</span>
-              <span class="tag">#겹쳐칠하기</span>
-            </div>
-          </div>
-
-          <div class="pillar coral">
-            <div class="pillar-head">
-              <span class="pillar-name">원근법 · 공간 구성력</span>
-              <span class="pill">10/16 · 10/23 · 10/26</span>
-            </div>
-            <p class="pillar-desc">공모전 《아름다운 가족》에서 다인이 자신을 중심에 두고 소실점과 원근법을 활용해 가까운 인물과 먼 배경의 공간감을 조화롭게 배치했어요.</p>
-            <div class="tag-row">
-              <span class="tag">#소실점</span>
-              <span class="tag">#원근법</span>
-              <span class="tag">#주인공구도</span>
-              <span class="tag">#면분할채색</span>
-            </div>
-          </div>
-
-          <div class="pillar violet">
-            <div class="pillar-head">
-              <span class="pillar-name">인물 비례 · 연필 소묘 밀도</span>
-              <span class="pill">11/13 · 12/21</span>
-            </div>
-            <p class="pillar-desc">얼굴 비율과 손·팔의 동세, 긴 머리카락의 결, 옷 주름, 그릇까지 세심하게 관찰했어요. 어두운 톤과 밝은 톤 차이를 연필 선 강약으로 살려 에드가 드가의 드로잉처럼 일상 속 순간을 생생하게 포착했어요.</p>
-            <div class="tag-row">
-              <span class="tag">#인물비례</span>
-              <span class="tag">#동세관찰</span>
-              <span class="tag">#명암대비</span>
-              <span class="tag">#에드가드가</span>
-            </div>
-          </div>
-
-          <div class="pillar emerald">
-            <div class="pillar-head">
-              <span class="pillar-name">발상 · 자기주도적 태도</span>
-              <span class="pill">10/9 · 11/1 · 12/9</span>
-            </div>
-            <p class="pillar-desc">사회 문제(‘차별’)에서 가족 사랑으로 생각을 확장했고, 인물화 주제를 스스로 선택했어요. 어려운 작업도 끝까지 탐구하는 집중력과 OGQ 이모티콘 심사 완료라는 새로운 도전까지 이어졌어요.</p>
+            <p class="sera-title">‘차별’을 넘어 가족 사랑으로 — 《아름다운 가족》</p>
+            <p class="sera-desc">한·프랑스 미술교류 공모전 워크시트에서 ‘차별’이라는 사회 문제에 관심을 보이다가, 직접 고른 주제 ‘아름다운 가족’으로 생각을 넓혔어요. 가족에게 전하고 싶은 말은 “나도 사랑해요” — 자신을 중심인물로 두고 가족과 배경을 하나의 이야기로 구성하고, 주인공이 돋보이는 구도로 완성해 나갔어요.</p>
             <div class="tag-row">
               <span class="tag">#스토리텔링</span>
               <span class="tag">#주제선택</span>
+              <span class="tag">#주인공구도</span>
+              <span class="tag">#이야기구성</span>
+            </div>
+          </div>
+          <div class="sera-card e">
+            <div class="sera-head">
+              <span class="sera-badge" aria-hidden="true">E</span>
+              <span class="sera-label"><span class="sera-en">Empathy</span><span class="sera-ko">공감</span></span>
+              <span class="sera-date">11/1 · 11/13 · 12/21</span>
+            </div>
+            <p class="sera-title">인물의 표정과 움직임을 읽는 관찰</p>
+            <p class="sera-desc">라면을 먹는 일상의 순간을 포착해 얼굴 비율과 눈·코·입의 위치, 젓가락을 잡은 손과 팔의 움직임을 연결하며 인체의 구조와 동세를 배웠어요. 이어서 《그릇을 들고 면을 먹는 인물》에서는 긴 머리카락의 결, 옷 주름, 그릇까지 꼼꼼히 관찰했어요.</p>
+            <div class="tag-row">
+              <span class="tag">#인물비례</span>
+              <span class="tag">#동세관찰</span>
+              <span class="tag">#표정포착</span>
+              <span class="tag">#부분관찰</span>
+            </div>
+          </div>
+          <div class="sera-card r">
+            <div class="sera-head">
+              <span class="sera-badge" aria-hidden="true">R</span>
+              <span class="sera-label"><span class="sera-en">Resilience</span><span class="sera-ko">회복탄력성</span></span>
+              <span class="sera-date">11/13 · 12/9 · 12/21</span>
+            </div>
+            <p class="sera-title">‘어렵지만 끝까지 해낼 수 있다’는 경험</p>
+            <p class="sera-desc">인물화가 쉽지 않은 작업이지만 어려움을 느끼면서도 포기하지 않고 도전을 이어 갔어요. 작은 디테일 하나도 허투루 넘기지 않고 긴 시간 집중해 연필 소묘를 완성했고, 직접 만든 캐릭터로 OGQ 이모티콘 원격 심사라는 새로운 도전도 마쳤습니다.</p>
+            <div class="tag-row">
               <span class="tag">#끝까지도전</span>
-              <span class="tag">#캐릭터창작</span>
+              <span class="tag">#긴집중력</span>
+              <span class="tag">#자기주도</span>
+              <span class="tag">#새로운도전</span>
+            </div>
+          </div>
+          <div class="sera-card a">
+            <div class="sera-head">
+              <span class="sera-badge" aria-hidden="true">A</span>
+              <span class="sera-label"><span class="sera-en">Achievement</span><span class="sera-ko">성취</span></span>
+              <span class="sera-date">9/11 · 10/9 · 10/30 · 12/21</span>
+            </div>
+            <p class="sera-title">수채화 기본기 위에 쌓은 수상과 완성</p>
+            <p class="sera-desc">유리병의 투명함과 빛의 반사, 과일의 둥근 형태와 명암을 물 조절과 겹쳐 칠하기로 표현하며 기초디자인 수채화를 완성했어요. 공모전 출품작 《아름다운 가족》(공식 수상작명 《나무가 품은 시간》)으로 2026 한·프랑스 미술교류 공모전 회복상(Resilience Award · UN ECOSOC NGO FLML 총재상)을 받고 알파갤러리 5층 수상작 특별전에 참여했으며, 인물 연필 소묘 《그릇을 들고 면을 먹는 인물》도 완성했어요.</p>
+            <div class="tag-row">
+              <span class="tag">#수채화기본기</span>
+              <span class="tag">#물조절</span>
+              <span class="tag">#회복상</span>
+              <span class="tag">#수상작특별전</span>
             </div>
           </div>
         </div>
@@ -726,16 +869,38 @@
 
     <!-- TAB 4: 출석·일정 -->
     <section class="tab-panel" id="tab-schedule">
+      <div class="card" id="scheduleCard">
+        <h3 class="card-title">📅 학원 일정표 (가을 · 겨울)</h3>
+        <p class="card-sub">센터 공식 학원 일정표예요. 칩을 눌러 가을·겨울을 바꿔 보고, 이미지를 누르면 크게 보고 저장할 수 있어요.</p>
+        <div class="sched-chips" role="tablist" aria-label="학원 일정표 선택">
+          <button class="sched-chip active" type="button" role="tab" aria-selected="true" data-sched="autumn">가을 (9~11월)</button>
+          <button class="sched-chip" type="button" role="tab" aria-selected="false" data-sched="winter">겨울 (12~2월)</button>
+        </div>
+        <button class="sched-view" id="schedView" type="button" aria-label="학원 일정표 크게 보기">
+          <img class="sched-img" id="schedImg" src="assets/songdain/schedule-autumn-checked.png?v=20261225a" alt="2026 foxart Autumn 학원 일정표 (9~11월, 출석일 동그라미 표시)">
+        </button>
+        <p class="sched-cap" id="schedCap">가을 (9~11월) · 2026 foxart Autumn — 누르면 크게 보고 저장할 수 있어요.</p>
+        <p class="sched-legend"><span class="sched-legend-ring" aria-hidden="true"></span>동그라미 = 출석일 (9~12월 11회)</p>
+      </div>
+
       <div class="card">
         <h3 class="card-title">📅 수업 정보 및 출석 기록</h3>
         <div class="info-grid">
           <div class="info-box">
-            <div class="info-lbl">정규 수업 시간</div>
+            <div class="info-lbl">리포트 기간</div>
+            <div class="info-val">2026.09.11 ~ 2026.12.31</div>
+          </div>
+          <div class="info-box">
+            <div class="info-lbl">이번 기간 출석 (9/11~12/31)</div>
+            <div class="info-val">11회 출석(9월 1 · 10월 6 · 11월 2 · 12월 2)</div>
+          </div>
+          <div class="info-box">
+            <div class="info-lbl">수업 시간</div>
             <div class="info-val">금요일 오후 3:30~5:30</div>
           </div>
           <div class="info-box">
-            <div class="info-lbl">연령</div>
-            <div class="info-val">14세</div>
+            <div class="info-lbl">잔여 수업</div>
+            <div class="info-val">2회</div>
           </div>
         </div>
         <div style="margin-top:14px;">
@@ -1069,6 +1234,48 @@ function openArt(id) {
 document.getElementById("modalClose").addEventListener("click", () => modal.classList.remove("open"));
 modal.addEventListener("click", e => { if (e.target === modal) modal.classList.remove("open"); });
 
+// 학원 일정표 (가을 9~11월 · 겨울 12~2월): 칩으로 전환, 이미지 누르면 크게 보기 모달(사진 저장 포함)
+const SCHEDULES = {
+  autumn: {
+    src: "assets/songdain/schedule-autumn-checked.png?v=20261225a",
+    label: "가을 (9~11월)",
+    name: "2026 foxart Autumn",
+    title: "《가을 학원 일정표》 2026 foxart Autumn (9~11월) — 출석일 표시",
+    desc: "2026년 9~11월 공식 학원 일정표예요. 동그라미 표시는 송다인 출석일(9~12월 11회)이에요."
+  },
+  winter: {
+    src: "assets/songdain/schedule-winter-checked.png?v=20261225a",
+    label: "겨울 (12~2월)",
+    name: "2026-2027 foxart Winter",
+    title: "《겨울 학원 일정표》 2026-2027 foxart Winter (12~2월) — 출석일 표시",
+    desc: "2026년 12월~2027년 2월 공식 학원 일정표예요. 동그라미 표시는 송다인 출석일(9~12월 11회)이에요."
+  }
+};
+let currentSched = "autumn";
+const schedImg = document.getElementById("schedImg");
+const schedView = document.getElementById("schedView");
+const schedCap = document.getElementById("schedCap");
+const schedChips = document.querySelectorAll(".sched-chip");
+function setSchedule(key) {
+  const s = SCHEDULES[key];
+  if (!s || !schedImg) return;
+  currentSched = key;
+  schedImg.src = s.src;
+  schedImg.alt = s.title + " 크게 보기";
+  if (schedCap) schedCap.textContent = s.cap || (s.label + " · " + s.name + " — 누르면 크게 보고 저장할 수 있어요.");
+  schedChips.forEach(c => {
+    const on = c.dataset.sched === key;
+    c.classList.toggle("active", on);
+    c.setAttribute("aria-selected", on ? "true" : "false");
+  });
+}
+schedChips.forEach(c => c.addEventListener("click", () => setSchedule(c.dataset.sched)));
+if (schedView) schedView.addEventListener("click", () => {
+  const s = SCHEDULES[currentSched];
+  if (!s) return;
+  openPhoto(s.src, s.title, s.desc, s);
+});
+
 // 사진 저장: 모달에 크게 띄운 원본 이미지를 '송다인_작품명.jpg'로 내려받는다.
 const STUDENT_NAME = "송다인";
 const DOWNLOAD_HINT = "사진을 길게 눌러 '이미지 저장'을 선택해 주세요.";
@@ -1076,7 +1283,8 @@ function photoFileName(art) {
   const m = /《([^》]+)》/.exec(art.title || "");
   const name = (m ? m[1] : (art.title || "작품"))
     .replace(/[\\/:*?"<>|]+/g, " ").replace(/\s+/g, " ").trim() || "작품";
-  return STUDENT_NAME + "_" + name + ".jpg";
+  const ext = /\.png(\?|$)/i.test(art.src || "") ? ".png" : ".jpg";
+  return STUDENT_NAME + "_" + name + ext;
 }
 function isInAppBrowser() {
   return /KAKAOTALK|NAVER\(in-app|Instagram|FBAN|FBAV|Line\//i.test(navigator.userAgent || "");

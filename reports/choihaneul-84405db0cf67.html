@@ -151,9 +151,13 @@
   .stat-chip.attend .stat-lbl {
     color: #047857; font-weight: 700; font-size: 10px; letter-spacing: -0.04em;
   }
+  @media (max-width: 380px) {
+    .stat-chip.attend .stat-val { white-space: normal; font-size: 12px; }
+  }
   @media (max-width: 350px) {
     .stat-chip { padding: 8px 2px; }
     .stat-val { font-size: 11.5px; }
+    .stat-chip.attend .stat-val { font-size: 11.5px; }
     .stat-lbl { font-size: 9.5px; letter-spacing: -0.03em; }
     .stat-chip.attend .stat-lbl { font-size: 9px; letter-spacing: -0.04em; }
   }
@@ -187,6 +191,7 @@
   @media (min-width: 640px) {
     .gallery-grid { grid-template-columns: repeat(3, 1fr); }
   }
+  #galleryGridPast:empty { display: none; }
   .art-tile {
     background: var(--surface-soft); border-radius: 14px; overflow: hidden;
     border: 1px solid var(--line); padding: 0; text-align: left;
@@ -198,6 +203,8 @@
     width: 100%; aspect-ratio: 3 / 4; object-fit: cover; display: block;
     background: #dbeafe;
   }
+  /* 문서형 작품(워크시트 등)은 잘리지 않게 전체를 흰 바탕에 담는다 */
+  .art-thumb.contain { object-fit: contain; background: #fff; }
   .art-cap { padding: 9px 10px 10px; }
   .art-date { font-size: 11px; font-weight: 700; color: var(--blue); }
   .art-name {
@@ -239,6 +246,52 @@
     border: 1px solid var(--line); color: var(--ink-muted); white-space: nowrap;
   }
   .pillar-desc { font-size: 13px; color: var(--ink); margin: 0; }
+  /* SERA Growth Pillars */
+  .sera-legend { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; }
+  .sera-legend-item {
+    display: inline-flex; align-items: baseline; gap: 5px; flex-wrap: wrap;
+    font-size: 11px; font-weight: 800; color: var(--ink); line-height: 1.35;
+    background: var(--surface-soft); border: 1px solid var(--line);
+    border-radius: 999px; padding: 4px 10px;
+  }
+  .sera-legend-item b { font-size: 12px; font-weight: 900; }
+  .sera-legend-item em { font-style: normal; font-weight: 600; font-size: 10.5px; color: var(--ink-muted); }
+  .sera-legend-item.s b { color: var(--blue); }
+  .sera-legend-item.e b { color: #d9483a; }
+  .sera-legend-item.r b { color: #16926a; }
+  .sera-legend-item.a b { color: var(--violet); }
+  .sera-list { display: flex; flex-direction: column; gap: 10px; }
+  .sera-card {
+    background: var(--surface-soft); border-radius: 14px;
+    padding: 13px 14px; border: 1px solid var(--line);
+    border-left: 5px solid var(--blue);
+  }
+  .sera-card.e { border-left-color: var(--coral); }
+  .sera-card.r { border-left-color: var(--emerald); }
+  .sera-card.a { border-left-color: var(--violet); }
+  .sera-head { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; margin-bottom: 5px; }
+  .sera-badge {
+    width: 30px; height: 30px; flex: 0 0 30px; border-radius: 10px;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 16px; font-weight: 900; color: #fff; background: var(--blue);
+    box-shadow: 0 2px 6px rgba(59, 130, 246, 0.28);
+  }
+  .sera-card.e .sera-badge { background: var(--coral); box-shadow: 0 2px 6px rgba(255, 107, 91, 0.28); }
+  .sera-card.r .sera-badge { background: var(--emerald); box-shadow: 0 2px 6px rgba(40, 184, 126, 0.28); }
+  .sera-card.a .sera-badge { background: var(--violet); box-shadow: 0 2px 6px rgba(139, 92, 246, 0.28); }
+  .sera-label { display: inline-flex; align-items: baseline; gap: 5px; flex-wrap: wrap; }
+  .sera-en { font-size: 12.5px; font-weight: 900; letter-spacing: 0.01em; color: var(--blue); }
+  .sera-card.e .sera-en { color: #d9483a; }
+  .sera-card.r .sera-en { color: #16926a; }
+  .sera-card.a .sera-en { color: var(--violet); }
+  .sera-ko { font-size: 11px; font-weight: 700; color: var(--ink-muted); }
+  .sera-date {
+    margin-left: auto; font-size: 10.5px; font-weight: 700; padding: 2px 7px;
+    border-radius: var(--radius-pill); background: var(--surface);
+    border: 1px solid var(--line); color: var(--ink-muted); white-space: nowrap;
+  }
+  .sera-title { font-size: 14px; font-weight: 800; margin: 0 0 6px; }
+  .sera-desc { font-size: 13px; color: var(--ink); margin: 0; }
   .tag-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
   .tag {
     font-size: 11.5px; font-weight: 600; padding: 3px 9px;
@@ -374,6 +427,32 @@
   .briefing-group-title.past { margin-top: 10px; color: var(--ink-muted); }
   .briefing-group-title.past .count { color: #475569; background: #eef2f7; border-color: #d7e0ea; }
   .date-chip.past { background: #f1f5f9; color: #64748b; border-color: #e2e8f0; }
+
+  /* 학원 일정표 (가을·겨울) */
+  .sched-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .sched-chip {
+    flex: 1 1 0; min-width: 0; padding: 9px 10px; border-radius: var(--radius-pill);
+    border: 1.5px solid #bfdbfe; background: #eff6ff; color: #1d4ed8;
+    font-size: 13px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.3;
+    white-space: normal; word-break: keep-all; overflow-wrap: anywhere;
+    cursor: pointer; transition: background 0.12s, color 0.12s, border-color 0.12s;
+  }
+  .sched-chip.active { background: var(--blue); color: #fff; border-color: var(--blue); }
+  .sched-view {
+    display: block; width: 100%; padding: 0; margin-top: 12px;
+    border: 1px solid var(--line); border-radius: 14px; overflow: hidden;
+    background: #fff; cursor: zoom-in;
+  }
+  .sched-img { display: block; width: 100%; height: auto; }
+  .sched-cap { margin: 8px 0 0; font-size: 12px; color: var(--ink-muted); text-align: center; line-height: 1.45; }
+  .sched-legend {
+    display: flex; align-items: center; justify-content: center; gap: 5px;
+    margin: 6px 0 0; font-size: 12px; font-weight: 700; color: #C2401F; letter-spacing: -0.01em;
+  }
+  .sched-legend-ring {
+    display: inline-block; width: 11px; height: 11px; border-radius: 50%;
+    border: 2.5px solid #FF5A36; box-sizing: border-box; flex: none;
+  }
 
   /* Full history timeline */
   #historyCard { scroll-margin-top: 118px; }
@@ -560,6 +639,7 @@
     .modal-save-hint { display: block; }
     .modal-img { max-height: 56vh; }
   }
+  .pillar-head { flex-wrap: wrap; row-gap: 4px; }
 </style>
 </head>
 <body>
@@ -626,7 +706,6 @@
             <div class="stat-lbl">전시·입상</div>
           </div>
         </div>
-        <div class="stat-note">※ 12/6 보강 완료(기존 과정 마지막 회차), 12/21 출석(새 12회 1회차 · 잔여 11회).<br>9~11월 기록(12회·6점)은 아래 '지난 기록'에 있어요.</div>
       </div>
     </section>
 
@@ -738,62 +817,73 @@
     <!-- TAB 3: 성장 포인트 -->
     <section class="tab-panel" id="tab-growth">
       <div class="card">
-        <h3 class="card-title">🌱 수업 기록으로 본 4대 성장 영역</h3>
-        <p class="card-sub">점수 대신 수업 기록과 브리핑(2026년 9~12월)을 바탕으로 배움을 정리했어요. 12월 6일·21일 수업이 이번 기간 기록이고, 그 앞의 날짜는 지난 기록이에요.</p>
-        <div class="pillar-list">
-          <div class="pillar blue">
-            <div class="pillar-head">
-              <span class="pillar-name">관찰 드로잉 · 형태와 비례</span>
-              <span class="pill">9/12 · 10/9 · 12/6</span>
+        <h3 class="card-title">🌱 SERA 4대 성장 영역</h3>
+        <div class="sera-legend" aria-label="SERA 4대 성장 영역">
+          <span class="sera-legend-item s"><b>S</b> Story <em>이야기 구성 · 표현력</em></span>
+          <span class="sera-legend-item e"><b>E</b> Empathy <em>관찰 · 감정 이해 · 소통</em></span>
+          <span class="sera-legend-item r"><b>R</b> Resilience <em>도전 · 끝까지 해내는 힘 · 과정의 태도</em></span>
+          <span class="sera-legend-item a"><b>A</b> Achievement <em>기법 습득 · 작품 완성 · 수상·전시 성취</em></span>
+        </div>
+        <p class="card-sub" style="margin:0 0 12px;">점수 대신 수업 기록과 브리핑(2026년 9~12월)을 바탕으로 배움을 SERA의 네 가지 성장 영역으로 정리했어요. 12월 6일·21일 수업이 이번 기간 기록이고, 그 앞의 날짜(9~11월)는 지난 기록이에요.</p>
+        <div class="sera-list">
+          <div class="sera-card s">
+            <div class="sera-head">
+              <span class="sera-badge" aria-hidden="true">S</span>
+              <span class="sera-label"><span class="sera-en">Story</span><span class="sera-ko">스토리</span></span>
+              <span class="sera-date">11/8 · 11/15 · 11/29</span>
             </div>
-            <p class="pillar-desc">에릭 칼의 수탉, 자전거의 바퀴·프레임·핸들, 새우깡 봉지의 구겨진 주름까지 — 복잡한 대상을 부분별로 나누어 관찰하고, 비례와 접힘을 먼저 잡은 뒤 세부로 들어가는 순서를 익혔어요.</p>
+            <p class="sera-title">‘문, 계단, 자기 자신’으로 만든 이야기 — 《한 계단 두 계단》</p>
+            <p class="sera-desc">SERA 미술철학 《한 계단 두 계단》에서 ‘문, 계단, 자기 자신’을 소재로 자신만의 이야기를 구성했어요. 계단은 목표를 향해 나아가는 용기와 도전을, 문은 새로운 가능성과 희망을 상징해요. 노란빛 문을 열면 파란 계단이 이어지고 가방을 든 아이가 계단을 올라가는 장면에 100점 시험지와 보랏빛 배경까지 더해져 화면이 이야기로 가득해요.</p>
+            <div class="tag-row">
+              <span class="tag">#스토리텔링</span>
+              <span class="tag">#도전과희망</span>
+              <span class="tag">#상징표현</span>
+              <span class="tag">#이야기구성</span>
+            </div>
+          </div>
+          <div class="sera-card e">
+            <div class="sera-head">
+              <span class="sera-badge" aria-hidden="true">E</span>
+              <span class="sera-label"><span class="sera-en">Empathy</span><span class="sera-ko">공감</span></span>
+              <span class="sera-date">9/12 · 10/9 · 12/6</span>
+            </div>
+            <p class="sera-title">관찰 드로잉 · 형태와 비례</p>
+            <p class="sera-desc">에릭 칼의 수탉, 자전거의 두 바퀴와 프레임·핸들, 새우깡 봉지의 구겨진 주름과 ‘새우깡’ 글씨·새우 그림·바닥에 쌓인 과자까지 — 복잡한 대상을 부분별로 나누어 관찰하고, 비례와 접힘을 먼저 잡은 뒤 세부로 들어가는 순서를 익혔어요. 실제 봉지를 옆에 두고 무늬 하나하나 대조하며 긴 시간 집중했어요.</p>
             <div class="tag-row">
               <span class="tag">#관찰드로잉</span>
               <span class="tag">#형태와비례</span>
               <span class="tag">#부분관찰</span>
-              <span class="tag">#구조이해</span>
+              <span class="tag">#긴집중력</span>
             </div>
           </div>
-
-          <div class="pillar coral">
-            <div class="pillar-head">
-              <span class="pillar-name">원근법 · 공간 표현</span>
-              <span class="pill">9/27 · 10/4 · 11/8</span>
+          <div class="sera-card r">
+            <div class="sera-head">
+              <span class="sera-badge" aria-hidden="true">R</span>
+              <span class="sera-label"><span class="sera-en">Resilience</span><span class="sera-ko">회복탄력성</span></span>
+              <span class="sera-date">10/11 · 11/8 · 12/21</span>
             </div>
-            <p class="pillar-desc">트릭아트에서는 선의 방향·간격·크기 변화로 착시를 만들고, 《한 계단 두 계단》에서는 1점 소실점과 원근법으로 계단과 문의 공간감·입체감을 표현했어요.</p>
+            <p class="sera-title">좋아하는 것에서 시작한 자기주도와 인내심</p>
+            <p class="sera-desc">좋아하는 자전거를 직접 만들어보고 부품을 조립하거나 고장 난 부분도 스스로 고쳐보고 싶다는 관심을 작품으로 발전시켰어요. 《한 계단 두 계단》 ‘나의 한 칸’ 워크시트에서는 내가 도전하고 싶은 일과 그 목표를 향해 어떤 노력을 할 수 있을지 생각하며 직접 적었고, 색이 마르기를 기다리며 차근차근 붓 터치를 쌓아 가는 인내심으로 《새우깡》 봉지 수채화를 완성했어요.</p>
             <div class="tag-row">
-              <span class="tag">#1점소실점</span>
-              <span class="tag">#원근법</span>
-              <span class="tag">#트릭아트</span>
-              <span class="tag">#공간감</span>
+              <span class="tag">#자기주도</span>
+              <span class="tag">#도전과희망</span>
+              <span class="tag">#인내심</span>
+              <span class="tag">#과정의태도</span>
             </div>
           </div>
-
-          <div class="pillar violet">
-            <div class="pillar-head">
-              <span class="pillar-name">수채화 · 색채 표현</span>
-              <span class="pill">9/12 · 10/18 · 11/29 · 12/21</span>
+          <div class="sera-card a">
+            <div class="sera-head">
+              <span class="sera-badge" aria-hidden="true">A</span>
+              <span class="sera-label"><span class="sera-en">Achievement</span><span class="sera-ko">성취</span></span>
+              <span class="sera-date">10/4 · 11/29 · 12/21</span>
             </div>
-            <p class="pillar-desc">붓 터치를 살려 맑게 겹쳐 칠하기, 물의 양을 조절해 진하고 옅은 색의 대비 만들기, 같은 색도 여러 번 덧칠하면 깊어진다는 것까지 — 물 조절과 겹쳐 칠하기를 꾸준히 쌓았어요.</p>
+            <p class="sera-title">수채화 기법과 공간 표현의 완성</p>
+            <p class="sera-desc">붓 터치를 살려 맑게 겹쳐 칠하기, 물의 양을 조절해 진하고 옅은 색의 대비 만들기, 같은 색도 여러 번 덧칠하면 깊어진다는 것까지 익혔어요. 3D 트릭아트에서는 선의 방향·간격·크기 변화로 공간감과 입체감을 표현했고, 12/21 《새우깡》 봉지 수채화로 빨강·주황·노랑의 선명한 색감과 봉지 바깥의 푸른 그림자까지 살려냈어요. 파리·뉴욕 초대전, 조선일보 공모전 입상, 도쿄 전시 작품 《하늘을 나는 코끼리》 제작까지 이어 온 성취가 이번 기간의 표현으로 꾸준히 이어지고 있어요.</p>
             <div class="tag-row">
               <span class="tag">#물양조절</span>
               <span class="tag">#겹쳐칠하기</span>
-              <span class="tag">#색채조화</span>
-              <span class="tag">#명암대비</span>
-            </div>
-          </div>
-
-          <div class="pillar emerald">
-            <div class="pillar-head">
-              <span class="pillar-name">이야기 · 자기주도 태도</span>
-              <span class="pill">10/11 · 11/8 · 12/21</span>
-            </div>
-            <p class="pillar-desc">좋아하는 자전거를 직접 만들고 고쳐보고 싶다는 관심을 작품으로 발전시키고, ‘문, 계단, 자기 자신’을 소재로 도전과 희망의 이야기를 담았어요. 서두르지 않고 단계를 밟아 나가는 인내심이 돋보였어요.</p>
-            <div class="tag-row">
-              <span class="tag">#자기주도</span>
-              <span class="tag">#스토리텔링</span>
-              <span class="tag">#도전과희망</span>
-              <span class="tag">#인내심</span>
+              <span class="tag">#공간표현</span>
+              <span class="tag">#새우깡수채화</span>
             </div>
           </div>
         </div>
@@ -802,6 +892,20 @@
 
     <!-- TAB 4: 출석·일정 -->
     <section class="tab-panel" id="tab-schedule">
+      <div class="card" id="scheduleCard">
+        <h3 class="card-title">📅 학원 일정표 (가을 · 겨울)</h3>
+        <p class="card-sub">센터 공식 학원 일정표예요. 칩을 눌러 가을·겨울을 바꿔 보고, 이미지를 누르면 크게 보고 저장할 수 있어요.</p>
+        <div class="sched-chips" role="tablist" aria-label="학원 일정표 선택">
+          <button class="sched-chip" type="button" role="tab" aria-selected="false" data-sched="autumn">가을 (9~11월)</button>
+          <button class="sched-chip active" type="button" role="tab" aria-selected="true" data-sched="winter">겨울 (12~2월)</button>
+        </div>
+        <button class="sched-view" id="schedView" type="button" aria-label="학원 일정표 크게 보기">
+          <img class="sched-img" id="schedImg" src="assets/choihaneul/schedule-winter-checked.png?v=20261225a" alt="2026-2027 foxart Winter 학원 일정표 (12~2월, 출석일 동그라미 표시)">
+        </button>
+        <p class="sched-cap" id="schedCap">겨울 (12~2월) · 2026-2027 foxart Winter — 누르면 크게 보고 저장할 수 있어요.</p>
+        <p class="sched-legend"><span class="sched-legend-ring" aria-hidden="true"></span>동그라미 = 출석일 (12~2월 2회 · 12/6 보강 포함)</p>
+      </div>
+
       <div class="card">
         <h3 class="card-title">📅 수업 정보 및 출석 기록</h3>
         <div class="info-grid">
@@ -814,20 +918,12 @@
             <div class="info-val">1회 출석(12/21) · 1회 보강 완료(12/6)</div>
           </div>
           <div class="info-box">
-            <div class="info-lbl">정규 수업 시간</div>
-            <div class="info-val">일요일 12:00~13:20</div>
-          </div>
-          <div class="info-box">
-            <div class="info-lbl">방학 기간 (12.21~)</div>
-            <div class="info-val">월요일 오후 4:00</div>
+            <div class="info-lbl">수업 시간</div>
+            <div class="info-val">일요일 12:00~13:20 · 방학 월요일 오후 4:00</div>
           </div>
           <div class="info-box">
             <div class="info-lbl">수강권 (새 12회)</div>
             <div class="info-val">12/21 1회차 수강 · 잔여 11회</div>
-          </div>
-          <div class="info-box">
-            <div class="info-lbl">연령</div>
-            <div class="info-val">10세</div>
           </div>
         </div>
         <div style="margin-top:14px;">
@@ -841,29 +937,6 @@
           </div>
           <p class="card-sub" style="margin:8px 0 0;">11/8·11/15·11/29는 지난 기록이에요. 12월 1일 이후 기록은 <b>1회 출석(12/21) · 1회 보강 완료(12/6)</b>예요. 12월 21일은 출석(새 12회 과정 1회차), 12월 6일은 이전 회차를 마감한 보강 수업이에요. 12월 6일 새 12회를 결제했어요(540,000원).</p>
         </div>
-      </div>
-
-      <div class="card">
-        <h3 class="card-title">🗓 수업 기록 — 이번 기간 2회 · 지난 기록 12회 <span class="archive-tag">누적 14회</span></h3>
-        <div class="info-grid">
-          <div class="info-box" style="border-color:#a7f3d0; background:#f0fdf4;">
-            <div class="info-lbl">이번 기간 · 12월 2회</div>
-            <div class="info-val">12/6(일) 보강 완료 · 12/21(월) 출석(새 과정 1회차)</div>
-          </div>
-          <div class="info-box">
-            <div class="info-lbl">지난 기록 · 9월 4회</div>
-            <div class="info-val">12(토) · 13(일) · 20 · 27</div>
-          </div>
-          <div class="info-box">
-            <div class="info-lbl">지난 기록 · 10월 4회</div>
-            <div class="info-val">4 · 9(금) · 11 · 18</div>
-          </div>
-          <div class="info-box">
-            <div class="info-lbl">지난 기록 · 11월 4회</div>
-            <div class="info-val">1(보강) · 8 · 15 · 29</div>
-          </div>
-        </div>
-        <p class="card-sub" style="margin:10px 0 0;">※ 2026.09.12 ~ 12.21 총 14회(지난 기록 12회 + 이번 기간 2회). 12월 6일은 보강 완료(기존 과정 마지막 회차), 12월 21일은 출석(새 12회 과정 1회차)이에요. 10월 25일은 5주차 휴강, 11월 22일·12월 13일·12월 20일은 사전 결석이에요.</p>
       </div>
 
       <div class="card">
@@ -1277,6 +1350,50 @@ function openArt(id) {
 document.getElementById("modalClose").addEventListener("click", () => modal.classList.remove("open"));
 modal.addEventListener("click", e => { if (e.target === modal) modal.classList.remove("open"); });
 
+// 학원 일정표 (가을 9~11월 · 겨울 12~2월): 칩으로 전환, 이미지 누르면 크게 보기 모달(사진 저장 포함)
+// 이번 리포트 기간(2026.12.01~2027.02.28)은 12월~2월이라 기본 탭은 겨울 일정표예요.
+const SCHEDULES = {
+  autumn: {
+    src: "assets/choihaneul/schedule-autumn-checked.png?v=20261225a",
+    label: "가을 (9~11월)",
+    name: "2026 foxart Autumn",
+    cap: "가을 (9~11월) · 2026 foxart Autumn — 이번 리포트 기간(12월~2월) 이전 일정표예요.",
+    title: "《가을 학원 일정표》 2026 foxart Autumn (9~11월)",
+    desc: "2026년 9~11월 공식 학원 일정표예요. 이번 리포트 기간(2026.12.01~2027.02.28)은 12월부터 시작해 가을 기간에는 출석일 동그라미가 없어요."
+  },
+  winter: {
+    src: "assets/choihaneul/schedule-winter-checked.png?v=20261225a",
+    label: "겨울 (12~2월)",
+    name: "2026-2027 foxart Winter",
+    title: "《겨울 학원 일정표》 2026-2027 foxart Winter (12~2월) — 출석일 표시",
+    desc: "2026년 12월~2027년 2월 공식 학원 일정표예요. 동그라미 표시는 최하늘 출석일(12~2월 2회: 12/6 보강, 12/21 출석)이에요."
+  }
+};
+let currentSched = "winter";
+const schedImg = document.getElementById("schedImg");
+const schedView = document.getElementById("schedView");
+const schedCap = document.getElementById("schedCap");
+const schedChips = document.querySelectorAll(".sched-chip");
+function setSchedule(key) {
+  const s = SCHEDULES[key];
+  if (!s || !schedImg) return;
+  currentSched = key;
+  schedImg.src = s.src;
+  schedImg.alt = s.title + " 크게 보기";
+  if (schedCap) schedCap.textContent = s.cap || (s.label + " · " + s.name + " — 누르면 크게 보고 저장할 수 있어요.");
+  schedChips.forEach(c => {
+    const on = c.dataset.sched === key;
+    c.classList.toggle("active", on);
+    c.setAttribute("aria-selected", on ? "true" : "false");
+  });
+}
+schedChips.forEach(c => c.addEventListener("click", () => setSchedule(c.dataset.sched)));
+if (schedView) schedView.addEventListener("click", () => {
+  const s = SCHEDULES[currentSched];
+  if (!s) return;
+  openPhoto(s.src, s.title, s.desc, s);
+});
+
 // 사진 저장: 모달에 크게 띄운 원본 이미지를 '최하늘_작품명.jpg'로 내려받는다.
 const STUDENT_NAME = "최하늘";
 const DOWNLOAD_HINT = "사진을 길게 눌러 '이미지 저장'을 선택해 주세요.";
@@ -1284,7 +1401,8 @@ function photoFileName(art) {
   const m = /《([^》]+)》/.exec(art.title || "");
   const name = (m ? m[1] : (art.title || "작품"))
     .replace(/[\\/:*?"<>|]+/g, " ").replace(/\s+/g, " ").trim() || "작품";
-  return STUDENT_NAME + "_" + name + ".jpg";
+  const ext = /\.png(\?|$)/i.test(art.src || "") ? ".png" : ".jpg";
+  return STUDENT_NAME + "_" + name + ext;
 }
 function isInAppBrowser() {
   return /KAKAOTALK|NAVER\(in-app|Instagram|FBAN|FBAV|Line\//i.test(navigator.userAgent || "");
