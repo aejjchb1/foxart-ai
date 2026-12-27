@@ -1,0 +1,1700 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="light only">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="googlebot" content="noindex, nofollow">
+<title>김라희 분기 성장 리포트 · 귀큰여우창작소</title>
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #eef4fa;
+    --surface: #ffffff;
+    --surface-soft: #f5f8fc;
+    --ink: #1e293b;
+    --ink-muted: #5b6b7f;
+    --line: #dbe4ee;
+    --header-bg: #8ccbf2;
+    --header-ink: #0f2c44;
+    --tab-bg: #9fd2f4;
+    --tab-active-bg: #2f80ed;
+    --tab-active-ink: #ffffff;
+    --coral: #ff6b5b;
+    --emerald: #28b87e;
+    --blue: #3b82f6;
+    --violet: #8b5cf6;
+    --amber: #f59e0b;
+    --shadow: 0 4px 16px rgba(15, 44, 68, 0.06);
+    --radius-lg: 20px;
+    --radius-md: 14px;
+    --radius-pill: 999px;
+  }
+
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg); color: var(--ink);
+    font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    line-height: 1.55; overflow-x: hidden;
+    word-break: keep-all; overflow-wrap: anywhere;
+  }
+  button { font: inherit; color: inherit; cursor: pointer; }
+
+  .app-shell {
+    max-width: 960px; margin: 0 auto;
+    padding-bottom: calc(40px + env(safe-area-inset-bottom));
+  }
+
+  /* Sticky Sky Header */
+  .report-header {
+    background: var(--header-bg); color: var(--header-ink);
+    padding: 15px 16px 12px;
+    position: sticky; top: 0; z-index: 30;
+    box-shadow: 0 2px 10px rgba(15, 44, 68, 0.08);
+    text-align: center;
+  }
+  .header-top {
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    margin-bottom: 10px;
+  }
+  .header-title {
+    margin: 0; font-size: 18px; font-weight: 800; letter-spacing: -0.02em;
+  }
+  .tabs {
+    display: flex; gap: 6px; overflow-x: auto; padding: 2px 2px 4px;
+    scrollbar-width: none; justify-content: flex-start;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  @media (min-width: 680px) { .tabs { justify-content: center; } }
+  .tab-btn {
+    flex: 0 0 auto;
+    border: none; border-radius: var(--radius-pill);
+    padding: 7px 14px; font-size: 13px; font-weight: 700;
+    background: var(--tab-bg); color: var(--header-ink);
+    transition: transform 0.12s, background 0.15s;
+    white-space: nowrap;
+  }
+  .tab-btn.active {
+    background: var(--tab-active-bg); color: var(--tab-active-ink);
+    box-shadow: 0 2px 8px rgba(47, 128, 237, 0.35);
+  }
+  .tab-btn:active { transform: scale(0.96); }
+
+  /* Main Container */
+  .content { padding: 16px; display: flex; flex-direction: column; gap: 14px; }
+
+  /* Profile Card */
+  .profile-card {
+    background: var(--surface); border-radius: var(--radius-lg);
+    padding: 18px; box-shadow: var(--shadow);
+    display: flex; align-items: center; gap: 16px;
+    flex-wrap: wrap; max-width: 100%; min-width: 0;
+    border: 1px solid var(--line);
+  }
+  .avatar {
+    width: 72px; height: 72px; flex: 0 0 72px;
+    border-radius: 22px;
+    background: linear-gradient(135deg, #e0f2fe 0%, #ede9fe 100%);
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: inset 0 0 0 1px rgba(139, 92, 246, 0.18);
+  }
+  .profile-info { flex: 1 1 150px; min-width: 0; max-width: 100%; }
+  .profile-name-row {
+    display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px;
+    min-width: 0; max-width: 100%;
+  }
+  .profile-name { font-size: 20px; font-weight: 800; letter-spacing: -0.02em; margin: 0; max-width: 100%; overflow-wrap: anywhere; }
+  .profile-badge {
+    font-size: 12px; font-weight: 700; padding: 3px 9px;
+    border-radius: var(--radius-pill); background: #ede9fe; color: #6d28d9;
+    max-width: 100%; white-space: normal; overflow-wrap: anywhere; line-height: 1.35;
+  }
+  .profile-meta {
+    font-size: 13px; color: var(--ink-muted); margin-top: 4px;
+    max-width: 100%; min-width: 0; white-space: normal;
+    word-break: keep-all; overflow-wrap: anywhere; line-height: 1.5;
+  }
+  .profile-remain {
+    display: inline-block; max-width: 100%; box-sizing: border-box;
+    margin-top: 8px; padding: 4px 10px;
+    border-radius: var(--radius-pill);
+    background: #ecfdf5; color: #047857;
+    border: 1px solid #a7f3d0;
+    font-size: 12px; font-weight: 700; letter-spacing: -0.01em;
+    line-height: 1.35; white-space: normal; word-break: keep-all; overflow-wrap: anywhere;
+  }
+  .profile-remain b { font-weight: 800; color: #065f46; }
+  .stat-row {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(min(3.7rem, 100%), 1fr)); gap: 8px;
+    margin-top: 12px; width: 100%; max-width: 100%;
+  }
+  .stat-chip {
+    background: var(--surface-soft); border-radius: 12px; padding: 8px 4px;
+    text-align: center; border: 1px solid var(--line); min-width: 0; max-width: 100%;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    white-space: normal; word-break: keep-all; overflow-wrap: anywhere;
+  }
+  .stat-val {
+    font-size: 13.5px; font-weight: 800; color: var(--ink);
+    white-space: normal; letter-spacing: -0.02em; line-height: 1.3;
+    max-width: 100%; overflow-wrap: anywhere;
+  }
+  .stat-lbl {
+    font-size: 10.5px; color: var(--ink-muted); margin-top: 1px; letter-spacing: -0.02em;
+    white-space: normal; word-break: keep-all; overflow-wrap: anywhere; line-height: 1.3;
+    max-width: 100%;
+  }
+  .stat-chip.attend .stat-val { white-space: nowrap; }
+  .stat-chip.attend .stat-lbl {
+    color: #047857; font-weight: 700; font-size: 10px; letter-spacing: -0.04em;
+  }
+  @media (max-width: 380px) {
+    .stat-chip.attend .stat-val { white-space: normal; font-size: 12px; }
+  }
+  @media (max-width: 350px) {
+    .stat-chip { padding: 8px 2px; }
+    .stat-val { font-size: 11.5px; }
+    .stat-chip.attend .stat-val { font-size: 11.5px; }
+    .stat-lbl { font-size: 9.5px; letter-spacing: -0.03em; }
+    .stat-chip.attend .stat-lbl { font-size: 9px; letter-spacing: -0.04em; }
+  }
+  .stat-note {
+    font-size: 10.5px; color: var(--ink-muted); margin-top: 6px; line-height: 1.45; letter-spacing: -0.01em;
+    max-width: 100%; white-space: normal; word-break: keep-all; overflow-wrap: anywhere;
+  }
+
+  /* Section Card */
+  .card {
+    background: var(--surface); border-radius: var(--radius-lg);
+    padding: 18px; box-shadow: var(--shadow);
+    border: 1px solid var(--line);
+  }
+  .card-title {
+    margin: 0 0 12px; font-size: 16px; font-weight: 800;
+    display: flex; align-items: center; gap: 7px; letter-spacing: -0.01em;
+  }
+  .card-sub {
+    margin: -6px 0 12px; font-size: 12.5px; color: var(--ink-muted);
+  }
+
+  /* Panels */
+  .tab-panel { display: none; flex-direction: column; gap: 14px; }
+  .tab-panel.active { display: flex; }
+
+  /* Artwork Gallery */
+  .gallery-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px;
+  }
+  #galleryGridPast:empty { display: none; }
+  @media (min-width: 640px) {
+    .gallery-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+  .art-tile {
+    background: var(--surface-soft); border-radius: 14px; overflow: hidden;
+    border: 1px solid var(--line); padding: 0; text-align: left;
+    transition: transform 0.14s, box-shadow 0.14s;
+    display: flex; flex-direction: column;
+  }
+  .art-tile:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(15,44,68,0.1); }
+  .art-thumb {
+    width: 100%; aspect-ratio: 3 / 4; object-fit: cover; display: block;
+    background: #dbeafe;
+  }
+  /* 문서형 작품(워크시트 등)은 잘리지 않게 전체를 흰 바탕에 담는다 */
+  .art-thumb.contain { object-fit: contain; background: #fff; }
+  .art-cap { padding: 9px 10px 10px; }
+  .art-date { font-size: 11px; font-weight: 700; color: var(--blue); }
+  .art-name {
+    font-size: 12.5px; font-weight: 700; margin-top: 2px; line-height: 1.3;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+    overflow: hidden; min-height: 2.6em; word-break: keep-all;
+  }
+
+  /* Story Highlights */
+  .highlight-box {
+    background: linear-gradient(135deg, #f0f9ff 0%, #f5f3ff 100%);
+    border: 1px solid #ddd6fe; border-radius: 16px; padding: 14px 16px;
+  }
+  .quote-text {
+    font-size: 14px; font-weight: 700; color: var(--ink);
+    margin: 0 0 6px;
+  }
+  .quote-note { font-size: 12.5px; color: var(--ink-muted); margin: 0; }
+
+  /* Growth Pillars */
+  .pillar-list { display: flex; flex-direction: column; gap: 10px; }
+  .pillar {
+    background: var(--surface-soft); border-radius: 14px;
+    padding: 13px 14px; border: 1px solid var(--line);
+    border-left: 5px solid var(--blue);
+  }
+  .pillar.coral { border-left-color: var(--coral); }
+  .pillar.emerald { border-left-color: var(--emerald); }
+  .pillar.violet { border-left-color: var(--violet); }
+  .pillar.amber { border-left-color: var(--amber); }
+  .pillar-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    margin-bottom: 6px;
+  }
+  .pillar-name { font-size: 14px; font-weight: 800; }
+  .pill {
+    font-size: 11px; font-weight: 700; padding: 2px 8px;
+    border-radius: var(--radius-pill); background: var(--surface);
+    border: 1px solid var(--line); color: var(--ink-muted); white-space: nowrap;
+  }
+  .pillar-desc { font-size: 13px; color: var(--ink); margin: 0; }
+  /* SERA Growth Pillars */
+  .sera-legend { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; }
+  .sera-legend-item {
+    display: inline-flex; align-items: baseline; gap: 5px; flex-wrap: wrap;
+    font-size: 11px; font-weight: 800; color: var(--ink); line-height: 1.35;
+    background: var(--surface-soft); border: 1px solid var(--line);
+    border-radius: 999px; padding: 4px 10px;
+  }
+  .sera-legend-item b { font-size: 12px; font-weight: 900; }
+  .sera-legend-item em { font-style: normal; font-weight: 600; font-size: 10.5px; color: var(--ink-muted); }
+  .sera-legend-item.s b { color: var(--blue); }
+  .sera-legend-item.e b { color: #d9483a; }
+  .sera-legend-item.r b { color: #16926a; }
+  .sera-legend-item.a b { color: var(--violet); }
+  .sera-list { display: flex; flex-direction: column; gap: 10px; }
+  .sera-card {
+    background: var(--surface-soft); border-radius: 14px;
+    padding: 13px 14px; border: 1px solid var(--line);
+    border-left: 5px solid var(--blue);
+  }
+  .sera-card.e { border-left-color: var(--coral); }
+  .sera-card.r { border-left-color: var(--emerald); }
+  .sera-card.a { border-left-color: var(--violet); }
+  .sera-head { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; margin-bottom: 5px; }
+  .sera-badge {
+    width: 30px; height: 30px; flex: 0 0 30px; border-radius: 10px;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 16px; font-weight: 900; color: #fff; background: var(--blue);
+    box-shadow: 0 2px 6px rgba(59, 130, 246, 0.28);
+  }
+  .sera-card.e .sera-badge { background: var(--coral); box-shadow: 0 2px 6px rgba(255, 107, 91, 0.28); }
+  .sera-card.r .sera-badge { background: var(--emerald); box-shadow: 0 2px 6px rgba(40, 184, 126, 0.28); }
+  .sera-card.a .sera-badge { background: var(--violet); box-shadow: 0 2px 6px rgba(139, 92, 246, 0.28); }
+  .sera-label { display: inline-flex; align-items: baseline; gap: 5px; flex-wrap: wrap; }
+  .sera-en { font-size: 12.5px; font-weight: 900; letter-spacing: 0.01em; color: var(--blue); }
+  .sera-card.e .sera-en { color: #d9483a; }
+  .sera-card.r .sera-en { color: #16926a; }
+  .sera-card.a .sera-en { color: var(--violet); }
+  .sera-ko { font-size: 11px; font-weight: 700; color: var(--ink-muted); }
+  .sera-date {
+    margin-left: auto; font-size: 10.5px; font-weight: 700; padding: 2px 7px;
+    border-radius: var(--radius-pill); background: var(--surface);
+    border: 1px solid var(--line); color: var(--ink-muted); white-space: nowrap;
+  }
+  .sera-title { font-size: 14px; font-weight: 800; margin: 0 0 6px; }
+  .sera-desc { font-size: 13px; color: var(--ink); margin: 0; }
+  .tag-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .tag {
+    font-size: 11.5px; font-weight: 600; padding: 3px 9px;
+    border-radius: var(--radius-pill); background: var(--surface);
+    color: var(--ink-muted); border: 1px solid var(--line);
+  }
+
+  /* Briefing Entries */
+  .briefing-item {
+    background: var(--surface-soft); border-radius: 16px;
+    padding: 14px; border: 1px solid var(--line);
+  }
+  .briefing-top {
+    display: flex; gap: 12px; align-items: flex-start;
+  }
+  .briefing-mini-img {
+    width: 78px; height: 104px; flex: 0 0 78px;
+    border-radius: 10px; object-fit: cover; border: 1px solid var(--line);
+    cursor: pointer;
+  }
+  .briefing-head { flex: 1; min-width: 0; }
+  .briefing-date {
+    display: inline-block; font-size: 11.5px; font-weight: 800;
+    color: #fff; background: var(--blue); padding: 2px 8px;
+    border-radius: var(--radius-pill); margin-bottom: 5px;
+  }
+  .briefing-date.special { background: var(--violet); }
+  .briefing-title { font-size: 14.5px; font-weight: 800; margin: 0 0 6px; }
+  .briefing-body {
+    font-size: 13px; color: var(--ink); white-space: pre-line;
+    margin: 6px 0 0; line-height: 1.6;
+  }
+  .toggle-btn {
+    margin-top: 8px; border: 1px solid var(--line); background: var(--surface);
+    border-radius: 9px; padding: 5px 10px; font-size: 12px; font-weight: 700;
+    color: var(--blue);
+  }
+  .briefing-body.collapsed {
+    display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  /* Timeline */
+  .timeline { display: flex; flex-direction: column; gap: 0; position: relative; padding-left: 16px; }
+  .timeline::before {
+    content: ""; position: absolute; left: 5px; top: 8px; bottom: 8px;
+    width: 2px; background: var(--line);
+  }
+  .tl-item { position: relative; padding: 0 0 14px 14px; }
+  .tl-item:last-child { padding-bottom: 0; }
+  .tl-dot {
+    position: absolute; left: -15px; top: 5px;
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--blue); border: 2px solid var(--surface);
+    box-shadow: 0 0 0 2px #bfdbfe;
+  }
+  .tl-dot.special { background: var(--coral); box-shadow: 0 0 0 2px #fecaca; }
+  .tl-date { font-size: 12px; font-weight: 800; color: var(--blue); }
+  .tl-text { font-size: 13px; margin-top: 2px; }
+
+  /* Profile history entry */
+  .history-entry {
+    display: flex; align-items: center; gap: 10px; width: 100%;
+    background: linear-gradient(135deg, #f0f7ff 0%, #f5f3ff 100%);
+    border: 1px solid #c7ddf8; border-radius: var(--radius-md);
+    padding: 11px 13px; text-align: left; box-shadow: var(--shadow);
+    transition: transform 0.12s, box-shadow 0.12s;
+  }
+  .history-entry:active { transform: scale(0.985); }
+  .history-entry-icon { font-size: 20px; line-height: 1; flex: 0 0 auto; }
+  .history-entry-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+  .history-entry-title { font-size: 13.5px; font-weight: 800; color: var(--ink); letter-spacing: -0.01em; }
+  .history-entry-title b { color: var(--blue); font-weight: 800; }
+  .history-entry-sub { font-size: 11.5px; color: var(--ink-muted); line-height: 1.35; }
+  .history-entry-go { flex: 0 0 auto; font-size: 12px; font-weight: 800; color: var(--blue); white-space: nowrap; }
+
+
+  /* ===== 시안 3: 💙 진한 블루 포인트 배너 ===== */
+  .history-entry.opt3 {
+    gap: 8px;
+    padding: 14px 13px 14px 15px;
+    align-items: center; flex-wrap: nowrap; max-width: 100%; min-width: 0;
+    background: linear-gradient(135deg, #2F7CF6 0%, #1D5BD6 100%);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 16px;
+    box-shadow: 0 7px 18px rgba(29, 91, 214, 0.34), 0 2px 4px rgba(15, 44, 68, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  }
+  .history-entry.opt3 .history-entry-body { flex: 1 1 auto; min-width: 0; gap: 2px; overflow: visible; }
+  .history-entry.opt3 .history-entry-title {
+    display: block; min-width: 0; overflow: visible; text-overflow: clip;
+    font-size: 14px; font-weight: 800; color: #FFFFFF; letter-spacing: -0.02em;
+    white-space: normal; word-break: keep-all; overflow-wrap: anywhere; line-height: 1.35;
+  }
+  .history-entry.opt3 .history-entry-title .t-tail { display: inline-block; white-space: nowrap; }
+  .history-entry.opt3 .history-entry-title b {
+    display: inline-block; vertical-align: baseline; white-space: nowrap;
+    color: #FFFFFF; font-weight: 800;
+    background: rgba(255, 255, 255, 0.22); border-radius: 999px;
+    padding: 1px 7px; margin-left: 2px;
+  }
+  .history-entry.opt3 .history-entry-sub {
+    display: block; min-width: 0; overflow: visible; text-overflow: clip;
+    font-size: 11.8px; color: #D6E6FF; letter-spacing: -0.02em;
+    white-space: normal; word-break: keep-all; overflow-wrap: anywhere; line-height: 1.4;
+  }
+  @media (max-width: 350px) {
+    .history-entry.opt3 .history-entry-title { font-size: 12.8px; }
+    .history-entry.opt3 .history-entry-sub { font-size: 10.8px; }
+  }
+  .history-entry.opt3 .history-entry-go {
+    flex: 0 0 auto; align-self: center; white-space: nowrap;
+    padding: 7px 12px; border-radius: 999px;
+    background: rgba(255, 255, 255, 0.18); color: #FFFFFF;
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    font-size: 12px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.25;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  }
+
+  /* Period grouping / archive */
+  .archive-tag {
+    display: inline-block; font-size: 10.5px; font-weight: 800; padding: 1px 8px;
+    border-radius: 999px; background: #eef2f7; color: #475569; border: 1px solid #d7e0ea;
+    vertical-align: 2px; white-space: nowrap; letter-spacing: -0.01em;
+  }
+  .briefing-group-title {
+    display: flex; align-items: center; gap: 6px; margin: 2px 0 0;
+    font-size: 13px; font-weight: 800; color: var(--ink); letter-spacing: -0.01em;
+  }
+  .briefing-group-title .count {
+    font-size: 11px; font-weight: 800; color: var(--blue); background: #eff6ff;
+    border: 1px solid #bfdbfe; border-radius: 999px; padding: 1px 8px; white-space: nowrap;
+  }
+  .briefing-group-title.past { margin-top: 10px; color: var(--ink-muted); }
+  .briefing-group-title.past .count { color: #475569; background: #eef2f7; border-color: #d7e0ea; }
+  .date-chip.past { background: #f1f5f9; color: #64748b; border-color: #e2e8f0; }
+
+  /* 학원 일정표 (가을·겨울) */
+  .sched-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .sched-chip {
+    flex: 1 1 0; min-width: 0; padding: 9px 10px; border-radius: var(--radius-pill);
+    border: 1.5px solid #bfdbfe; background: #eff6ff; color: #1d4ed8;
+    font-size: 13px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.3;
+    white-space: normal; word-break: keep-all; overflow-wrap: anywhere;
+    cursor: pointer; transition: background 0.12s, color 0.12s, border-color 0.12s;
+  }
+  .sched-chip.active { background: var(--blue); color: #fff; border-color: var(--blue); }
+  .sched-view {
+    display: block; width: 100%; padding: 0; margin-top: 12px;
+    border: 1px solid var(--line); border-radius: 14px; overflow: hidden;
+    background: #fff; cursor: zoom-in;
+  }
+  .sched-img { display: block; width: 100%; height: auto; }
+  .sched-cap { margin: 8px 0 0; font-size: 12px; color: var(--ink-muted); text-align: center; line-height: 1.45; }
+  .sched-legend {
+    display: flex; align-items: center; justify-content: center; gap: 5px;
+    margin: 6px 0 0; font-size: 12px; font-weight: 700; color: #C2401F; letter-spacing: -0.01em;
+  }
+  .sched-legend-ring {
+    display: inline-block; width: 11px; height: 11px; border-radius: 50%;
+    border: 2.5px solid #FF5A36; box-sizing: border-box; flex: none;
+  }
+
+  /* Full history timeline */
+  #historyCard { scroll-margin-top: 118px; }
+  .hist-list { display: flex; flex-direction: column; position: relative; padding-left: 16px; }
+  .hist-list::before {
+    content: ""; position: absolute; left: 5px; top: 8px; bottom: 8px;
+    width: 2px; background: var(--line);
+  }
+  .hist-item { position: relative; padding: 0 0 15px 14px; }
+  .hist-item:last-child { padding-bottom: 0; }
+  .hist-item::before {
+    content: ""; position: absolute; left: -15px; top: 5px;
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--blue); border: 2px solid var(--surface);
+    box-shadow: 0 0 0 2px #bfdbfe;
+  }
+  .hist-item.register::before { background: var(--emerald); box-shadow: 0 0 0 2px #a7f3d0; }
+  .hist-item.award::before { background: var(--amber); box-shadow: 0 0 0 2px #fde68a; }
+  .hist-item.featured::before { background: var(--coral); box-shadow: 0 0 0 2px #fecaca; }
+  .hist-item.activity::before { background: var(--violet); box-shadow: 0 0 0 2px #ddd6fe; }
+  .hist-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 2px; }
+  .hist-date { font-size: 12px; font-weight: 800; color: var(--blue); letter-spacing: -0.01em; }
+  .hist-tag {
+    font-size: 10.5px; font-weight: 800; padding: 1px 7px;
+    border-radius: var(--radius-pill); white-space: nowrap; letter-spacing: -0.01em;
+    background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe;
+  }
+  .hist-tag.register { background: #ecfdf5; color: #047857; border-color: #a7f3d0; }
+  .hist-tag.award { background: #fffbeb; color: #b45309; border-color: #fde68a; }
+  .hist-tag.activity { background: #f5f3ff; color: #6d28d9; border-color: #ddd6fe; }
+  .hist-body { display: flex; gap: 10px; align-items: flex-start; }
+  .hist-main { flex: 1; min-width: 0; }
+  .hist-title { margin: 0; font-size: 13.5px; font-weight: 800; line-height: 1.4; color: var(--ink); }
+  .hist-desc { margin: 3px 0 0; font-size: 12.5px; color: var(--ink-muted); line-height: 1.55; }
+  .hist-cert {
+    flex: 0 0 54px; width: 54px; padding: 0; border: 1px solid var(--line);
+    border-radius: 8px; overflow: hidden; background: #fff;
+    box-shadow: 0 2px 8px rgba(15, 44, 68, 0.1);
+  }
+  .hist-cert img { display: block; width: 100%; aspect-ratio: 9 / 16; object-fit: cover; }
+  .hist-note { margin: 10px 0 0; font-size: 11.5px; color: var(--ink-muted); line-height: 1.5; }
+
+  /* Attendance pills */
+  .date-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .date-chip {
+    font-size: 12.5px; font-weight: 700; padding: 6px 12px;
+    border-radius: var(--radius-pill);
+    background: #dcfce7; color: #166534;
+    border: 1px solid #bbf7d0;
+  }
+  .info-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .info-box {
+    background: var(--surface-soft); border-radius: 14px; padding: 12px 14px;
+    border: 1px solid var(--line);
+  }
+  .info-lbl { font-size: 11.5px; color: var(--ink-muted); font-weight: 600; }
+  .info-val { font-size: 14px; font-weight: 800; margin-top: 3px; }
+
+  /* Awards */
+  .award-card {
+    background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+    border: 1px solid #fcd34d; border-radius: 16px; padding: 15px 16px;
+    display: flex; gap: 12px; align-items: flex-start;
+  }
+  .award-icon { font-size: 28px; line-height: 1; }
+  .award-title { font-size: 14.5px; font-weight: 800; margin: 0 0 3px; }
+  .award-desc { font-size: 12.5px; color: var(--ink-muted); margin: 0; }
+  .sticker-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; margin-top: 6px;
+  }
+  @media (min-width: 560px) { .sticker-grid { grid-template-columns: repeat(4, 1fr); } }
+  .sticker-btn {
+    border: 1.5px dashed var(--line); background: var(--surface-soft);
+    border-radius: 14px; padding: 12px 8px; text-align: center;
+    transition: all 0.15s;
+  }
+  .sticker-btn.earned {
+    border-style: solid; border-color: var(--amber);
+    background: #fffbeb; box-shadow: 0 3px 10px rgba(245,158,11,0.16);
+  }
+  .sticker-emoji { font-size: 24px; display: block; margin-bottom: 4px; }
+  .sticker-label { font-size: 12px; font-weight: 700; display: block; }
+
+  /* Next steps */
+  .step-card {
+    background: var(--surface-soft); border-radius: 14px; padding: 13px 14px;
+    border: 1px solid var(--line); display: flex; gap: 11px; align-items: flex-start;
+  }
+  .step-num {
+    width: 26px; height: 26px; flex: 0 0 26px; border-radius: 50%;
+    background: var(--violet); color: #fff; font-size: 13px; font-weight: 800;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .step-title { font-size: 14px; font-weight: 800; margin: 0 0 3px; }
+  .step-desc { font-size: 13px; color: var(--ink-muted); margin: 0; }
+
+  .footer-note {
+    text-align: center; font-size: 12px; color: var(--ink-muted);
+    padding: 8px 16px 0;
+  }
+
+  /* Share action bar */
+  .share-bar {
+    display: flex; align-items: stretch; gap: 8px;
+  }
+  .share-btn {
+    flex: 1 1 auto; min-width: 0;
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    border: none; border-radius: var(--radius-md);
+    padding: 12px 14px;
+    background: #FEE500; color: #191919;
+    font-size: 14px; font-weight: 800; letter-spacing: -0.01em;
+    box-shadow: 0 3px 10px rgba(15, 44, 68, 0.10);
+    white-space: nowrap;
+    transition: transform 0.12s, filter 0.15s;
+  }
+  .share-btn:active { transform: scale(0.97); filter: brightness(0.96); }
+  .share-btn svg { flex: 0 0 auto; display: block; }
+  .share-copy {
+    flex: 0 0 auto;
+    display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+    border: 1px solid var(--line); border-radius: var(--radius-md);
+    padding: 12px 13px;
+    background: var(--surface); color: var(--ink-muted);
+    font-size: 13px; font-weight: 700; white-space: nowrap;
+    box-shadow: var(--shadow);
+    transition: transform 0.12s;
+  }
+  .share-copy:active { transform: scale(0.97); }
+  .share-copy svg { flex: 0 0 auto; display: block; }
+  .share-toast {
+    position: fixed; left: 50%; bottom: calc(26px + env(safe-area-inset-bottom));
+    transform: translate(-50%, 12px);
+    background: rgba(25, 25, 25, 0.92); color: #fff;
+    font-size: 13.5px; font-weight: 700; letter-spacing: -0.01em;
+    padding: 11px 16px; border-radius: var(--radius-pill);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.22);
+    width: max-content; max-width: 92%;
+    text-align: center; white-space: normal; word-break: keep-all;
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    z-index: 120;
+  }
+  .share-toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  /* Lightbox Modal */
+  .modal-backdrop {
+    display: none; position: fixed; inset: 0; z-index: 100;
+    background: rgba(15, 23, 42, 0.84); padding: 18px;
+    align-items: center; justify-content: center;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-box {
+    background: var(--surface); border-radius: 18px; max-width: 520px; width: 100%;
+    max-height: 92vh; overflow: auto; padding: 14px;
+    box-shadow: 0 20px 48px rgba(0,0,0,0.4);
+  }
+  .modal-img {
+    width: 100%; max-height: 66vh; object-fit: contain;
+    border-radius: 12px; background: #0f172a; display: block;
+  }
+  .modal-cap { margin-top: 10px; padding: 0 2px; }
+  .modal-title { font-size: 15px; font-weight: 800; margin: 0; }
+  .modal-desc { font-size: 13px; color: var(--ink-muted); margin: 4px 0 10px; }
+  .modal-actions { display: flex; flex-direction: column; gap: 8px; }
+  .modal-save {
+    width: 100%; border: none; border-radius: 12px; padding: 11px;
+    background: var(--blue); color: #fff; font-weight: 800; font-size: 14.5px;
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+    cursor: pointer; transition: transform 0.12s, opacity 0.12s;
+  }
+  .modal-save:active { transform: scale(0.98); }
+  .modal-save:disabled { opacity: 0.6; }
+  .modal-close {
+    width: 100%; border: 1px solid var(--line); border-radius: 12px; padding: 10px;
+    background: var(--surface); color: var(--ink-muted); font-weight: 700; font-size: 14px;
+    cursor: pointer;
+  }
+  .modal-save-hint {
+    display: none; margin: 2px 2px 4px; font-size: 12px; line-height: 1.45;
+    color: var(--ink-muted); text-align: center; word-break: keep-all;
+  }
+  @media (max-width: 640px) {
+    .modal-save-hint { display: block; }
+    .modal-img { max-height: 56vh; }
+  }
+
+  .pillar-head { flex-wrap: wrap; row-gap: 4px; }
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <header class="report-header">
+    <div class="header-top">
+      <h1 class="header-title">귀큰여우창작소 분기 성장 리포트</h1>
+    </div>
+    <nav class="tabs" aria-label="리포트 탭">
+      <button class="tab-btn active" data-tab="overview">수업 흐름</button>
+      <button class="tab-btn" data-tab="works">작품·브리핑</button>
+      <button class="tab-btn" data-tab="growth">성장 포인트</button>
+      <button class="tab-btn" data-tab="schedule">출석·일정</button>
+      <button class="tab-btn" data-tab="awards">성취·상장</button>
+      <button class="tab-btn" data-tab="next">앞으로의 방향</button>
+    </nav>
+  </header>
+
+  <main class="content">
+    <!-- Student Profile Card -->
+    <section class="profile-card">
+      <div class="avatar" aria-hidden="true">
+        <svg viewBox="0 0 80 80" width="60" height="60">
+          <!-- Big-eared cute fox with red scarf -->
+          <polygon points="18,36 14,10 34,26" fill="#f97316"/>
+          <polygon points="20,30 18,16 30,26" fill="#fed7aa"/>
+          <polygon points="62,36 66,10 46,26" fill="#f97316"/>
+          <polygon points="60,30 62,16 50,26" fill="#fed7aa"/>
+          <ellipse cx="40" cy="44" rx="24" ry="21" fill="#fb923c"/>
+          <ellipse cx="40" cy="51" rx="18" ry="13" fill="#fff7ed"/>
+          <circle cx="31" cy="42" r="3.4" fill="#1e293b"/>
+          <circle cx="49" cy="42" r="3.4" fill="#1e293b"/>
+          <circle cx="32.2" cy="40.8" r="1.2" fill="#fff"/>
+          <circle cx="50.2" cy="40.8" r="1.2" fill="#fff"/>
+          <ellipse cx="40" cy="48" rx="3.5" ry="2.6" fill="#1e293b"/>
+          <path d="M35 53 Q40 57 45 53" stroke="#1e293b" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <!-- Beret -->
+          <ellipse cx="40" cy="23" rx="16" ry="6" fill="#7c3aed" transform="rotate(-7 40 23)"/>
+          <circle cx="41" cy="17" r="2.6" fill="#6d28d9"/>
+          <!-- Bow tie -->
+          <polygon points="40,65 30,60 30,70" fill="#ef4444"/>
+          <polygon points="40,65 50,60 50,70" fill="#ef4444"/>
+          <circle cx="40" cy="65" r="3.2" fill="#b91c1c"/>
+        </svg>
+      </div>
+      <div class="profile-info">
+        <div class="profile-name-row">
+          <h2 class="profile-name">김라희</h2>
+          <span class="profile-badge">7세 · 9~12월 리포트</span>
+        </div>
+        <div class="profile-meta">귀큰여우창작소 위례 · 월요일 17:00~18:30<br>기간: 2026.09.01 ~ 2026.12.31</div>
+        <div class="stat-row">
+          <div class="stat-chip attend">
+            <div class="stat-val">15회 출석</div>
+            <div class="stat-lbl">9~12월 수업</div>
+          </div>
+          <div class="stat-chip">
+            <div class="stat-val">11점</div>
+            <div class="stat-lbl">9~12월 작품</div>
+          </div>
+          <div class="stat-chip">
+            <div class="stat-val">4개월</div>
+            <div class="stat-lbl">9~12월 과정</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    
+    <!-- Share actions -->
+    <div class="share-bar" aria-label="리포트 공유">
+      <button class="share-btn" id="shareKakao" type="button">
+        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="#191919" d="M12 3.2C6.5 3.2 2 6.8 2 11.2c0 2.82 1.83 5.3 4.6 6.74-.2.74-.72 2.7-.83 3.12-.14.52.19.51.4.37.17-.11 2.65-1.8 3.72-2.53.68.1 1.39.16 2.11.16 5.5 0 10-3.58 10-7.86C22 6.8 17.5 3.2 12 3.2z"/><circle cx="7.9" cy="11.3" r="1.15" fill="#FEE500"/><circle cx="12" cy="11.3" r="1.15" fill="#FEE500"/><circle cx="16.1" cy="11.3" r="1.15" fill="#FEE500"/></svg>
+        <span>카톡으로 보내기</span>
+      </button>
+      <button class="share-copy" id="shareCopy" type="button">
+        <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.5 1.5"/><path d="M14 11a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1.5-1.5"/></svg>
+        <span>링크 복사</span>
+      </button>
+    </div>
+    <!-- TAB 1: 수업 흐름 -->
+    <section class="tab-panel active" id="tab-overview">
+      <div class="card">
+        <h3 class="card-title">🎨 이번 기간 대표 작품 <span class="archive-tag">2026.09.01 ~ 2026.12.31</span></h3>
+        <p class="card-sub">이번 기간에 만든 작품 11점이에요. 사진을 누르면 크게 보고 저장할 수 있어요. (공식 제목이 없는 작품은 소재 이름으로 표기했어요.)</p>
+        <div class="gallery-grid" id="galleryGrid"></div>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title">💬 이번 기간, 가장 빛났던 순간</h3>
+        <div class="highlight-box" style="margin-bottom: 10px;">
+          <p class="quote-text">“라희의 과감하고 거침없는 장점” — 첫 작품 《햄스터와 코끼리가 자동차를 타고 놀러 가는 모습》</p>
+          <p class="quote-note">8월 31일 첫 수업에서 시작해 9월 7일에 완성한 첫 작품이에요. 이야기가 자연스럽게 들어가고, 가까운 것과 먼 것을 구분해 표현하며 기저선이 나타났어요.</p>
+        </div>
+        <div class="highlight-box" style="margin-bottom: 10px;">
+          <p class="quote-text">“관찰한 손의 형태에 상상력과 조형 감각을 더하다” — 《네일아트》</p>
+          <p class="quote-note">10/19 손가락의 길이와 관절, 손의 형태를 관찰해 드로잉하고, 반짝이는 재료로 손톱마다 다른 디자인을 꾸민 ‘손으로 할 수 있는 일’ 작품이에요.</p>
+        </div>
+        <div class="highlight-box">
+          <p class="quote-text">“자기만의 색감과 구도를 망설임 없이 밀고 나가며” — 《입체 스니커즈》·《겨울 스케이트장 풍경》</p>
+          <p class="quote-note">12월, 실제 스니커즈를 관찰해 입체 스니커즈 캔버스를 완성하고, 겨울 스케이트장 풍경을 수채화로 담았어요.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title">🧭 이번 기간 작품 흐름 한눈에</h3>
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-date">2026.08.31 (월)</div>
+            <div class="tl-text">첫 수업 — 햄스터 조형과 자유 드로잉 시작 (첫 수업)</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot special"></div>
+            <div class="tl-date">2026.09.07 (월)</div>
+            <div class="tl-text">《햄스터와 코끼리가 자동차를 타고 놀러 가는 모습》 완성 (출석)</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-date">2026.09.14 (월)</div>
+            <div class="tl-text">인물의 형태와 비율 관찰 — 좋아하는 캐릭터 드로잉 (출석)</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-date">2026.09.21 (월)</div>
+            <div class="tl-text">인형옷 디자인 · 개구리 지점토 · 부채 조형 — 세 작업 함께 진행 (출석)</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot special"></div>
+            <div class="tl-date">2026.09.28 (월)</div>
+            <div class="tl-text">《인형옷》 캔버스 부조 완성 · 유니콘 캔버스 부조 시작 (출석)</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot special"></div>
+            <div class="tl-date">2026.10.13 (화)</div>
+            <div class="tl-text">《유니콘》 캔버스 부조 완성 (출석)</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot special"></div>
+            <div class="tl-date">2026.10.19 (월)</div>
+            <div class="tl-text">《네일아트》 — ‘손으로 할 수 있는 일’ 완성 (출석)</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot special"></div>
+            <div class="tl-date">2026.10.26 (월)</div>
+            <div class="tl-text">《백호랑이》 솜 부조 완성 — 보강 수업 (출석·보강)</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-date">2026.11.02 (월)</div>
+            <div class="tl-text">《캐리커처 자화상》 채색 시작 (출석)</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot special"></div>
+            <div class="tl-date">2026.11.09 (월)</div>
+            <div class="tl-text">《캐리커처 자화상》 완성 · ‘요정들이 사는 가을 자작나무 숲’ 시작 (출석)</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot special"></div>
+            <div class="tl-date">2026.11.16 (월)</div>
+            <div class="tl-text">‘가을 자작나무’ 질감 표현 — 《요정들이 사는 가을 자작나무 숲》 (출석)</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-date">2026.11.23 (월)</div>
+            <div class="tl-text">빨간 캔버스 위 하얀 클레이 크리스마스트리 부조 (출석)</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot special"></div>
+            <div class="tl-date">2026.11.30 (월)</div>
+            <div class="tl-text">《크리스마스트리》 캔버스 부조 완성 (출석)</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-date">2026.12.07 (월)</div>
+            <div class="tl-text">실제 스니커즈 관찰 드로잉 · 크리스마스트리 부조와 겨울 풍경 (출석)</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot special"></div>
+            <div class="tl-date">2026.12.14 (월)</div>
+            <div class="tl-text">《입체 스니커즈》 완성 · 《꽃과 병아리》 수채화 (출석)</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot special"></div>
+            <div class="tl-date">2026.12.21 (월)</div>
+            <div class="tl-text">《겨울 스케이트장 풍경》 수채화 완성 (출석)</div>
+          </div>
+        </div>
+        <p class="card-sub" style="margin:10px 0 0;">12/27(일)~1/2(토)는 5주차 휴강(보강만), 센터 겨울방학은 12/30~1/1이에요. 다음 수업 일정은 ‘출석·일정’ 탭에 정리했어요.</p>
+      </div>
+    </section>
+
+    <!-- TAB 2: 작품·브리핑 -->
+    <section class="tab-panel" id="tab-works">
+      <div class="card">
+        <h3 class="card-title">📝 선생님 수업 브리핑 전체 기록 <span class="archive-tag">누적 16회</span></h3>
+        <p class="card-sub">카카오 채널로 보내드린 브리핑과 수업 사진을 날짜순으로 모았어요. 첫 수업(8월 31일)부터 12월 21일까지, 총 16개 브리핑이에요.</p>
+        <div id="briefingList" style="display:flex; flex-direction:column; gap:12px;"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: 성장 포인트 -->
+    <section class="tab-panel" id="tab-growth">
+      <div class="card">
+        <h3 class="card-title">🌱 SERA 4대 성장 영역</h3>
+        <div class="sera-legend" aria-label="SERA 4대 성장 영역">
+          <span class="sera-legend-item s"><b>S</b> Story <em>이야기 구성 · 표현력</em></span>
+          <span class="sera-legend-item e"><b>E</b> Empathy <em>관찰 · 감정 이해 · 소통</em></span>
+          <span class="sera-legend-item r"><b>R</b> Resilience <em>도전 · 끝까지 해내는 힘 · 과정의 태도</em></span>
+          <span class="sera-legend-item a"><b>A</b> Achievement <em>기법 습득 · 작품 완성 · 수상·전시 성취</em></span>
+        </div>
+        <p class="card-sub" style="margin:0 0 12px;">점수 대신 수업 기록과 브리핑(2026년 9~12월)을 바탕으로 배움을 SERA의 네 가지 성장 영역으로 정리했어요. 8월 31일 첫 수업부터 12월 21일 수업까지가 이번 기간 기록이에요.</p>
+        <div class="sera-list">
+          <div class="sera-card s">
+            <div class="sera-head">
+              <span class="sera-badge" aria-hidden="true">S</span>
+              <span class="sera-label"><span class="sera-en">Story</span><span class="sera-ko">스토리</span></span>
+              <span class="sera-date">8/31 · 9/7 · 10/13 · 11/9 · 12/21</span>
+            </div>
+            <p class="sera-title">상상 속 이야기를 그림으로 — 유니콘과 요정, 겨울 스케이트장</p>
+            <p class="sera-desc">라희는 첫 작품 《햄스터와 코끼리가 자동차를 타고 놀러 가는 모습》에서 햄스터와 코끼리가 자동차를 타고 놀러 가는 이야기를 그렸어요. 상상 속 유니콘은 캔버스 부조로 만들었고, ‘요정들이 사는 가을 자작나무 숲’에서는 요정들은 어디에 살고 어떤 재미있는 일이 일어날지 상상하며 그림 속에 이야기를 담았습니다. 겨울 스케이트장 풍경에서는 아빠와 함께 눈사람을 만들었던 추억까지 꺼내 한참 이야기를 나누며 그림에 담았어요.</p>
+            <div class="tag-row">
+              <span class="tag">#이야기구성</span>
+              <span class="tag">#상상력</span>
+              <span class="tag">#캐릭터</span>
+              <span class="tag">#자기표현</span>
+            </div>
+          </div>
+          <div class="sera-card e">
+            <div class="sera-head">
+              <span class="sera-badge" aria-hidden="true">E</span>
+              <span class="sera-label"><span class="sera-en">Empathy</span><span class="sera-ko">공감</span></span>
+              <span class="sera-date">9/14 · 10/19 · 12/7 · 12/14</span>
+            </div>
+            <p class="sera-title">관찰하고 닮아 가는 힘 — 인물, 손, 스니커즈</p>
+            <p class="sera-desc">인물의 형태와 비율을 관찰해 좋아하는 캐릭터를 그렸고(9/14), 손가락의 길이와 관절·손의 형태를 관찰해 네일아트 작품을 완성했어요(10/19). 12월에는 실제 스니커즈를 눈앞에 두고 형태와 비례를 잡아 관찰 드로잉하고, 분홍 꽃·캐릭터·나비 수채화도 함께 그렸습니다.</p>
+            <div class="tag-row">
+              <span class="tag">#관찰력</span>
+              <span class="tag">#인물표현</span>
+              <span class="tag">#질감표현</span>
+              <span class="tag">#수채화</span>
+            </div>
+          </div>
+          <div class="sera-card r">
+            <div class="sera-head">
+              <span class="sera-badge" aria-hidden="true">R</span>
+              <span class="sera-label"><span class="sera-en">Resilience</span><span class="sera-ko">회복탄력성</span></span>
+              <span class="sera-date">9/21 · 9/28 · 11/23 · 11/30 · 12/14</span>
+            </div>
+            <p class="sera-title">하고 싶은 것이 많은 라희 — 아이디어에서 완성까지</p>
+            <p class="sera-desc">인형옷 디자인, 개구리 지점토, 부채 조형 세 가지 작업을 함께 진행하면서도 하나씩 마무리하며 완성의 경험을 쌓았어요. 빨간 캔버스 위에 클레이로 크리스마스트리를 입체로 세우고, 흰색으로 눈을 얹은 뒤 금빛 별과 장식으로 채워 완성했습니다. 자기만의 색감과 구도를 망설임 없이 밀고 나가며, 작은 디테일까지 끝까지 놓치지 않는 집중력을 보여 주었어요.</p>
+            <div class="tag-row">
+              <span class="tag">#끈기</span>
+              <span class="tag">#완성</span>
+              <span class="tag">#부조표현</span>
+              <span class="tag">#집중력</span>
+            </div>
+          </div>
+          <div class="sera-card a">
+            <div class="sera-head">
+              <span class="sera-badge" aria-hidden="true">A</span>
+              <span class="sera-label"><span class="sera-en">Achievement</span><span class="sera-ko">성취</span></span>
+              <span class="sera-date">9/28 · 10/26 · 11/16 · 12/14 · 12/21</span>
+            </div>
+            <p class="sera-title">여러 재료와 기법 — 11점의 작품을 완성하다</p>
+            <p class="sera-desc">인형옷 캔버스 부조와 유니콘 캔버스 부조, 네일아트, 백호랑이 솜 부조, 캐리커처 자화상, 요정들이 사는 가을 자작나무 숲, 크리스마스트리 부조, 입체 스니커즈, 꽃과 병아리 수채화, 겨울 스케이트장 풍경까지 — 9~12월 동안 11점의 작품을 완성했어요. 부조, 솜·지점토 조형, 마커 채색, 수채화 등 재료와 기법을 폭넓게 경험했습니다.</p>
+            <div class="tag-row">
+              <span class="tag">#완성</span>
+              <span class="tag">#부조</span>
+              <span class="tag">#수채화</span>
+              <span class="tag">#조형</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: 출석·일정 -->
+    <section class="tab-panel" id="tab-schedule">
+      <div class="card" id="scheduleCard">
+        <h3 class="card-title">📅 학원 일정표 (가을 · 겨울)</h3>
+        <p class="card-sub">센터 공식 학원 일정표예요. 칩을 눌러 가을·겨울을 바꿔 보고, 이미지를 누르면 크게 보고 저장할 수 있어요.</p>
+        <div class="sched-chips" role="tablist" aria-label="학원 일정표 선택">
+          <button class="sched-chip active" type="button" role="tab" aria-selected="true" data-sched="autumn">가을 (9~11월)</button>
+          <button class="sched-chip" type="button" role="tab" aria-selected="false" data-sched="winter">겨울 (12~2월)</button>
+        </div>
+        <button class="sched-view" id="schedView" type="button" aria-label="학원 일정표 크게 보기">
+          <img class="sched-img" id="schedImg" src="" alt="">
+        </button>
+        <p class="sched-cap" id="schedCap"></p>
+        <p class="sched-legend"><span class="sched-legend-ring" aria-hidden="true"></span>동그라미 = 출석일 (9~12월 15회)</p>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title">📅 수업 정보 및 출석 기록</h3>
+        <div class="info-grid">
+          <div class="info-box">
+            <div class="info-lbl">리포트 기간</div>
+            <div class="info-val">2026.09.01 ~ 2026.12.31</div>
+          </div>
+          <div class="info-box">
+            <div class="info-lbl">이번 기간 출석 (9/1~12/31)</div>
+            <div class="info-val">15회 출석(9월 4 · 10월 3 · 11월 5 · 12월 3)</div>
+          </div>
+          <div class="info-box">
+            <div class="info-lbl">수업 시간</div>
+            <div class="info-val">월요일 17:00~18:30</div>
+          </div>
+          <div class="info-box">
+            <div class="info-lbl">수상 또는 주요 과정</div>
+            <div class="info-val">부조·조형·수채화 — 9~12월 11점 작품 완성</div>
+          </div>
+        </div>
+        <div style="margin-top:14px;">
+          <div class="info-lbl">출석 기록 (9~12월)</div>
+          <div class="date-chips">
+            <span class="date-chip">9월 7일 · 출석</span>
+            <span class="date-chip">9월 14일 · 출석</span>
+            <span class="date-chip">9월 21일 · 출석</span>
+            <span class="date-chip">9월 28일 · 출석</span>
+            <span class="date-chip">10월 13일 · 출석</span>
+            <span class="date-chip">10월 19일 · 출석</span>
+            <span class="date-chip">10월 26일 · 출석(보강)</span>
+            <span class="date-chip">11월 2일 · 출석</span>
+            <span class="date-chip">11월 9일 · 출석</span>
+            <span class="date-chip">11월 16일 · 출석</span>
+            <span class="date-chip">11월 23일 · 출석</span>
+            <span class="date-chip">11월 30일 · 출석</span>
+            <span class="date-chip">12월 7일 · 출석</span>
+            <span class="date-chip">12월 14일 · 출석</span>
+            <span class="date-chip">12월 21일 · 출석</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title">📌 겨울방학 · 5주차 휴강 안내</h3>
+        <div class="info-grid">
+          <div class="info-box">
+            <div class="info-lbl">5주차 휴강 (보강만)</div>
+            <div class="info-val">12/27(일) ~ 1/2(토)</div>
+          </div>
+          <div class="info-box">
+            <div class="info-lbl">겨울방학 5주차 휴강</div>
+            <div class="info-val">2/7 ~ 2/13</div>
+          </div>
+          <div class="info-box">
+            <div class="info-lbl">센터 겨울방학</div>
+            <div class="info-val">12/30(수) ~ 1/1(금)</div>
+          </div>
+          <div class="info-box">
+            <div class="info-lbl">보강 예약</div>
+            <div class="info-val">수업 1일 전 예약</div>
+          </div>
+        </div>
+        <p class="card-sub" style="margin:10px 0 0;">※ 12월 27일(일)은 5주차 휴강 기간(12/27~1/2)에 해당해요. 이 기간에는 보강 수업만 진행되고, 센터 겨울방학(12/30~1/1)에는 보강도 진행하지 않아요. 다음 정규 수업 일정은 학원 안내에 따라 달라질 수 있어요.</p>
+      </div>
+    </section>
+    <!-- TAB 5: 성취·상장 -->
+    <section class="tab-panel" id="tab-awards">
+      <div class="card">
+        <h3 class="card-title">🏆 이번 기간 빛나는 성취</h3>
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          <div class="award-card">
+            <div class="award-icon">🐹</div>
+            <div>
+              <p class="award-title">《햄스터와 코끼리가 자동차를 타고 놀러 가는 모습》 — 첫 작품</p>
+              <p class="award-desc">햄스터와 코끼리가 자동차를 타고 놀러 가는 이야기를 담은 첫 그림. (8/31~9/7)</p>
+            </div>
+          </div>
+          <div class="award-card">
+            <div class="award-icon">👗</div>
+            <div>
+              <p class="award-title">《인형옷》 — 캔버스 부조</p>
+              <p class="award-desc">인형과 인형의 모자·드레스를 빨간 캔버스 위에 꾸민 캔버스 부조. (9/14~9/28)</p>
+            </div>
+          </div>
+          <div class="award-card">
+            <div class="award-icon">🦄</div>
+            <div>
+              <p class="award-title">《유니콘》 — 캔버스 부조</p>
+              <p class="award-desc">상상 속 유니콘을 알록달록한 갈기와 보석 장식으로 만든 캔버스 부조. (9/28~10/13)</p>
+            </div>
+          </div>
+          <div class="award-card">
+            <div class="award-icon">💅</div>
+            <div>
+              <p class="award-title">《네일아트》 — ‘손으로 할 수 있는 일’</p>
+              <p class="award-desc">손을 관찰해 드로잉하고 반짝이는 재료로 손톱을 꾸민 작품. (10/19)</p>
+            </div>
+          </div>
+          <div class="award-card">
+            <div class="award-icon">🐯</div>
+            <div>
+              <p class="award-title">《백호랑이》 — 솜 부조</p>
+              <p class="award-desc">솜으로 백호랑이의 복슬복슬한 털을 표현한 부조. (10/26)</p>
+            </div>
+          </div>
+          <div class="award-card">
+            <div class="award-icon">🪞</div>
+            <div>
+              <p class="award-title">《캐리커처 자화상》 — 색연필·마커 채색</p>
+              <p class="award-desc">자신의 얼굴 특징을 재미있게 강조해 표현한 캐리커처 자화상. (11/2~11/9)</p>
+            </div>
+          </div>
+          <div class="award-card">
+            <div class="award-icon">🍁</div>
+            <div>
+              <p class="award-title">《요정들이 사는 가을 자작나무 숲》 — 혼합재료</p>
+              <p class="award-desc">자작나무 숲의 질감과 요정 이야기를 더한 작품. (11/9~11/16)</p>
+            </div>
+          </div>
+          <div class="award-card">
+            <div class="award-icon">🎄</div>
+            <div>
+              <p class="award-title">《크리스마스트리》 — 캔버스 부조</p>
+              <p class="award-desc">빨간 캔버스 위에 클레이로 세운 크리스마스트리 부조. (11/23~11/30)</p>
+            </div>
+          </div>
+          <div class="award-card">
+            <div class="award-icon">👟</div>
+            <div>
+              <p class="award-title">《입체 스니커즈》 — 캔버스</p>
+              <p class="award-desc">실제 스니커즈를 관찰해 그린 뒤 신발끈까지 끼워 완성한 작품. (12/7~12/14)</p>
+            </div>
+          </div>
+          <div class="award-card">
+            <div class="award-icon">🐤</div>
+            <div>
+              <p class="award-title">《꽃과 병아리》 — 수채화</p>
+              <p class="award-desc">분홍 꽃과 잎사귀에 앉은 병아리, 나비를 그린 수채화. (12/14)</p>
+            </div>
+          </div>
+          <div class="award-card">
+            <div class="award-icon">⛄</div>
+            <div>
+              <p class="award-title">《겨울 스케이트장 풍경》 — 수채화</p>
+              <p class="award-desc">눈사람과 스케이트 타는 친구들, 파란 밤하늘을 담은 수채화. (12/21)</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" id="historyCard">
+        <h3 class="card-title">🎨 전시·공모전·수상 전체 이력</h3>
+        <p class="card-sub">이번 기간(2026년 9~12월)에는 전시·공모전 참여와 수상 이력이 없어요. 수업에서 완성한 작품과 성장 기록은 ‘수업 흐름’과 ‘성장 포인트’ 탭에 담았어요.</p>
+        <div class="hist-list">
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title">✨ 응원 배지 (눌러서 기록해 보세요)</h3>
+        <p class="card-sub">학부모님과 함께 확인하며 배지를 켜고 끌 수 있어요. 이 기기에 저장됩니다.</p>
+        <div class="sticker-grid" id="stickerGrid"></div>
+      </div>
+    </section>
+
+    <!-- TAB 6: 앞으로의 방향 -->
+    <section class="tab-panel" id="tab-next">
+      <div class="card">
+        <h3 class="card-title">🚀 앞으로의 지도 방향</h3>
+        <p class="card-sub">수업 브리핑(2026년 9~12월)에서 선생님이 남긴 다음 단계 계획이에요.</p>
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          <div class="step-card">
+            <div class="step-num">1</div>
+            <div>
+              <p class="step-title">관찰에서 표현으로 — 사물과 인물 더 자세히 보기</p>
+              <p class="step-desc">실제 스니커즈와 손, 인물을 관찰해 형태와 비례를 잡았듯이, 사물을 눈앞에 두고 관찰하는 드로잉을 이어가요.</p>
+            </div>
+          </div>
+          <div class="step-card">
+            <div class="step-num">2</div>
+            <div>
+              <p class="step-title">입체와 평면을 넘나들기 — 부조와 조형</p>
+              <p class="step-desc">캔버스 부조와 클레이·솜·지점토 조형을 오가며 두께와 질감으로 입체감을 만드는 표현을 넓혀요.</p>
+            </div>
+          </div>
+          <div class="step-card">
+            <div class="step-num">3</div>
+            <div>
+              <p class="step-title">이야기를 담는 그림 — 상상과 기억을 수채화로</p>
+              <p class="step-desc">요정이 사는 자작나무 숲과 겨울 스케이트장 풍경처럼, 상상과 따뜻한 기억을 이야기가 있는 그림으로 풀어가요.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title">💌 선생님 피드백</h3>
+        <div class="highlight-box">
+          <p class="quote-text" style="font-size:13.5px; line-height:1.65;">
+            라희는 과감하고 거침없는 표현력과, 좋아하는 것을 끝까지 해내는 집중력이 큰 친구예요. 첫 작품 《햄스터와 코끼리가 자동차를 타고 놀러 가는 모습》부터 인형옷 캔버스 부조, 유니콘 캔버스 부조, 네일아트, 백호랑이 솜 부조, 캐리커처 자화상, 요정들이 사는 가을 자작나무 숲, 크리스마스트리 부조, 입체 스니커즈, 꽃과 병아리 수채화, 겨울 스케이트장 풍경까지 — 9~12월 동안 11점의 작품을 완성했어요.<br>인형옷 디자인·개구리 지점토·부채 조형을 한꺼번에 진행하면서도 하나씩 마무리해 냈고, 관찰한 손의 형태에 상상력을 더해 네일아트를 만들고, 스니커즈와 손, 인물을 관찰해 형태와 비례를 잡는 드로잉 실력을 키웠습니다.<br>라희가 자기만의 색감과 구도를 망설임 없이 밀고 나가는 힘, 작은 디테일까지 놓치지 않는 집중력을 마음껏 칭찬해 주세요!
+          </p>
+          <p class="quote-note" style="text-align:right; margin-top:8px;">— 귀큰여우창작소 선생님 (2026년 9~12월 브리핑 기준)</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="footer-note">
+      귀큰여우창작소 위례 · 2026년 9~12월 리포트
+    </div>
+  </main>
+</div>
+
+<!-- Share toast -->
+<div class="share-toast" id="shareToast" role="status" aria-live="polite"></div>
+
+<!-- Lightbox Modal -->
+<div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true">
+  <div class="modal-box">
+    <img class="modal-img" id="modalImg" src="" alt="작품 확대 보기">
+    <div class="modal-cap">
+      <p class="modal-title" id="modalTitle"></p>
+      <p class="modal-desc" id="modalDesc"></p>
+      <div class="modal-actions">
+        <button class="modal-save" id="modalSave" type="button">📥 사진 저장</button>
+        <p class="modal-save-hint">카카오톡 등 앱 안에서 저장이 안 되면, 사진을 길게 눌러 '이미지 저장'을 선택해 주세요.</p>
+        <button class="modal-close" id="modalClose" type="button">닫기</button>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+const ARTWORKS = [
+  {
+    "id": 1,
+    "date": "2026.09.07",
+    "title": "《햄스터와 코끼리가 자동차를 타고 놀러 가는 모습》 — 첫 작품",
+    "desc": "8월 31일 첫 수업에서 시작해 9월 7일에 완성한 첫 작품이에요. 햄스터와 코끼리가 자동차를 타고 놀러 가는 이야기를 개성 넘치는 표정과 색으로 풀어냈어요. 가까운 것과 먼 것을 구분해 표현하며 기저선이 자연스럽게 나타났고, ‘라희’라고 이름도 직접 썼습니다.",
+    "src": "assets/kimrahee/01_2026-09-07-햄스터와-코끼리.jpg?v=20261227"
+  },
+  {
+    "id": 2,
+    "date": "2026.09.28",
+    "title": "《인형옷》 — 캔버스 부조",
+    "desc": "인물 관찰 드로잉으로 시작해 세 번의 수업에 걸쳐 완성한 캔버스 부조예요. 빨간 캔버스 위에 인형과 인형의 모자·드레스를 그려 오려 붙이고, 반짝이는 장식으로 꾸몄어요. 함께 만든 개구리 지점토와 부채 조형도 이날 모두 마무리했습니다.",
+    "src": "assets/kimrahee/02_2026-09-28-인형옷-캔버스-부조.jpg?v=20261227"
+  },
+  {
+    "id": 3,
+    "date": "2026.10.13",
+    "title": "《유니콘》 — 캔버스 부조",
+    "desc": "상상 속 유니콘을 캔버스 부조로 완성했어요. 분홍 유니콘의 갈기를 주황·노랑·초록·분홍의 알록달록한 색면으로 나누고, 캔버스 위에 재료를 덧붙여 볼록하게 올라오는 입체감을 살렸어요. 반짝이는 하트 보석과 꽃 장식까지 직접 붙여 더했습니다.",
+    "src": "assets/kimrahee/03_2026-10-13-유니콘-캔버스-부조.jpg?v=20261227"
+  },
+  {
+    "id": 4,
+    "date": "2026.10.19",
+    "title": "《네일아트》 — ‘손으로 할 수 있는 일’",
+    "desc": "손가락의 길이와 관절, 손의 형태를 관찰해 드로잉하고, 반짝이는 네일아트 재료로 손톱마다 다른 디자인을 꾸민 작품이에요. 재료를 직접 붙여 입체감을 주는 부조 표현을 경험했습니다.",
+    "src": "assets/kimrahee/04_2026-10-19-네일아트.jpg?v=20261227"
+  },
+  {
+    "id": 5,
+    "date": "2026.10.26",
+    "title": "《백호랑이》 — 솜 부조",
+    "desc": "백호랑이의 부드러운 털을 솜으로 표현한 솜 부조예요. 솜을 조금씩 떼어 붙이며 손끝의 힘을 조절하고, 털의 방향과 질감을 살려 복슬복슬한 입체감을 만들었어요. 10월 26일 보강 수업에서 완성했습니다.",
+    "src": "assets/kimrahee/05_2026-10-26-백호랑이-솜-부조.jpg?v=20261227"
+  },
+  {
+    "id": 6,
+    "date": "2026.11.09",
+    "title": "《캐리커처 자화상》 — 색연필·마커 채색",
+    "desc": "자신의 얼굴을 관찰해 눈·코·입의 특징을 재미있게 강조해 표현한 캐리커처 자화상이에요. 11월 2일에 시작해 11월 9일에 완성했어요. 하트와 무지개, 별, 리본을 가득 채워 라희의 개성을 살렸습니다.",
+    "src": "assets/kimrahee/06_2026-11-09-캐리커처-자화상.jpg?v=20261227"
+  },
+  {
+    "id": 7,
+    "date": "2026.11.16",
+    "title": "《요정들이 사는 가을 자작나무 숲》 — 혼합재료",
+    "desc": "자작나무 특유의 하얀 줄기와 검은 무늬, 가을 숲의 노랑·주황·붉은색을 살펴보고 요정 이야기를 더한 작품이에요. 거친 질감을 표현하는 재료와 종이를 찢어 붙이기, 그림을 함께 더해 입체적인 가을 숲을 만들었습니다.",
+    "src": "assets/kimrahee/07_2026-11-16-요정들이-사는-가을-자작나무-숲.jpg?v=20261227"
+  },
+  {
+    "id": 8,
+    "date": "2026.11.30",
+    "title": "《크리스마스트리》 — 캔버스 부조",
+    "desc": "빨간 캔버스를 가득 칠한 뒤 그 위에 클레이로 크리스마스트리를 입체로 세운 작품이에요. 가지마다 흰색을 두툼하게 얹어 눈을 표현하고, 금빛 별과 분홍 리본, 알록달록한 장식과 흰 눈꽃으로 겨울 하늘을 채웠습니다.",
+    "src": "assets/kimrahee/08_2026-11-30-크리스마스트리-부조.jpg?v=20261227"
+  },
+  {
+    "id": 9,
+    "date": "2026.12.14",
+    "title": "《입체 스니커즈》 — 캔버스",
+    "desc": "실제 스니커즈를 눈앞에 두고 관찰 드로잉으로 형태와 비례를 잡은 뒤, 보랏빛 몸통과 무지개색 밑창, 꽃과 동그란 무늬를 마커로 채색하고 분홍·하늘색 신발끈까지 직접 끼워 만든 입체 스니커즈예요. 하늘색과 형광 분홍색으로 나눈 캔버스 위에 올려 배경을 채색하고, 파랑 그림자와 번개 모양 선, 빨간 점·테두리로 따뜻하고 차가운 색을 대비했습니다.",
+    "src": "assets/kimrahee/09_2026-12-14-입체-스니커즈.jpg?v=20261227"
+  },
+  {
+    "id": 10,
+    "date": "2026.12.14",
+    "title": "《꽃과 병아리》 — 수채화",
+    "desc": "분홍 꽃잎 아래 잎사귀에 앉은 병아리와 나비를 그린 수채화예요. 물감의 농도를 조절해 꽃과 병아리, 배경의 색이 자연스럽게 어우러지도록 표현했습니다.",
+    "src": "assets/kimrahee/10_2026-12-14-꽃과-병아리-수채화.jpg?v=20261227"
+  },
+  {
+    "id": 11,
+    "date": "2026.12.21",
+    "title": "《겨울 스케이트장 풍경》 — 수채화",
+    "desc": "겨울 스케이트장 풍경을 연필로 드로잉한 뒤 마커와 수채화 물감으로 채색한 작품이에요. 산타 모자를 쓴 큰 눈사람 곁에서 스케이트를 타는 친구들과 트리, 파란 밤하늘이 화면 가득 어우러졌습니다. 인물의 동세와 동작을 표현하고, 밝은 눈밭과 짙은 밤하늘의 색채 대비로 원근감과 구도를 살렸어요.",
+    "src": "assets/kimrahee/11_2026-12-21-겨울-스케이트장-풍경.jpg?v=20261227"
+  }
+];
+
+const BRIEFINGS = [
+  {
+    "date": "2026.08.31 (월)",
+    "title": "첫 수업 — 햄스터 조형과 자유 드로잉 시작",
+    "imgId": null,
+    "special": true,
+    "body": "어머님 조심 들어가세요 😊 라희는 오늘 첫 수업으로 햄스터 조형과 자유 드로잉을 시작했습니다. 🐹🎨 햄스터 조형은 철사로 기본 골격을 잡고, 호일로 부피를 만든 뒤 지점토를 덧붙이는 방식으로 진행하고 있어요. 하나의 작품 안에서 철사, 호일, 지점토 등 성질이 다른 다양한 재료를 직접 만지고 사용해 보는 경험도 함께 하고 있습니다. 평면으로 그리는 것과 달리 조형은 앞·뒤·옆을 모두 생각해야 하기 때문에 자연스럽게 입체감과 형태를 이해하는 데 도움이 됩니다. 자유 드로잉에서는 라희가 무엇을 좋아하고 어떤 방식으로 표현하는지도 천천히 살펴보고 있어요. 첫 수업인 만큼 결과를 서두르기보다는 다양한 재료를 재미있게 경험하면서 라희가 좋아하는 것과 강점을 하나씩 찾아가겠습니다. 😊"
+  },
+  {
+    "date": "2026.09.07 (월)",
+    "title": "첫 작품 《햄스터와 코끼리가 자동차를 타고 놀러 가는 모습》 완성",
+    "imgId": 1,
+    "special": true,
+    "body": "어머님 안녕하세요. 😊 라희의 첫 작품은 ‘햄스터와 코끼리가 자동차를 타고 놀러 가는 모습’입니다. 🐹🐘🚗🎨 첫 작품인데도 이야기가 자연스럽게 들어가 있고, 가까운 것과 멀리 있는 것을 구분해 표현하면서 원근감도 나타났어요. 특히 땅과 하늘, 사물의 위치를 나누는 기저선이 자연스럽게 등장한 점도 좋았습니다. 공간을 어떻게 구성해야 하는지 스스로 감각적으로 표현하고 있다는 의미이기도 해요. 라희의 과감하고 거침없는 장점들을 살리며 사물을 조금 더 입체적으로 바라보는 방법과 꼼꼼하게 색을 채우는 연습을 하나씩 더해보겠습니다. 즐기면서 조금씩 성장할 수 있도록 함께해 보겠습니다. 😊"
+  },
+  {
+    "date": "2026.09.14 (월)",
+    "title": "인물의 형태와 비율 관찰 — 좋아하는 캐릭터 드로잉",
+    "imgId": 2,
+    "special": false,
+    "body": "어머님 안녕하세요. 😊 라희는 오늘 인물의 형태와 비율을 관찰하며, 자신이 좋아하는 캐릭터도 좀 더 자세히 살펴보고 입체감을 표현하는 연습을 진행했습니다. 🎨 처음에는 형태를 잡아가는 과정이 조금 어려울 수 있었지만, 하나씩 조근조근 관찰해 보도록 안내하니 집중력 있게 특징을 찾아내며 정말 잘 그려냈습니다. 😊 단순히 따라 그리는 것이 아니라 눈에 보이는 형태와 구조를 이해하며 표현하는 좋은 연습이 되었습니다. 다음 시간에는 오늘 그린 캐릭터를 깔끔하게 잘라 캔버스 위에 배치하며, 마치 인형놀이를 하듯 재미있게 구성해 볼 예정입니다. 평면 드로잉이 입체적인 캔버스 부조로 이어지는 인형 디자인 작업이라 라희도 즐겁게 참여할 것 같습니다. ✨ 관찰력과 표현력, 채색, 조형 감각을 함께 키우며 라희만의 개성이 담긴 작품으로 완성해 보겠습니다. 😊🎨"
+  },
+  {
+    "date": "2026.09.21 (월)",
+    "title": "인형옷 디자인 · 개구리 지점토 · 부채 조형 — 세 가지 작업",
+    "imgId": null,
+    "special": false,
+    "body": "어머님 조심 들어가세요^^ 라희는 인형옷 디자인, 개구리 지점토 조형, 부채 조형까지 세 가지 작업을 함께 진행하고 있습니다. 🎨 하고 싶은 소재가 많아 하나를 진행하면서도 새로운 아이디어가 계속 떠오르는 모습이에요. ^^ 평면으로 그리는 것뿐 아니라 옷을 디자인하고, 지점토로 형태를 만들고, 부채라는 새로운 바탕에도 표현하면서 자연스럽게 다양한 재료와 표현 방법을 경험하고 있습니다. 라희처럼 관심이 여러 방향으로 확장되는 시기에는 한 가지 작업만 고집하기보다, 떠오르는 아이디어를 충분히 시도해보면서 ‘나는 어떤 것을 좋아하고, 어떤 표현을 할 때 재미있는지’ 찾아가는 과정도 중요하다고 생각해요. 다만 시작한 작품들이 하나씩 완성되는 경험도 함께 쌓을 수 있도록 제가 순서를 잡아가며 지도하겠습니다. 라희의 풍부한 호기심은 살리면서 아이디어 → 표현 → 완성까지 연결하는 힘도 차근차근 길러볼게요. 😊♡"
+  },
+  {
+    "date": "2026.09.28 (월)",
+    "title": "《인형옷》 캔버스 부조 완성 · 유니콘 캔버스 부조 시작",
+    "imgId": 2,
+    "special": true,
+    "body": "어머님 조심 들어가세요 😊 라희는 진행하던 인형옷 캔버스 디자인과 부채 작품, 개구리 지점토 조형까지 모두 완성했습니다. 🎨 하나의 재료에 머무르지 않고 캔버스, 부채, 지점토 등 다양한 바탕과 재료를 경험하며 여러 가지 표현 방법을 익혀보았어요. 특히 인형옷 디자인에서는 평면적인 그림에 입체적인 요소를 더해보았고, 개구리 지점토 작업에서는 손으로 직접 형태를 만들면서 평면과는 또 다른 조형의 재미를 경험했습니다. 세 작품을 잘 마무리한 뒤에는 새롭게 유니콘을 주제로 한 캔버스 부조 작업에 들어갔습니다. 🦄 부조는 평면의 캔버스 위에 재료를 덧붙여 형태가 볼록하게 올라오도록 만드는 표현으로, 그림과 조형의 특징을 함께 경험할 수 있는 작업입니다. 하고 싶은 소재가 많은 라희의 호기심은 충분히 살리면서도, 시작한 작품을 하나씩 완성하는 경험도 함께 쌓아가고 있어요. 새로운 유니콘 작품도 라희만의 상상력이 잘 드러날 수 있도록 재미있게 발전시켜보겠습니다. 😊♡"
+  },
+  {
+    "date": "2026.10.13 (화)",
+    "title": "《유니콘》 캔버스 부조 완성",
+    "imgId": 3,
+    "special": true,
+    "body": "어머님 안녕하세요. 😊 라희와 라임이는 자신이 만들고 싶은 것을 머릿속으로 상상하고, 그 생각을 실제 작품으로 표현하는 능력이 참 뛰어나네요. 🎨 라희는 오늘 상상 속 유니콘을 캔버스 부조 작품으로 완성했습니다. 🦄 평면의 캔버스 위에 재료를 덧붙여 형태가 볼록하게 올라오도록 표현하면서 그림과 입체 조형을 함께 경험했어요. 라임이는 선생님의 핸드폰을 관찰해 그림으로 그린 뒤, 직접 조형 작품으로도 만들어냈습니다. 📱 사물의 형태와 특징을 살펴보고 평면의 그림을 입체적인 형태로 발전시켜본 것이죠. 두 친구 모두 단순히 보고 따라 그리는 것에서 나아가 자신이 만들고 싶은 것을 구상하고, 실제 형태로 구현하는 힘이 돋보입니다. 이러한 활동은 머릿속 생각을 구체적인 이미지로 바꾸는 시각화 능력과 공간지각력, 창의적인 문제해결력을 기르는 데 도움이 됩니다. 무엇보다 자신이 상상한 것이 실제 작품으로 만들어지는 경험은 큰 즐거움과 성취감을 줍니다. 😊 라희와 라임이의 자유로운 상상력과 표현력을 충분히 살리면서 앞으로도 다양한 재료와 조형 활동으로 확장해보겠습니다. ♡"
+  },
+  {
+    "date": "2026.10.19 (월)",
+    "title": "《네일아트》 — ‘손으로 할 수 있는 일’ 완성",
+    "imgId": 4,
+    "special": true,
+    "body": "어머님 안녕하세요. 😊 라희는 ‘손으로 할 수 있는 일’을 주제로 네일아트 창작 작품을 완성했습니다. 💅🎨 이번에는 손가락의 길이와 관절, 손의 형태를 관찰하며 드로잉하고, 다양한 네일아트 재료를 활용해 자신만의 디자인을 더해보았어요. 특히 조형 활동을 좋아하는 라희에게는 평면에 그림을 그리는 것에서 나아가 반짝이는 장식과 입체적인 재료를 직접 붙여보는 재미를 더해주었습니다. ✨ 이처럼 평면 위에 재료를 덧붙여 입체감을 표현하는 방법을 ‘부조’라고 합니다. 재료의 크기와 위치, 색의 조화를 생각하며 꾸미는 과정에서 조형 감각도 함께 키울 수 있어요. 이번 작업에서 라희의 성장 포인트는 관찰한 손의 형태에 자신만의 상상력과 조형 감각을 더해 새로운 작품으로 발전시킨 점입니다. 라희는 직접 만들고 꾸미는 과정에서 자신의 생각을 표현하는 즐거움을 느끼는 모습이 참 좋습니다. 앞으로도 라희가 좋아하는 조형 활동을 기초 드로잉과 자연스럽게 연결해 표현의 폭을 넓혀가겠습니다. 😊♡"
+  },
+  {
+    "date": "2026.10.26 (월)",
+    "title": "《백호랑이》 솜 부조 — 보강 수업",
+    "imgId": 5,
+    "special": true,
+    "body": "어머님 안녕하세요. 😊 라희는 오늘 백호랑이의 부드러운 털을 솜으로 표현하는 재미있는 미술 활동을 진행했습니다. 🐯🎨 솜을 보더니 병원에서 주사를 맞을 때 사용하는 재료라고 이야기하며 잘 알고 있더라고요. ^^ 이번 작품은 평면 그림에 솜을 붙여 복슬복슬한 털을 입체적으로 표현하는 부조 작업입니다. 부드러운 솜을 손으로 만지고 붙이는 촉각 활동은 정서적인 안정과 감각 발달에도 도움을 줄 수 있어요. 특히 라희가 좋아하는 조형 활동과 그림 그리기가 자연스럽게 어우러져 더욱 즐겁게 참여할 수 있는 작업이었습니다. 솜을 조금씩 떼어 붙이며 손끝의 힘을 조절하고, 털의 방향과 질감을 생각하면서 섬세한 표현도 연습했어요. 앞으로도 라희가 좋아하는 조형과 회화를 함께 경험하며 상상력과 표현력을 키워갈 수 있도록 지도하겠습니다. 😊♡"
+  },
+  {
+    "date": "2026.11.02 (월)",
+    "title": "《캐리커처 자화상》 채색 시작",
+    "imgId": 6,
+    "special": false,
+    "body": "어머님 안녕하세요. 😊 라희는 캐리커처 자화상 작품의 채색을 진행하고 있습니다. 🎨 이번 시간에는 캐리커처의 의미에 대해서도 함께 이야기 나누어보았어요. 캐리커처는 인물의 특징을 관찰하고 눈, 코, 입이나 표정 등을 재미있게 강조하여 표현하는 미술 기법입니다. 단순히 얼굴을 똑같이 그리는 것이 아니라, 자신만의 특징을 발견하고 개성 있게 표현하는 것이 중요하다는 점도 배워보았습니다. 채색 과정에서는 피부색과 머리카락, 의상의 색을 조화롭게 표현하며 캐릭터의 개성을 살리고 있어요. 라희가 자신의 모습을 새로운 시선으로 관찰하고, 즐겁게 표현하는 시간이 되도록 지도하겠습니다. 😊♡ 다음 시간에는 라희의 눈높이에 맞춰 작은 부분까지 꼼꼼하게 채색하고 다듬으며, 하나의 작품을 끝까지 완성해나가는 과정을 경험해보려고 합니다.^^"
+  },
+  {
+    "date": "2026.11.09 (월)",
+    "title": "《캐리커처 자화상》 완성 · ‘요정들이 사는 가을 자작나무 숲’ 시작",
+    "imgId": 6,
+    "special": true,
+    "body": "어머님 안녕하세요. 😊 라희는 오늘 캐리커처 자화상을 멋지게 완성하고, 새로운 작품 ‘요정들이 사는 가을 자작나무 숲’을 시작했습니다. 🍁🧚‍♀️🎨 캐리커처 자화상에서는 자신의 얼굴을 관찰하며 눈, 코, 입의 특징을 살펴보고, 개성 있게 표현하는 즐거움을 경험했어요. 이어서 시작한 가을 자작나무 숲은 자연 관찰과 상상력을 결합한 창작 활동입니다. 자작나무 특유의 하얀 줄기와 검은 무늬, 가을 숲의 노랑·주황·붉은색을 살펴보며 나무의 형태와 계절의 색채를 배워봅니다. 여기에 작은 요정들이 살고 있다는 상상 속 이야기를 더해 라희만의 신비롭고 따뜻한 숲을 만들어갈 예정이에요. 😊 ‘요정들은 어디에 살까?’, ‘숲에서는 어떤 재미있는 일이 일어날까?’ 등을 생각하며 그림 속에 이야기를 담아보려고 합니다."
+  },
+  {
+    "date": "2026.11.16 (월)",
+    "title": "‘가을 자작나무’ 질감 표현 — 《요정들이 사는 가을 자작나무 숲》",
+    "imgId": 7,
+    "special": true,
+    "body": "어머님 안녕하세요. 😊 라희는 오늘 ‘가을 자작나무’ 작품을 진행하며 나무의 거친 질감과 가을 풍경을 표현하고 있습니다. 🍂🎨 이번 작품에서는 자작나무 특유의 껍질과 거친 표면을 살펴보고, 다양한 미술 재료와 표현 기법을 경험하고 있어요. 특히 붓으로 매끄럽게 색칠하는 방법뿐 아니라, 재료의 특성을 활용해 울퉁불퉁한 질감과 자연스러운 나무의 모습을 표현하는 방법도 배워봅니다. 미술에서는 이렇게 표면의 느낌을 시각적·촉각적으로 표현하는 것을 ‘질감 표현’이라고 합니다. 라희가 다양한 재료를 직접 탐색하면서 같은 나무라도 표현 방법에 따라 전혀 다른 느낌이 만들어진다는 것을 경험하는 시간이 되었어요. 앞으로도 소묘와 채색뿐 아니라 여러 재료와 기법을 폭넓게 경험하며 자신에게 맞는 표현 방법을 발견할 수 있도록 지도하겠습니다. 라희만의 감성이 담긴 가을 자작나무가 기대됩니다. 😊♡"
+  },
+  {
+    "date": "2026.11.23 (월)",
+    "title": "빨간 캔버스 위 하얀 클레이 크리스마스트리 부조",
+    "imgId": 8,
+    "special": false,
+    "body": "어머님 안녕하세요. 😊 오늘은 빨간 캔버스를 가득 칠한 뒤 그 위에 하얀 크리스마스트리를 입체로 세운 작품을 만들었어요. 🎄 하얀 클레이를 손으로 떼어 붙이며 아래로 넓게 퍼지는 나뭇가지의 결을 살리고, 꼭대기 별과 리본, 작은 구슬 장식을 하나씩 빚어 붙였습니다. 나무 아래에는 작은 별 모양 장식도 더해 겨울 숲 같은 분위기가 났어요. 손끝의 힘을 조절해 두께와 높낮이를 다르게 만드는 부조 표현과, 빨강과 흰색의 강한 대비로 주제를 또렷하게 살리는 색의 활용을 배웠어요. 물을 뿌려 붙이고 가루를 털어 내며 재료가 마르는 성질을 살피는 과정도 경험했습니다. 장식의 크기와 위치를 스스로 정하며 화면을 채워 가는 계획성과, 손으로 직접 빚어 형태를 만들어 내는 즐거움을 함께 느꼈습니다. 겨울 분위기가 가득한 작품이에요. 😊♡"
+  },
+  {
+    "date": "2026.11.30 (월)",
+    "title": "《크리스마스트리》 캔버스 부조 완성",
+    "imgId": 8,
+    "special": true,
+    "body": "어머님 안녕하세요. 😊 오늘은 빨간 캔버스 위에 초록 크리스마스트리를 세우는 작업을 했습니다. 🎄 가지마다 흰색을 두툼하게 얹어 눈을 표현하고, 그 위에 노랑·분홍·보라·초록으로 반짝이는 장식을 하나씩 찍어 나갔어요. 트리 꼭대기에는 금빛 별을, 아래에는 분홍 리본과 선물 상자를 더하고, 빨간 배경 곳곳에 흰 눈꽃 모양을 찍어 겨울 하늘을 채웠습니다. 배경의 강한 빨강과 트리의 초록을 맞세워 색이 서로를 살리는 대비를 익혔고, 두툼하게 얹은 흰색이 평면 위에서 볼록한 질감으로 살아나게 하는 표현도 배웠습니다. 장식을 어디에 몇 개 놓을지 스스로 정하며 화면 전체를 채워 가는 계획성과, 겨울 풍경을 자기만의 색으로 꾸미는 즐거움이 가득한 시간이었습니다. 😊♡"
+  },
+  {
+    "date": "2026.12.07 (월)",
+    "title": "실제 스니커즈 관찰 드로잉 · 크리스마스트리 부조와 겨울 풍경",
+    "imgId": 9,
+    "special": false,
+    "body": "어머님 안녕하세요. 😊 라희는 오늘 실제 스니커즈를 눈앞에 두고 관찰 드로잉으로 신발의 형태와 비례를 잡은 뒤, 여러 디자인 사진을 참고해 보랏빛 몸통과 무지개색 밑창, 꽃과 동그란 무늬를 마커로 채색하고 분홍·하늘색 신발끈까지 직접 끼워 자기만의 스니커즈를 세웠습니다. 🎨👟 이어 흰 클레이를 떼어 붙여 캔버스에 크리스마스트리를 부조로 빚고, 알록달록한 구슬을 박아 장식한 뒤 주변에 빨간 마커로 산타와 눈사람, 양말, 집을 그려 겨울 풍경을 채웠어요. 🎄 사물을 관찰해 윤곽선과 비례를 잡는 드로잉, 색의 대비와 강약을 살리는 채색, 두께를 조절하는 부조 표현까지 고루 경험하며 표현력과 조형 감각을 키웠습니다. 끝까지 집중해 낸 라희, 많이 칭찬해 주세요. 😊♡"
+  },
+  {
+    "date": "2026.12.14 (월)",
+    "title": "《입체 스니커즈》 완성 · 《꽃과 병아리》 수채화",
+    "imgId": 9,
+    "special": true,
+    "body": "어머님 안녕하세요. 😊 라희는 오늘 입체 스니커즈를 하늘색·형광 분홍색으로 나눈 캔버스에 올려 아크릴 물감으로 배경을 채색하고, 분홍 꽃·캐릭터·나비 수채화도 함께 그려 과감하면서도 거침없는 라희만의 스타일로 표현했습니다. 🎨 운동화 주변 왼쪽의 진한 파랑 그림자와 번개 모양 선, 오른쪽의 빨간 점·테두리까지 따뜻하고 차가운 대조적인 색상을 대비해 눈에 띄고 시선을 모으는 멋진 작품을 만들었어요. 자기만의 색감과 구도를 망설임 없이 밀고 나가며, 작은 디테일까지 끝까지 놓치지 않는 집중력과 표현의 즐거움을 키웠습니다. 😊♡"
+  },
+  {
+    "date": "2026.12.21 (월)",
+    "title": "《겨울 스케이트장 풍경》 수채화 완성",
+    "imgId": 11,
+    "special": true,
+    "body": "어머님 안녕하세요. 😊 라희는 오늘 겨울 스케이트장 풍경을 연필로 드로잉한 뒤 마커와 수채화 물감으로 채색했습니다. ⛄🎄 산타 모자를 쓴 큰 눈사람 곁에서 스케이트를 타는 친구들과 트리, 파란 밤하늘이 화면 가득 어우러졌어요. 겨울 풍경 속에서 인물의 동세와 동작을 표현하는 법을 익히고, 밝은 눈밭과 짙은 밤하늘의 색채 대비로 원근감과 구도를 살렸습니다. 겨울 속 사람들의 활기를 담아낸 피터 브뤼헐의 풍경화처럼, 라희의 그림에도 생동감이 가득해요. 아빠와 함께 눈사람을 만들었던 소중한 추억까지 꺼내어 한참이나 이야기를 나누며 즐겁게 작업했습니다. 따뜻한 기억과 상상을 자유롭게 표현하는 힘은 삶을 풍요롭게 가꾸는 밑거름이 됩니다. 😊♡"
+  }
+];
+
+const STICKERS = [
+  {
+    "id": "st_hamster",
+    "emoji": "🐹",
+    "label": "햄스터와 코끼리"
+  },
+  {
+    "id": "st_doll",
+    "emoji": "👗",
+    "label": "인형옷 캔버스 부조"
+  },
+  {
+    "id": "st_unicorn",
+    "emoji": "🦄",
+    "label": "유니콘 캔버스 부조"
+  },
+  {
+    "id": "st_nail",
+    "emoji": "💅",
+    "label": "네일아트"
+  },
+  {
+    "id": "st_tiger",
+    "emoji": "🐯",
+    "label": "백호랑이 솜 부조"
+  },
+  {
+    "id": "st_caricature",
+    "emoji": "🪞",
+    "label": "캐리커처 자화상"
+  },
+  {
+    "id": "st_birch",
+    "emoji": "🍁",
+    "label": "요정들이 사는 가을 자작나무 숲"
+  },
+  {
+    "id": "st_tree",
+    "emoji": "🎄",
+    "label": "크리스마스트리 부조"
+  },
+  {
+    "id": "st_shoes",
+    "emoji": "👟",
+    "label": "입체 스니커즈"
+  },
+  {
+    "id": "st_chick",
+    "emoji": "🐤",
+    "label": "꽃과 병아리"
+  },
+  {
+    "id": "st_skate",
+    "emoji": "⛄",
+    "label": "겨울 스케이트장 풍경"
+  }
+];
+
+const SCHEDULES = {
+  "autumn": {
+    "src": "assets/kimrahee/schedule-autumn-checked.png?v=20261227a",
+    "label": "가을 (9~11월)",
+    "name": "2026 foxart Autumn",
+    "caption": "2026년 9~11월 공식 학원 일정표",
+    "title": "《가을 학원 일정표》 2026 foxart Autumn (9~11월) — 출석일 표시",
+    "desc": "2026년 9~11월 공식 학원 일정표예요. 동그라미 표시는 라희 출석일(9~12월 15회)이에요."
+  },
+  "winter": {
+    "src": "assets/kimrahee/schedule-winter-checked.png?v=20261227a",
+    "label": "겨울 (12~2월)",
+    "name": "2026-2027 foxart Winter",
+    "caption": "2026년 12월~2027년 2월 공식 학원 일정표",
+    "title": "《겨울 학원 일정표》 2026-2027 foxart Winter (12~2월) — 출석일 표시",
+    "desc": "2026년 12월~2027년 2월 공식 학원 일정표예요. 동그라미 표시는 라희 출석일(9~12월 15회)이에요."
+  }
+};
+
+const STUDENT_NAME = "김라희";
+const STICKER_KEY = "kimrahee_report_stickers_v1";
+const DEFAULT_SCHED = "autumn";
+const SHARE_URL = "https://aejjchb1.github.io/foxart-ai/reports/kimrahee-7ed16f76a970.html";
+const SHARE_TITLE = "[귀큰여우창작소] 김라희(7세) 분기 성장 리포트";
+const SHARE_TEXT = "라희의 2026년 9~12월 수업 기록과 작품을 담은 성장 리포트예요.";
+
+// Tabs
+document.querySelectorAll(".tab-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+    document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+    btn.classList.add("active");
+    document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+});
+
+// Modal
+const modal = document.getElementById("modalBackdrop");
+const modalImg = document.getElementById("modalImg");
+const modalTitle = document.getElementById("modalTitle");
+const modalDesc = document.getElementById("modalDesc");
+let modalArt = null;
+function openPhoto(src, title, desc, art) {
+  modalImg.src = src;
+  modalTitle.textContent = title;
+  modalDesc.textContent = desc;
+  modalArt = art || { title: title, src: src };
+  modal.classList.add("open");
+}
+function openArt(id) {
+  const art = ARTWORKS.find(a => a.id === id);
+  if (!art) return;
+  openPhoto(art.src, art.date + " · " + art.title, art.desc, art);
+}
+document.getElementById("modalClose").addEventListener("click", () => modal.classList.remove("open"));
+modal.addEventListener("click", e => { if (e.target === modal) modal.classList.remove("open"); });
+
+// 학원 일정표 (가을 9~11월 · 겨울 12~2월): 칩으로 전환, 이미지 누르면 크게 보기 모달(사진 저장 포함)
+let currentSched = DEFAULT_SCHED;
+const schedImg = document.getElementById("schedImg");
+const schedView = document.getElementById("schedView");
+const schedCap = document.getElementById("schedCap");
+const schedChips = document.querySelectorAll(".sched-chip");
+function setSchedule(key) {
+  const s = SCHEDULES[key];
+  if (!s || !schedImg) return;
+  currentSched = key;
+  schedImg.src = s.src;
+  schedImg.alt = s.title + " 크게 보기";
+  if (schedCap) schedCap.textContent = s.label + " · " + s.name + " — 누르면 크게 보고 저장할 수 있어요.";
+  schedChips.forEach(c => {
+    const on = c.dataset.sched === key;
+    c.classList.toggle("active", on);
+    c.setAttribute("aria-selected", on ? "true" : "false");
+  });
+}
+schedChips.forEach(c => c.addEventListener("click", () => setSchedule(c.dataset.sched)));
+if (schedView) schedView.addEventListener("click", () => {
+  const s = SCHEDULES[currentSched];
+  if (!s) return;
+  openPhoto(s.src, s.title, s.desc, s);
+});
+setSchedule(DEFAULT_SCHED);
+
+// 사진 저장: 모달에 크게 띄운 원본 이미지를 '이름_작품명.jpg'로 내려받는다.
+const DOWNLOAD_HINT = "사진을 길게 눌러 '이미지 저장'을 선택해 주세요.";
+function photoFileName(art) {
+  const m = /《([^》]+)》/.exec(art.title || "");
+  const name = (m ? m[1] : (art.title || "작품"))
+    .replace(/[\\/:*?"<>|]+/g, " ").replace(/\s+/g, " ").trim() || "작품";
+  const ext = /\.png(\?|$)/i.test(art.src || "") ? ".png" : ".jpg";
+  return STUDENT_NAME + "_" + name + ext;
+}
+function isInAppBrowser() {
+  return /KAKAOTALK|NAVER\(in-app|Instagram|FBAN|FBAV|Line\//i.test(navigator.userAgent || "");
+}
+function triggerAnchorDownload(href, name) {
+  const a = document.createElement("a");
+  a.href = href;
+  a.download = name;
+  a.rel = "noopener";
+  a.style.display = "none";
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+}
+async function saveCurrentPhoto() {
+  if (!modalArt) return;
+  const fileName = photoFileName(modalArt);
+  if (isInAppBrowser()) {
+    showShareToast(DOWNLOAD_HINT, 3500);
+    return;
+  }
+  const src = new URL(modalArt.src, window.location.href).href;
+  const saveBtn = document.getElementById("modalSave");
+  saveBtn.disabled = true;
+  try {
+    let ok = false;
+    try {
+      const res = await fetch(src, { cache: "force-cache" });
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      const blob = await res.blob();
+      const blobUrl = URL.createObjectURL(blob);
+      triggerAnchorDownload(blobUrl, fileName);
+      setTimeout(() => URL.revokeObjectURL(blobUrl), 5000);
+      ok = true;
+    } catch (e) {
+      triggerAnchorDownload(src, fileName); // fetch가 막혔을 때는 원본 주소로 직접 시도
+      ok = true;
+    }
+    showShareToast(ok ? "사진을 저장했어요!" : DOWNLOAD_HINT, 3200);
+  } catch (e2) {
+    showShareToast(DOWNLOAD_HINT, 3500);
+  } finally {
+    saveBtn.disabled = false;
+  }
+}
+const modalSaveBtn = document.getElementById("modalSave");
+if (modalSaveBtn) modalSaveBtn.addEventListener("click", saveCurrentPhoto);
+
+// Render Gallery
+const gGrid = document.getElementById("galleryGrid");
+function artTile(art) {
+  const btn = document.createElement("button");
+  btn.className = "art-tile";
+  const thumbCls = art.thumbFit === "contain" ? "art-thumb contain" : "art-thumb";
+  btn.innerHTML = `<img class="${thumbCls}" src="${art.src}" alt="${art.title}" loading="lazy">
+    <div class="art-cap">
+      <div class="art-date">${art.date}</div>
+      <div class="art-name">${art.title}</div>
+    </div>`;
+  btn.addEventListener("click", () => openArt(art.id));
+  return btn;
+}
+ARTWORKS.forEach(a => gGrid.appendChild(artTile(a)));
+
+// Render Briefings (날짜순)
+const bList = document.getElementById("briefingList");
+function briefingCard(b, idx) {
+  const card = document.createElement("div");
+  card.className = "briefing-item";
+  const art = b.imgId ? ARTWORKS.find(a => a.id === b.imgId) : null;
+  const imgHtml = art
+    ? `<img class="briefing-mini-img" src="${art.src}" alt="${art.title}" data-art="${art.id}">`
+    : "";
+  card.innerHTML = `<div class="briefing-top">
+    ${imgHtml}
+    <div class="briefing-head">
+      <span class="briefing-date ${b.special ? 'special' : ''}">${b.date}</span>
+      <p class="briefing-title">${b.title}</p>
+      <p class="briefing-body collapsed" id="bbody-${idx}">${b.body}</p>
+      <button class="toggle-btn" data-target="bbody-${idx}">전체 읽기</button>
+    </div>
+  </div>`;
+  const miniImg = card.querySelector(".briefing-mini-img");
+  if (miniImg) miniImg.addEventListener("click", () => openArt(art.id));
+  const tBtn = card.querySelector(".toggle-btn");
+  tBtn.addEventListener("click", () => {
+    const p = card.querySelector(".briefing-body");
+    const isCollapsed = p.classList.toggle("collapsed");
+    tBtn.textContent = isCollapsed ? "전체 읽기" : "접기";
+  });
+  return card;
+}
+BRIEFINGS.forEach((b, idx) => bList.appendChild(briefingCard(b, idx)));
+
+// Render Stickers (persisted locally)
+let savedStickers = {"st_hamster": true, "st_doll": true, "st_unicorn": true, "st_nail": true, "st_tiger": true, "st_caricature": true, "st_birch": true, "st_tree": true, "st_shoes": true, "st_chick": true, "st_skate": true};
+try {
+  const raw = localStorage.getItem(STICKER_KEY);
+  if (raw) savedStickers = JSON.parse(raw);
+} catch (e) {}
+const sGrid = document.getElementById("stickerGrid");
+STICKERS.forEach(st => {
+  const btn = document.createElement("button");
+  btn.className = "sticker-btn" + (savedStickers[st.id] ? " earned" : "");
+  btn.innerHTML = `<span class="sticker-emoji">${st.emoji}</span><span class="sticker-label">${st.label}</span>`;
+  btn.addEventListener("click", () => {
+    savedStickers[st.id] = !savedStickers[st.id];
+    btn.classList.toggle("earned", savedStickers[st.id]);
+    try { localStorage.setItem(STICKER_KEY, JSON.stringify(savedStickers)); } catch (e) {}
+  });
+  sGrid.appendChild(btn);
+});
+
+// Profile history entry → open 성취·상장 tab at history card
+const historyEntry = document.getElementById("historyEntry");
+if (historyEntry) {
+  historyEntry.addEventListener("click", () => {
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+    document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+    const awardBtn = document.querySelector('.tab-btn[data-tab="awards"]');
+    if (awardBtn) awardBtn.classList.add("active");
+    document.getElementById("tab-awards").classList.add("active");
+    const hc = document.getElementById("historyCard");
+    if (hc) hc.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+}
+
+// 출품작 thumbnail in history → lightbox
+const certBtn = document.getElementById("certBtn");
+if (certBtn) {
+  certBtn.addEventListener("click", () => {
+    const art = ARTWORKS.find(a => a.id === (certBtn.dataset.artid ? Number(certBtn.dataset.artid) : 0));
+    const img = certBtn.querySelector("img");
+    if (art) openArt(art.id);
+    else if (img) openPhoto(img.src, img.alt, "");
+  });
+}
+
+// Share (카톡으로 보내기 / 링크 복사)
+const shareToast = document.getElementById("shareToast");
+let shareToastTimer = null;
+function showShareToast(msg, ms) {
+  shareToast.textContent = msg;
+  shareToast.classList.add("show");
+  clearTimeout(shareToastTimer);
+  shareToastTimer = setTimeout(() => shareToast.classList.remove("show"), ms || 2500);
+}
+function fallbackCopy(text) {
+  const ta = document.createElement("textarea");
+  ta.value = text;
+  ta.setAttribute("readonly", "");
+  ta.style.position = "fixed";
+  ta.style.top = "-1000px";
+  ta.style.opacity = "0";
+  document.body.appendChild(ta);
+  ta.select();
+  ta.setSelectionRange(0, text.length);
+  let ok = false;
+  try { ok = document.execCommand("copy"); } catch (e) {}
+  document.body.removeChild(ta);
+  return ok;
+}
+function copyShareLink() {
+  const done = ok => showShareToast(ok ? "링크가 복사됐어요! 카카오톡에 붙여 넣어 주세요." : "링크를 복사하지 못했어요. 주소창의 링크를 복사해 주세요.");
+  if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext) {
+    navigator.clipboard.writeText(SHARE_URL).then(() => done(true), () => done(fallbackCopy(SHARE_URL)));
+  } else {
+    done(fallbackCopy(SHARE_URL));
+  }
+}
+const shareKakaoBtn = document.getElementById("shareKakao");
+const shareCopyBtn = document.getElementById("shareCopy");
+if (shareCopyBtn) shareCopyBtn.addEventListener("click", copyShareLink);
+if (shareKakaoBtn) {
+  shareKakaoBtn.addEventListener("click", () => {
+    if (navigator.share) {
+      navigator.share({ title: SHARE_TITLE, text: SHARE_TEXT, url: SHARE_URL }).catch(err => {
+        if (err && err.name === "AbortError") return;
+        copyShareLink();
+      });
+      return;
+    }
+    copyShareLink();
+  });
+}
+</script>
+</body>
+</html>
