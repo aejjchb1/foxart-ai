@@ -446,13 +446,21 @@
   .sched-img { display: block; width: 100%; height: auto; }
   .sched-cap { margin: 8px 0 0; font-size: 12px; color: var(--ink-muted); text-align: center; line-height: 1.45; }
   .sched-legend {
-    display: flex; align-items: center; justify-content: center; gap: 5px;
-    margin: 6px 0 0; font-size: 12px; font-weight: 700; color: #C2401F; letter-spacing: -0.01em;
+    display: flex; flex-direction: column; align-items: center; gap: 4px;
+    margin: 6px 0 0; font-size: 12px; font-weight: 700; letter-spacing: -0.01em;
   }
+  .sched-legend-row {
+    display: flex; align-items: center; justify-content: center; gap: 5px;
+    margin: 0; text-align: center; line-height: 1.4; word-break: keep-all;
+  }
+  .sched-legend-row.orange { color: #C2401F; }
+  .sched-legend-row.blue { color: #1D4ED8; }
   .sched-legend-ring {
     display: inline-block; width: 11px; height: 11px; border-radius: 50%;
-    border: 2.5px solid #FF5A36; box-sizing: border-box; flex: none;
+    box-sizing: border-box; flex: none;
   }
+  .sched-legend-ring.orange { border: 2.5px solid #FF5A36; }
+  .sched-legend-ring.blue { border: 2.5px solid #2563EB; }
 
   /* Full history timeline */
   #historyCard { scroll-margin-top: 118px; }
@@ -689,21 +697,21 @@
       <div class="profile-info">
         <div class="profile-name-row">
           <h2 class="profile-name">박채은</h2>
-          <span class="profile-badge">9세 · 9~12월 리포트</span>
+          <span class="profile-badge">9세 · 10~12월 리포트</span>
         </div>
-        <div class="profile-meta">귀큰여우창작소 위례 · 수요일 14:00~15:30<br>기간: 2026.09.01 ~ 2026.12.31</div>
+        <div class="profile-meta">귀큰여우창작소 위례 · 수요일 14:00~15:30<br>기간: 2026.10.01 ~ 2026.12.31</div>
         <div class="stat-row">
           <div class="stat-chip attend">
-            <div class="stat-val">17회 출석</div>
-            <div class="stat-lbl">9~12월 수업</div>
+            <div class="stat-val">12회 출석</div>
+            <div class="stat-lbl">10~12월 수업</div>
           </div>
           <div class="stat-chip">
-            <div class="stat-val">8점</div>
-            <div class="stat-lbl">9~12월 작품</div>
+            <div class="stat-val">6점</div>
+            <div class="stat-lbl">10~12월 작품</div>
           </div>
           <div class="stat-chip">
-            <div class="stat-val">4개월</div>
-            <div class="stat-lbl">9~12월 과정</div>
+            <div class="stat-val">3개월</div>
+            <div class="stat-lbl">10~12월 과정</div>
           </div>
         </div>
       </div>
@@ -724,16 +732,16 @@
     <!-- TAB 1: 수업 흐름 -->
     <section class="tab-panel active" id="tab-overview">
       <div class="card">
-        <h3 class="card-title">🎨 이번 기간 대표 작품 <span class="archive-tag">2026.09.01 ~ 2026.12.31</span></h3>
-        <p class="card-sub">이번 기간에 만든 작품 8점이에요. 사진을 누르면 크게 보고 저장할 수 있어요. (공식 제목이 없는 작품은 소재 이름으로 표기했어요.)</p>
+        <h3 class="card-title">🎨 이번 기간 대표 작품 <span class="archive-tag">2026.10.01 ~ 2026.12.31</span></h3>
+        <p class="card-sub">이번 기간에 만든 작품 6점이에요. 사진을 누르면 크게 보고 저장할 수 있어요. (공식 제목이 없는 작품은 소재 이름으로 표기했어요.)</p>
         <div class="gallery-grid" id="galleryGrid"></div>
       </div>
 
       <div class="card">
         <h3 class="card-title">💬 이번 기간, 가장 빛났던 순간</h3>
         <div class="highlight-box" style="margin-bottom: 10px;">
-          <p class="quote-text">“여기까지가 내 작품이에요!” — 인형 옷 대형 캔버스 부조</p>
-          <p class="quote-note">9/7~9/16 직접 디자인한 인형 옷을 입체적으로 만들고, 자석으로 붙였다 떼었다 할 수 있게 구성한 대형 캔버스 부조를 스스로 완성했어요.</p>
+          <p class="quote-text">“너무 잘 그렸다” — 《자화상 캐리커처》</p>
+          <p class="quote-note">9/30에 스케치를 시작해 10/14에 완성했어요. 자신의 얼굴 특징을 찾아 개성 있게 표현하고, 완성된 모습을 보고 스스로 아주 만족스러워했어요.</p>
         </div>
         <div class="highlight-box" style="margin-bottom: 10px;">
           <p class="quote-text">“어려운 부분은 스스로 만족할 때까지 세 번 연습” — 《한 계단 두 계단》</p>
@@ -748,36 +756,6 @@
       <div class="card">
         <h3 class="card-title">🧭 이번 기간 작품 흐름 한눈에</h3>
         <div class="timeline">
-          <div class="tl-item">
-            <div class="tl-dot"></div>
-            <div class="tl-date">2026.09.02 (수)</div>
-            <div class="tl-text">1점 소실점 거리와 건물 — 스케치 후 채색 시작 (출석)</div>
-          </div>
-          <div class="tl-item">
-            <div class="tl-dot"></div>
-            <div class="tl-date">2026.09.07 (월)</div>
-            <div class="tl-text">색을 다루는 감각 — 인형 옷 캔버스 채색 (출석)</div>
-          </div>
-          <div class="tl-item">
-            <div class="tl-dot special"></div>
-            <div class="tl-date">2026.09.09 (수)</div>
-            <div class="tl-text">《1점 소실점 거리와 건물》 완성 (출석)</div>
-          </div>
-          <div class="tl-item">
-            <div class="tl-dot"></div>
-            <div class="tl-date">2026.09.14 (월)</div>
-            <div class="tl-text">인형 옷 대형 캔버스 거의 완성 (출석)</div>
-          </div>
-          <div class="tl-item">
-            <div class="tl-dot special"></div>
-            <div class="tl-date">2026.09.16 (수)</div>
-            <div class="tl-text">《인형 옷 대형 캔버스 부조》 완성 (출석)</div>
-          </div>
-          <div class="tl-item">
-            <div class="tl-dot"></div>
-            <div class="tl-date">2026.09.23 (수)</div>
-            <div class="tl-text">푸드트럭 1차 채색 (출석)</div>
-          </div>
           <div class="tl-item">
             <div class="tl-dot special"></div>
             <div class="tl-date">2026.09.30 (수)</div>
@@ -833,16 +811,21 @@
             <div class="tl-date">2026.12.23 (수)</div>
             <div class="tl-text">《칸쵸 팬 모임》 포스터 완성 (출석)</div>
           </div>
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-date">2026.12.28 (월)</div>
+            <div class="tl-text">보강 수업 (출석·보강)</div>
+          </div>
         </div>
-        <p class="card-sub" style="margin:10px 0 0;">12/27(일)~1/2(토)는 5주차 휴강(보강만), 센터 겨울방학은 12/30~1/1이에요. 다음 수업 일정은 ‘출석·일정’ 탭에 정리했어요.</p>
+        <p class="card-sub" style="margin:10px 0 0;">12월 28일(월) 보강 수업에 참여했어요. 12/27(일)~1/2(토)는 5주차 휴강(보강만), 센터 겨울방학은 12/30~1/1이에요. 다음 수업 일정은 ‘출석·일정’ 탭에 정리했어요.</p>
       </div>
     </section>
 
     <!-- TAB 2: 작품·브리핑 -->
     <section class="tab-panel" id="tab-works">
       <div class="card">
-        <h3 class="card-title">📝 선생님 수업 브리핑 전체 기록 <span class="archive-tag">누적 17회</span></h3>
-        <p class="card-sub">카카오 채널로 보내드린 브리핑과 수업 사진을 날짜순으로 모았어요. 2026년 9~12월, 총 17개 브리핑이에요.</p>
+        <h3 class="card-title">📝 선생님 수업 브리핑 전체 기록 <span class="archive-tag">누적 11회</span></h3>
+        <p class="card-sub">카카오 채널로 보내드린 브리핑과 수업 사진을 날짜순으로 모았어요. 2026년 10~12월, 총 11개 브리핑이에요.</p>
         <div id="briefingList" style="display:flex; flex-direction:column; gap:12px;"></div>
       </div>
     </section>
@@ -857,7 +840,7 @@
           <span class="sera-legend-item r"><b>R</b> Resilience <em>도전 · 끝까지 해내는 힘 · 과정의 태도</em></span>
           <span class="sera-legend-item a"><b>A</b> Achievement <em>기법 습득 · 작품 완성 · 수상·전시 성취</em></span>
         </div>
-        <p class="card-sub" style="margin:0 0 12px;">점수 대신 수업 기록과 브리핑(2026년 9~12월)을 바탕으로 배움을 SERA의 네 가지 성장 영역으로 정리했어요. 9월 2일~12월 23일 수업 기록이 이번 기간 기록이에요.</p>
+        <p class="card-sub" style="margin:0 0 12px;">점수 대신 수업 기록과 브리핑(2026년 10~12월)을 바탕으로 배움을 SERA의 네 가지 성장 영역으로 정리했어요. 9월 30일~12월 28일 12회 수업 기록이 이번 기간 기록이에요.</p>
         <div class="sera-list">
           <div class="sera-card s">
             <div class="sera-head">
@@ -878,7 +861,7 @@
             <div class="sera-head">
               <span class="sera-badge" aria-hidden="true">E</span>
               <span class="sera-label"><span class="sera-en">Empathy</span><span class="sera-ko">공감</span></span>
-              <span class="sera-date">9/7 · 10/14 · 10/21</span>
+              <span class="sera-date">10/14 · 10/21</span>
             </div>
             <p class="sera-title">나를 관찰하고, 손을 관찰하다 — 자화상과 네일아트</p>
             <p class="sera-desc">자신의 얼굴 특징을 찾아 개성 있게 표현하는 자화상 캐리커처에서 ‘나는 어떤 모습일까?’ 하고 자신을 들여다보았어요. ‘손으로 할 수 있는 일’에서는 손가락의 길이와 관절, 손의 형태를 관찰하고 네일아트를 작은 디자인 작업으로 풀어냈습니다. 모르는 것은 적극적으로 질문하며 새로운 분야를 자신의 창작으로 연결했어요.</p>
@@ -895,8 +878,8 @@
               <span class="sera-label"><span class="sera-en">Resilience</span><span class="sera-ko">회복탄력성</span></span>
               <span class="sera-date">11/18 · 12/9 · 12/16 · 12/23</span>
             </div>
-            <p class="sera-title">세 번을 연습하고, 끝까지 — 스스로 완성을 결정하다</p>
-            <p class="sera-desc">계단의 형태가 마음에 들 때까지 세 번이나 연습한 끝에 만족하는 계단을 완성했어요. 칸쵸 관찰 드로잉에서는 실물과 똑같이 그리고 싶은 마음에 힘들어하면서도 스스로 감정을 조절하며 차근차근 진행했습니다. 인형 옷 캔버스는 “여기까지가 내 작품이에요!” 하며 스스로 완성을 결정했어요.</p>
+            <p class="sera-title">세 번을 연습하고, 끝까지 — 스스로 계획하고 해내다</p>
+            <p class="sera-desc">계단의 형태가 마음에 들 때까지 세 번이나 연습한 끝에 만족하는 계단을 완성했어요. 칸쵸 관찰 드로잉에서는 실물과 똑같이 그리고 싶은 마음에 힘들어하면서도 스스로 감정을 조절하며 차근차근 진행했습니다. 점토 부조에서는 손끝으로 두께와 질감을 조절하며 끝까지 집중을 놓지 않았어요.</p>
             <div class="tag-row">
               <span class="tag">#끈기</span>
               <span class="tag">#도전</span>
@@ -908,10 +891,10 @@
             <div class="sera-head">
               <span class="sera-badge" aria-hidden="true">A</span>
               <span class="sera-label"><span class="sera-en">Achievement</span><span class="sera-ko">성취</span></span>
-              <span class="sera-date">9/9 · 9/16 · 9/30 · 10/14 · 11/11 · 12/9 · 12/16 · 12/23</span>
+              <span class="sera-date">9/30 · 10/14 · 11/11 · 12/9 · 12/16 · 12/23</span>
             </div>
-            <p class="sera-title">여덟 가지 작품 — 평면에서 부조, 포스터까지</p>
-            <p class="sera-desc">1점 소실점 거리와 건물, 인형 옷 대형 캔버스 부조, 하트 사탕 푸드트럭, 자화상 캐리커처, 네일아트, 한 계단 두 계단, 핑크 트리 캔버스 부조, 칸쵸 팬 모임 포스터까지 — 한 학기 동안 여덟 가지 작품을 완성했습니다.</p>
+            <p class="sera-title">여섯 가지 작품 — 평면에서 부조, 포스터까지</p>
+            <p class="sera-desc">하트 사탕 푸드트럭, 자화상 캐리커처, 네일아트, 한 계단 두 계단, 핑크 트리 캔버스 부조, 칸쵸 팬 모임 포스터까지 — 10~12월 동안 여섯 가지 작품을 완성했습니다.</p>
             <div class="tag-row">
               <span class="tag">#완성</span>
               <span class="tag">#부조</span>
@@ -936,7 +919,9 @@
           <img class="sched-img" id="schedImg" src="" alt="">
         </button>
         <p class="sched-cap" id="schedCap"></p>
-        <p class="sched-legend"><span class="sched-legend-ring" aria-hidden="true"></span>동그라미 = 출석일 (9~12월 17회)</p>
+        <div class="sched-legend">
+          <p class="sched-legend-row blue"><span class="sched-legend-ring blue" aria-hidden="true"></span>파란 동그라미 = 재등록(9/30~) 이후 출석일 (10~12월 12회)</p>
+        </div>
       </div>
 
       <div class="card">
@@ -944,11 +929,11 @@
         <div class="info-grid">
           <div class="info-box">
             <div class="info-lbl">리포트 기간</div>
-            <div class="info-val">2026.09.01 ~ 2026.12.31</div>
+            <div class="info-val">2026.10.01 ~ 2026.12.31</div>
           </div>
           <div class="info-box">
-            <div class="info-lbl">이번 기간 출석 (9/1~12/31)</div>
-            <div class="info-val">17회 출석(9월 7 · 10월 3 · 11월 4 · 12월 3)</div>
+            <div class="info-lbl">이번 기간 출석 (9/30~12/31)</div>
+            <div class="info-val">12회 출석(9/30 재등록 1 · 10월 3 · 11월 4 · 12월 4)</div>
           </div>
           <div class="info-box">
             <div class="info-lbl">수업 시간</div>
@@ -956,19 +941,13 @@
           </div>
           <div class="info-box">
             <div class="info-lbl">수상 또는 주요 과정</div>
-            <div class="info-val">1점 소실점 거리와 건물 · 인형 옷 캔버스 부조 · 하트 사탕 푸드트럭 · 자화상 캐리커처 · 네일아트 · 한 계단 두 계단 · 핑크 트리 부조 · 칸쵸 팬 모임</div>
+            <div class="info-val">하트 사탕 푸드트럭 · 자화상 캐리커처 · 네일아트 · 한 계단 두 계단 · 핑크 트리 부조 · 칸쵸 팬 모임</div>
           </div>
         </div>
         <div style="margin-top:14px;">
-          <div class="info-lbl">출석 기록 (9~12월)</div>
+          <div class="info-lbl">출석 기록 (10~12월)</div>
           <div class="date-chips">
-            <span class="date-chip">9월 2일 · 출석</span>
-            <span class="date-chip">9월 7일 · 출석</span>
-            <span class="date-chip">9월 9일 · 출석</span>
-            <span class="date-chip">9월 14일 · 출석</span>
-            <span class="date-chip">9월 16일 · 출석</span>
-            <span class="date-chip">9월 23일 · 출석</span>
-            <span class="date-chip">9월 30일 · 출석</span>
+            <span class="date-chip">9월 30일 · 출석(재등록)</span>
             <span class="date-chip">10월 7일 · 출석</span>
             <span class="date-chip">10월 14일 · 출석</span>
             <span class="date-chip">10월 21일 · 출석</span>
@@ -979,6 +958,7 @@
             <span class="date-chip">12월 9일 · 출석</span>
             <span class="date-chip">12월 16일 · 출석</span>
             <span class="date-chip">12월 23일 · 출석</span>
+            <span class="date-chip">12월 28일 · 출석(보강)</span>
           </div>
         </div>
       </div>
@@ -1003,7 +983,7 @@
             <div class="info-val">수업 1일 전 예약</div>
           </div>
         </div>
-        <p class="card-sub" style="margin:10px 0 0;">※ 12월 27일(일)은 5주차 휴강 기간(12/27~1/2)에 해당해요. 이 기간에는 보강 수업만 진행되고, 센터 겨울방학(12/30~1/1)에는 보강도 진행하지 않아요. 다음 정규 수업 일정은 학원 안내에 따라 달라질 수 있어요.</p>
+        <p class="card-sub" style="margin:10px 0 0;">※ 12월 28일(월)은 보강 수업으로 진행했어요. 12월 27일(일)~1월 2일(토)은 5주차 휴강 기간으로 보강 수업만 진행되고, 센터 겨울방학(12/30~1/1)에는 보강도 진행하지 않아요. 다음 정규 수업 일정은 학원 안내에 따라 달라질 수 있어요.</p>
       </div>
     </section>
     <!-- TAB 5: 성취·상장 -->
@@ -1012,24 +992,10 @@
         <h3 class="card-title">🏆 이번 기간 빛나는 성취</h3>
         <div style="display:flex; flex-direction:column; gap:10px;">
           <div class="award-card">
-            <div class="award-icon">🏙️</div>
-            <div>
-              <p class="award-title">《1점 소실점 거리와 건물》</p>
-              <p class="award-desc">1점 소실점으로 거리와 건물의 원근을 살려 완성한 작품. (9/2~9/9)</p>
-            </div>
-          </div>
-          <div class="award-card">
-            <div class="award-icon">👗</div>
-            <div>
-              <p class="award-title">《인형 옷 대형 캔버스 부조》</p>
-              <p class="award-desc">직접 디자인한 인형 옷을 입체적으로 붙인 대형 캔버스 부조. (9/7~9/16)</p>
-            </div>
-          </div>
-          <div class="award-card">
             <div class="award-icon">🚚</div>
             <div>
               <p class="award-title">《하트 사탕 팝니다》 — 푸드트럭</p>
-              <p class="award-desc">수채화로 채색해 완성한 푸드트럭 작품. (9/23~9/30)</p>
+              <p class="award-desc">수채화로 채색해 완성한 푸드트럭 작품. (9/30 완성)</p>
             </div>
           </div>
           <div class="award-card">
@@ -1072,7 +1038,7 @@
 
       <div class="card" id="historyCard">
         <h3 class="card-title">🎨 전시·공모전·수상 전체 이력</h3>
-        <p class="card-sub">이번 기간(2026년 9~12월)에는 전시·공모전 참여와 수상 이력이 없어요. 수업에서 완성한 작품과 성장 기록은 ‘수업 흐름’과 ‘성장 포인트’ 탭에 담았어요.</p>
+        <p class="card-sub">이번 기간(2026년 10~12월)에는 전시·공모전 참여와 수상 이력이 없어요. 수업에서 완성한 작품과 성장 기록은 ‘수업 흐름’과 ‘성장 포인트’ 탭에 담았어요.</p>
         <div class="hist-list">
         </div>
       </div>
@@ -1088,7 +1054,7 @@
     <section class="tab-panel" id="tab-next">
       <div class="card">
         <h3 class="card-title">🚀 앞으로의 지도 방향</h3>
-        <p class="card-sub">수업 브리핑(2026년 9~12월)에서 선생님이 남긴 다음 단계 계획이에요.</p>
+        <p class="card-sub">수업 브리핑(2026년 10~12월)에서 선생님이 남긴 다음 단계 계획이에요.</p>
         <div style="display:flex; flex-direction:column; gap:10px;">
           <div class="step-card">
             <div class="step-num">1</div>
@@ -1101,7 +1067,7 @@
             <div class="step-num">2</div>
             <div>
               <p class="step-title">관찰과 형태 — 손, 사물, 공간의 구조</p>
-              <p class="step-desc">손과 정육면체, 거리와 건물처럼 구조를 관찰해 비례와 원근을 살리는 힘을 키워요.</p>
+              <p class="step-desc">손과 정육면체, 계단처럼 구조를 관찰해 비례와 원근을 살리는 힘을 키워요.</p>
             </div>
           </div>
           <div class="step-card">
@@ -1118,15 +1084,15 @@
         <h3 class="card-title">💌 선생님 피드백</h3>
         <div class="highlight-box">
           <p class="quote-text" style="font-size:13.5px; line-height:1.65;">
-            채은이는 색을 다루는 감각이 좋고, 자신이 선택한 색과 디자인에 대한 생각이 분명한 아이예요. 작업을 정말 즐기고, 아이디어가 샘솟듯 계속 새로운 디자인이 나옵니다.<br>1점 소실점 거리와 건물, 인형 옷 대형 캔버스 부조, 하트 사탕 푸드트럭, 자화상 캐리커처, 네일아트, 한 계단 두 계단, 핑크 트리 캔버스 부조, 칸쵸 팬 모임 포스터까지 — 한 학기 동안 여덟 가지 작품을 완성했어요.<br>채은이를 많이 칭찬해 주세요!
+            채은이는 색을 다루는 감각이 좋고, 자신이 선택한 색과 디자인에 대한 생각이 분명한 아이예요. 작업을 정말 즐기고, 아이디어가 샘솟듯 계속 새로운 디자인이 나옵니다.<br>하트 사탕 푸드트럭, 자화상 캐리커처, 네일아트, 한 계단 두 계단, 핑크 트리 캔버스 부조, 칸쵸 팬 모임 포스터까지 — 10~12월 동안 여섯 가지 작품을 완성했어요.<br>채은이를 많이 칭찬해 주세요!
           </p>
-          <p class="quote-note" style="text-align:right; margin-top:8px;">— 귀큰여우창작소 선생님 (2026년 9~12월 브리핑 기준)</p>
+          <p class="quote-note" style="text-align:right; margin-top:8px;">— 귀큰여우창작소 선생님 (2026년 10~12월 브리핑 기준)</p>
         </div>
       </div>
     </section>
 
     <div class="footer-note">
-      귀큰여우창작소 위례 · 2026년 9~12월 리포트
+      귀큰여우창작소 위례 · 2026년 10~12월 리포트
     </div>
   </main>
 </div>
@@ -1153,55 +1119,41 @@
 const ARTWORKS = [
   {
     "id": 1,
-    "date": "2026.09.09",
-    "title": "《1점 소실점 거리와 건물》",
-    "desc": "1점 소실점을 활용해 거리와 건물 풍경을 스케치하고 채색해 완성한 작품. 가까운 것은 크게, 멀어질수록 작아지는 원리를 이해하며 공간의 깊이까지 잘 표현했어요.",
-    "src": "assets/parkchaeeun/01_2026-09-09-1점-소실점-거리와-건물.jpg?v=20261226"
-  },
-  {
-    "id": 2,
-    "date": "2026.09.16",
-    "title": "《인형 옷 대형 캔버스 부조》",
-    "desc": "직접 디자인한 여러 인형 옷을 입체적으로 만들고, 자석을 이용해 붙였다 떼었다 할 수 있도록 구성한 대형 캔버스 부조. 평면 회화에 부조와 놀이 요소가 더해져 채은이만의 개성이 가득한 작품이 되었어요. “여기까지가 내 작품이에요!” 하며 스스로 완성을 결정했습니다.",
-    "src": "assets/parkchaeeun/02_2026-09-16-인형-옷-캔버스-부조.jpg?v=20261226"
-  },
-  {
-    "id": 3,
     "date": "2026.09.30",
     "title": "《하트 사탕 팝니다》 — 푸드트럭",
-    "desc": "푸드트럭을 주제로 수채화로 채색해 완성한 작품. 9/23에 1차 채색을 마치고 9/30에 완성했어요. ‘하트 사탕 팝니다’ 간판과 알록달록 과자가 진열된 분홍 트럭에 채은이만의 이야기가 담겨 있습니다.",
+    "desc": "푸드트럭을 주제로 수채화로 채색해 완성한 작품. 9/30에 완성했어요. ‘하트 사탕 팝니다’ 간판과 알록달록 과자가 진열된 분홍 트럭에 채은이만의 이야기가 담겨 있습니다.",
     "src": "assets/parkchaeeun/03_2026-09-30-하트-사탕-팝니다-푸드트럭.jpg?v=20261226"
   },
   {
-    "id": 4,
+    "id": 2,
     "date": "2026.10.14",
     "title": "《자화상 캐리커처》",
     "desc": "자신의 얼굴을 관찰해 특징을 찾아 개성 있게 표현한 자화상 캐리커처. 9/30에 스케치를 시작해 10/7에 채색에 들어가 10/14에 완성했어요. 완성된 모습을 보고 “너무 잘 그렸다”고 스스로 만족해했습니다.",
     "src": "assets/parkchaeeun/04_2026-10-14-자화상-캐리커쳐.jpg?v=20261226"
   },
   {
-    "id": 5,
+    "id": 3,
     "date": "2026.11.11",
     "title": "《네일아트》 — 손으로 할 수 있는 일",
     "desc": "‘손으로 할 수 있는 일’ 프로젝트에서 네일아트를 주제로 한 창작화. 손가락의 형태와 손톱의 구조를 관찰하고, 자신만의 색과 디자인을 더해 개성 있는 네일아트를 표현했어요. 10/21에 디자인을 구상해 11/11에 채색을 마무리했습니다.",
     "src": "assets/parkchaeeun/05_2026-11-11-네일아트.jpg?v=20261226"
   },
   {
-    "id": 6,
+    "id": 4,
     "date": "2026.12.09",
     "title": "《한 계단 두 계단》 — 토끼미용실로 이어지는 무지개 계단",
     "desc": "‘용기와 도전, 희망’을 주제로 한 SERA 미술철학 작품. 토끼미용실로 이어지는 무지개 계단을 분홍·노랑·하늘색 마커로 채색하고, 계단을 오르는 모습을 위로 갈수록 작게 그려 원근을 살렸어요. 문 앞의 토끼 세 마리와 큰 토끼, 당근, 하트까지 이야기가 가득합니다.",
     "src": "assets/parkchaeeun/06_2026-12-09-한-계단-두-계단.jpg?v=20261226"
   },
   {
-    "id": 7,
+    "id": 5,
     "date": "2026.12.16",
     "title": "《핑크 트리 캔버스 부조》",
     "desc": "새 캔버스에 연필 스케치 위로 흰 점토를 손으로 펴 올리고 리본 모양 점토를 붙여 만든 크리스마스트리 부조. 펄을 사용해 반짝이는 트리를 표현했는데, 집에 있는 트리와 똑같다며 무척 좋아했어요.",
     "src": "assets/parkchaeeun/07_2026-12-16-핑크-트리-캔버스-부조.jpg?v=20261226"
   },
   {
-    "id": 8,
+    "id": 6,
     "date": "2026.12.23",
     "title": "《칸쵸 팬 모임》 — 포스터",
     "desc": "‘칸쵸 팬 모임’이라는 큰 제목 아래 하트 모양의 ‘칸쵸 choco’와 ‘LOTTE’ 글자, 쿠폰 상자, 웃고 춤추는 캐릭터들을 마커로 촘촘하게 라인 드로잉한 포스터. 말풍선에 ‘짝짝’, ‘해해’, ‘귀엽~’ 같은 글씨도 가득합니다.",
@@ -1211,51 +1163,9 @@ const ARTWORKS = [
 
 const BRIEFINGS = [
   {
-    "date": "2026.09.02 (수)",
-    "title": "1점 소실점 거리와 건물 — 스케치 후 채색 시작",
-    "imgId": null,
-    "special": false,
-    "body": "어머님 안녕하세요. 채은이는 1점 소실점을 활용한 거리와 건물 풍경을 스케치한 뒤 현재 채색을 진행하고 있습니다. 🏙️🎨 소실점은 멀어지는 선들이 한곳으로 모여 보이는 원리를 이용해 평면에 거리감과 깊이를 만들어주는 방법이에요. 건물의 크기가 가까운 곳에서는 크게, 멀어질수록 작아지는 변화를 직접 표현하면서 원근과 공간감을 익히고 있습니다. 채은이는 스케치에서 배운 원근법을 이번에는 색까지 연결하며 거리의 앞·뒤 공간을 조금 더 풍성하게 표현하고 있어요. 다음 시간에 채색의 밀도를 높여 작품을 완성한 뒤, 새로운 프로젝트로 넘어가 다양한 표현을 이어가겠습니다. 😊"
-  },
-  {
-    "date": "2026.09.07 (월)",
-    "title": "색을 다루는 감각 — “왜 이 색을 사용했어?”에 답하는 아이",
-    "imgId": null,
-    "special": false,
-    "body": "어머님 안녕하세요. 😊 채은이는 작업을 진행할수록 색을 다루는 감각이 참 좋은 친구라는 생각이 듭니다. 🎨 단순히 예쁜 색을 골라 사용하는 것이 아니라 채은이가 선택하는 색마다 나름의 이유와 의미가 있어요. “왜 이 색을 사용했어?” 하고 물어보면 자기 생각이 분명하고, 그 색들이 화면 안에서 만나면서 채은이만의 분위기가 만들어지고 있습니다. 무엇보다 지금 작업 자체를 정말 즐기고 있어요. 😊 자신이 선택하고 결정하면서 작품이 조금씩 변해가는 과정을 재미있어하는 모습이 좋습니다. 저도 채은이 작품이 매주 어떻게 달라질지 기다려질 정도예요. ㅎㅎ 완성을 서두르기보다 지금의 좋은 감각과 즐거움을 충분히 살려서, 채은이만의 색과 이야기가 담긴 멋진 작품으로 완성해 보겠습니다. ^^"
-  },
-  {
-    "date": "2026.09.09 (수)",
-    "title": "《1점 소실점 거리와 건물》 완성 · 인형 옷에 몰입",
-    "imgId": 1,
-    "special": true,
-    "body": "어머님 안녕하세요. 😊 채은이는 1점 소실점을 활용한 거리와 건물 작품을 완성했습니다. 🏙️🎨 가까운 것은 크게, 멀어질수록 작아지는 원리를 이해하며 공간의 깊이까지 잘 표현해 보았어요. 새로운 프로그램으로 넘어가려고 했는데, 채은이는 지금 진행 중인 인형 옷을 빨리 완성하고 싶은 마음이 크네요@@ 아이디어가 정말 샘솟는 듯 계속 새로운 디자인이 나오고, 작업에 들어가면 몰입도가 대단합니다. 오늘도 옷 채색을 상당히 많이 진행하고 귀가했어요. 특히 채은이는 색을 선택하고 조합하는 감각이 좋고, 자신의 디자인에 대한 생각도 분명한 친구입니다. 채은이의 머릿속에서 나온 아이디어들이 하나씩 실제 작품이 되어가는 과정, 저도 매주 기다려집니다."
-  },
-  {
-    "date": "2026.09.14 (월)",
-    "title": "인형 옷 대형 캔버스 — 거의 완성",
-    "imgId": null,
-    "special": false,
-    "body": "어머님 안녕하세요. 😊 채은이는 인형 옷 대형 캔버스 작품을 거의 완성했습니다. 🎨👗 이번 작품은 단순히 옷을 그리는 데서 끝나는 것이 아니라, 직접 디자인한 여러 인형 옷을 입체적으로 만들고 자석을 이용해 붙였다 떼었다 할 수 있도록 구성한 작품이에요. 평면 회화에 부조와 놀이 요소가 더해져 채은이만의 재미있는 작품으로 완성되었습니다. 채은이가 할 수 있는 부분은 다 완료 헀고요. 현재 자석을 고정하는 글루 작업과 두꺼운 부분을 가위로 정리하는 과정만 남아 있어요. 글루건과 두꺼운 재료를 자르는 작업은 아이가 하기에는 위험할 수 있어 제가 미리 안전하게 마무리해두겠습니다. 채은이가 색에 대한 감각도 좋고 옷 하나하나에 자기 아이디어를 넣는 것을 정말 즐겼던 작품이라 완성된 모습이 더욱 기대됩니다. 😊 수요일에는 안전하게 정리해서 가져갈 수 있도록 준비해둘게요. ^^"
-  },
-  {
-    "date": "2026.09.16 (수)",
-    "title": "《인형 옷 대형 캔버스 부조》 완성 — “여기까지가 내 작품이에요!”",
-    "imgId": 2,
-    "special": true,
-    "body": "어머님 안녕하세요. 😊 채은이는 오늘 인형 옷 디자인 대형 캔버스 부조 작업을 완성하고 귀가했습니다. 👗🎨 그동안 채은이가 직접 디자인하고 만들어둔 옷이 워낙 많아서 캔버스가 아주 풍성하게 완성되었어요. 다양한 색과 형태의 옷을 하나씩 배치하면서 평면 그림에 입체적인 부조와 놀이의 요소까지 더해져, 채은이만의 개성이 가득한 작품이 되었습니다. 제가 마지막에 조금 더 손봐주려고 했더니 채은이한테 혼났습니다. ㅋㅋ “여기까지가 내 작품이에요!” 하는 채은이의 마음이 확실하더라고요. 😊 그래서 선생님 욕심은 내려놓고 채은이의 완성 그대로 마무리했습니다. 작품을 스스로 결정하고 ‘어디까지가 완성인지’ 판단하는 것도 중요한 창작 과정이라고 생각해요. 큰 작업을 끝까지 집중해서 자기 힘으로 완성한 채은이 많이 칭찬해 주세요. 👏♡"
-  },
-  {
-    "date": "2026.09.23 (수)",
-    "title": "푸드트럭 1차 채색 — 붓 사용법과 물 조절",
-    "imgId": null,
-    "special": false,
-    "body": "어머님 안녕하세요. 😊\n\n채은이는 푸드트럭 작품을 채색 중이며, 수채화로 1차 채색을 마쳤습니다. 🚚🎨\n\n수채화는 물감을 여러 번 비비기보다 한 번의 붓 터치를 살려 색을 올리고, 마른 뒤 다시 투명하게 겹쳐주는 것이 중요한데요. 채은이가 한 부분을 계속 붓으로 문지르면서 종이가 조금씩 일어나고 있어, 붓 사용법과 물 조절을 다시 티칭하고 있습니다.\n\n이 과정에서 자신의 방식대로 하고 싶은 마음이 강해지면서 고집이 올라오는 모습도 보이고 있어 오늘은 진도를 많이 나가기보다 선생님의 설명을 듣고 다시 시도해보는 과정에 조금 더 집중했습니다.\n\n최근 3주 정도 수업 중 울음으로 마음을 표현하는 모습이 조금씩 보여서 원인을 살펴보고 있습니다. 단순히 행동만 제지하기보다는 어떤 상황에서 특히 어려워하는지 원인을 함께 살펴보면서, 자기 생각은 표현하되 필요한 조언도 받아들이고 다시 시도할 수 있는 힘을 길러보도록 하겠습니다.\n\n당분간 채은이의 변화 과정을 조금 더 세심하게 살펴보면서 지도하겠습니다. 😊♡"
-  },
-  {
     "date": "2026.09.30 (수)",
     "title": "푸드트럭 완성 · 자화상 캐리커처 스케치 시작",
-    "imgId": 3,
+    "imgId": 1,
     "special": true,
     "body": "어머님 이뿌죠? 😊 채은이는 오늘 진행하던 푸드트럭 작품을 완성하고, 새로운 작업으로 자화상 캐리커처 스케치를 시작했습니다. 🎨 캐리커처는 얼굴을 사진처럼 똑같이 그리는 것보다 눈·코·입, 얼굴형과 표정 등 자신의 특징을 관찰해 조금 과장하거나 단순화하면서 개성 있게 표현하는 작업입니다. 채은이가 자신의 얼굴 특징을 살펴보며 스케치했는데, 완성된 모습을 보고 “너무 잘 그렸다”고 ㅋ 스스로 아주 만족스러워했어요. ^^ 자신의 그림을 마음에 들어 하고 성취감을 느끼는 모습도 참 좋았습니다. 푸드트럭처럼 하나의 작품을 끝까지 완성하는 경험에 이어, 이번에는 ‘나’를 관찰하고 표현하는 작업으로 연결하고 있습니다. 채은이만의 개성과 표정이 잘 살아나는 자화상으로 재미있게 발전시켜보겠습니다. 😊♡"
   },
@@ -1269,7 +1179,7 @@ const BRIEFINGS = [
   {
     "date": "2026.10.14 (수)",
     "title": "《자화상 캐리커처》 완성 · ‘손으로 할 수 있는 일’ 스케치 시작",
-    "imgId": 4,
+    "imgId": 2,
     "special": true,
     "body": "어머님 안녕하세요. 😊\n\n채은이는 자신의 모습을 표현한 캐리커처 자화상을 완성하고, 새로운 주제인 ‘손으로 할 수 있는 일’의 스케치를 시작했습니다. 🎨✋\n\n캐리커처는 얼굴을 사진처럼 똑같이 그리기보다 눈·코·입과 표정 등 자신만의 특징을 찾아 개성 있게 표현하는 그림입니다. 채은이도 자신의 얼굴을 관찰하고 좋아하는 색을 더하며 즐겁게 완성했어요.\n\n자화상은 단순히 얼굴을 그리는 것을 넘어 자신의 특징을 발견하고, 자신을 그림의 주인공으로 표현해보는 의미 있는 활동입니다.\n\n이후에는 ‘손으로 할 수 있는 일’을 주제로 손의 형태와 구조를 관찰하며 스케치를 진행하고 있습니다.\n\n손은 손가락마다 길이와 굵기가 다르고, 관절의 움직임에 따라 모양도 달라지기 때문에 관찰력이 필요한 소재예요. 손바닥과 손가락의 연결 구조를 이해하면서 자연스러운 형태를 표현하는 방법을 배우고 있습니다.\n\n자신을 관찰하는 자화상에서 사물과 신체의 구조를 이해하는 드로잉으로 이어지며, 채은이의 관찰력과 표현력을 차근차근 넓혀가겠습니다. 😊♡"
   },
@@ -1283,7 +1193,7 @@ const BRIEFINGS = [
   {
     "date": "2026.11.04 (수)",
     "title": "네일아트 채색 — 손의 입체감과 색의 조화",
-    "imgId": 5,
+    "imgId": 3,
     "special": true,
     "body": "어머님 안녕하세요. 😊 채은이는 ‘손으로 할 수 있는 일’ 프로젝트에서 네일아트를 주제로 채색을 진행하고 있습니다. 💅🎨 손가락의 형태와 손톱의 구조를 관찰하고, 자신만의 색과 디자인을 더해 개성 있는 네일아트를 표현하고 있어요. 오늘은 작품의 중요한 부분들을 대부분 채색해두었습니다. 손의 입체감을 살리는 명암과 색의 조화를 생각하며 차근차근 완성도를 높여가고 있습니다. 다음 시간에는 배경을 채색하며 주인공인 손과 네일아트가 더욱 돋보이도록 화면을 구성하고, 전체적인 색의 균형을 맞춰 작품을 완성할 예정입니다. 일상 속 익숙한 손을 관찰하고 자신만의 디자인으로 발전시키며, 관찰력과 창의적인 표현력을 함께 키워가는 시간이 되고 있습니다. 😊♡"
   },
@@ -1311,37 +1221,27 @@ const BRIEFINGS = [
   {
     "date": "2026.12.09 (수)",
     "title": "《한 계단 두 계단》 완성 · 크리스마스트리 점토 부조",
-    "imgId": 6,
+    "imgId": 4,
     "special": true,
     "body": "어머님 안녕하세요. 😊 앞서 보낸 브리핑에 잘못된 내용이 있어 다시 정확히 적어 보내드립니다. 채은이는 ‘한 계단 두 계단’ 작품에서 토끼미용실로 이어지는 무지개 계단을 분홍·노랑·하늘색 마커로 채색해 끝내고, 계단을 오르는 모습을 위로 갈수록 작게 그려 원근을 살렸습니다. 문 앞의 토끼 세 마리와 큰 토끼, 당근, 하트까지 화면 가득 이야기를 담았어요. 이어서 새 캔버스에는 연필 스케치 위에 흰 점토를 손으로 펴 올려 크리스마스트리 부조를 만들고, 리본 모양 점토를 붙이며 두께와 질감을 조절했습니다. 채은이는 오늘 집중을 놓지 않고 계단의 원근과 점토의 질감을 끝까지 붙잡아 냈습니다. 스스로 계획하고 손끝으로 확인하며 해낸 만큼 많이 칭찬해 주세요. 😊♡"
   },
   {
     "date": "2026.12.16 (수)",
     "title": "《핑크 트리 캔버스 부조》 완성 · 칸쵸 관찰 드로잉",
-    "imgId": 7,
+    "imgId": 5,
     "special": true,
     "body": "어머님 안녕하세요^^채은이 핑크 트리 캔버스 부조 작품을 완성했어요. 펄을 사용하여 반짝이는 트리를 표현해 보았는데, 집에 있는 트리와 똑같다며 무척 좋아했답니다. 😊이후에는 칸쵸 관찰 드로잉에 들어갔습니다. 정육면체의 구조를 잘 이해하고 있었으며, 형태와 비례를 세심하게 관찰하며 표현해 보았어요.실물과 똑같이 그리고 싶은 마음이 커서 조금 힘들어하는 모습도 있었지만, 스스로 감정을 조절하며 차근차근 잘 진행했습니다.결과뿐만 아니라 어려움을 극복해 나가는 과정도 중요하답니다. 끝까지 노력하는 채은이에게 칭찬 많이 해주세요. ❤️"
   },
   {
     "date": "2026.12.23 (수)",
     "title": "《칸쵸 팬 모임》 포스터 — 로이 릭텐스타인처럼",
-    "imgId": 8,
+    "imgId": 6,
     "special": true,
     "body": "어머님 안녕하세요. 😊 채은이는 오늘 ‘칸쵸 팬 모임’이라는 큰 제목 아래 하트 모양의 ‘칸쵸 choco’와 ‘LOTTE’ 글자, 쿠폰 상자, 웃고 춤추는 캐릭터들을 마커로 촘촘하게 라인 드로잉한 포스터를 만들었습니다. 말풍선에 ‘짝짝’, ‘해해’, ‘귀엽~’ 같은 재미난 글씨도 가득해요. 🎨 화면을 상자·리본·하트로 나누어 배치하고, 글씨의 크기를 달리해 시선이 중심으로 모이게 한 구도 감각을 익혔습니다. 만화의 말풍선과 과감한 선을 회화로 옮긴 로이 릭텐스타인처럼, 채은이의 화면도 만화 한 장면처럼 왁자지껄합니다. 좋아하는 간식을 소재로 좋아하는 마음을 그림에 그대로 담아낸 시간이었습니다. 상상을 하나의 장면으로 펼쳐 내는 경험이 이야기를 만들어 가는 힘이 됩니다. 채은이를 많이 칭찬해 주세요. 😊♡"
   }
 ];
 
 const STICKERS = [
-  {
-    "id": "st_street",
-    "emoji": "🏙️",
-    "label": "1점 소실점 거리와 건물"
-  },
-  {
-    "id": "st_doll",
-    "emoji": "👗",
-    "label": "인형 옷 캔버스 부조"
-  },
   {
     "id": "st_truck",
     "emoji": "🚚",
@@ -1376,20 +1276,20 @@ const STICKERS = [
 
 const SCHEDULES = {
   "autumn": {
-    "src": "assets/parkchaeeun/schedule-autumn-checked.png?v=20261226a",
+    "src": "assets/parkchaeeun/schedule-autumn-checked.png?v=20261228c",
     "label": "가을 (9~11월)",
     "name": "2026 foxart Autumn",
     "caption": "2026년 9~11월 공식 학원 일정표",
     "title": "《가을 학원 일정표》 2026 foxart Autumn (9~11월) — 출석일 표시",
-    "desc": "2026년 9~11월 공식 학원 일정표예요. 동그라미 표시는 채은이 출석일(9~12월 17회)이에요."
+    "desc": "2026년 9~11월 공식 학원 일정표예요. 파란 동그라미는 재등록(9/30) 이후 채은이 출석일이에요. 10~12월 출석 12회 가운데 9/30~11월 8일에 표시했고, 12월 출석 4회는 겨울 일정표에 표시했어요."
   },
   "winter": {
-    "src": "assets/parkchaeeun/schedule-winter-checked.png?v=20261226a",
+    "src": "assets/parkchaeeun/schedule-winter-checked.png?v=20261228c",
     "label": "겨울 (12~2월)",
     "name": "2026-2027 foxart Winter",
     "caption": "2026년 12월~2027년 2월 공식 학원 일정표",
     "title": "《겨울 학원 일정표》 2026-2027 foxart Winter (12~2월) — 출석일 표시",
-    "desc": "2026년 12월~2027년 2월 공식 학원 일정표예요. 동그라미 표시는 채은이 출석일(9~12월 17회)이에요."
+    "desc": "2026년 12월~2027년 2월 공식 학원 일정표예요. 파란 동그라미는 재등록(9/30) 이후 채은이 출석일이에요. 10~12월 출석 12회 가운데 12월 출석 4회(12/9·12/16·12/23·12/28)에 표시했어요."
   }
 };
 
@@ -1398,7 +1298,7 @@ const STICKER_KEY = "parkchaeeun_report_stickers_v1";
 const DEFAULT_SCHED = "autumn";
 const SHARE_URL = "https://aejjchb1.github.io/foxart-ai/reports/parkchaeeun-056ddf42e493.html";
 const SHARE_TITLE = "[귀큰여우창작소] 박채은(9세) 분기 성장 리포트";
-const SHARE_TEXT = "채은이의 2026년 9~12월 수업 기록과 작품을 담은 성장 리포트예요.";
+const SHARE_TEXT = "채은이의 2026년 10~12월 수업 기록과 작품을 담은 성장 리포트예요.";
 
 // Tabs
 document.querySelectorAll(".tab-btn").forEach(btn => {
@@ -1562,7 +1462,7 @@ function briefingCard(b, idx) {
 BRIEFINGS.forEach((b, idx) => bList.appendChild(briefingCard(b, idx)));
 
 // Render Stickers (persisted locally)
-let savedStickers = {"st_street": true, "st_doll": true, "st_truck": true, "st_self": true, "st_nail": true, "st_stairs": true, "st_tree": true, "st_kancho": true};
+let savedStickers = {"st_truck": true, "st_self": true, "st_nail": true, "st_stairs": true, "st_tree": true, "st_kancho": true};
 try {
   const raw = localStorage.getItem(STICKER_KEY);
   if (raw) savedStickers = JSON.parse(raw);
