@@ -446,13 +446,22 @@
   .sched-img { display: block; width: 100%; height: auto; }
   .sched-cap { margin: 8px 0 0; font-size: 12px; color: var(--ink-muted); text-align: center; line-height: 1.45; }
   .sched-legend {
-    display: flex; align-items: center; justify-content: center; gap: 5px;
-    margin: 6px 0 0; font-size: 12px; font-weight: 700; color: #C2401F; letter-spacing: -0.01em;
+    display: flex; flex-direction: column; align-items: center; gap: 4px;
+    margin: 6px 0 0; font-size: 12px; font-weight: 700; letter-spacing: -0.01em;
   }
+  .sched-legend-row {
+    display: flex; align-items: center; justify-content: center; gap: 5px;
+    margin: 0; text-align: center; line-height: 1.4; word-break: keep-all;
+  }
+  .sched-legend-row[hidden] { display: none; }
+  .sched-legend-row.orange { color: #C2401F; }
+  .sched-legend-row.blue { color: #1D4ED8; }
   .sched-legend-ring {
     display: inline-block; width: 11px; height: 11px; border-radius: 50%;
-    border: 2.5px solid #FF5A36; box-sizing: border-box; flex: none;
+    box-sizing: border-box; flex: none;
   }
+  .sched-legend-ring.orange { border: 2.5px solid #FF5A36; }
+  .sched-legend-ring.blue { border: 2.5px solid #2563EB; }
 
   /* Full history timeline */
   #historyCard { scroll-margin-top: 118px; }
@@ -931,7 +940,10 @@
           <img class="sched-img" id="schedImg" src="" alt="">
         </button>
         <p class="sched-cap" id="schedCap"></p>
-        <p class="sched-legend"><span class="sched-legend-ring" aria-hidden="true"></span>동그라미 = 출석일 (4회)</p>
+        <div class="sched-legend">
+          <p class="sched-legend-row orange" id="schedLegendOrange"><span class="sched-legend-ring orange" aria-hidden="true"></span>주황 동그라미 = 출석일 (12회)</p>
+          <p class="sched-legend-row blue" id="schedLegendBlue" hidden><span class="sched-legend-ring blue" aria-hidden="true"></span>파란 동그라미 = 출석일 (4회)</p>
+        </div>
       </div>
 
       <div class="card">
@@ -1428,7 +1440,7 @@ const SCHEDULES = {
     "desc": "2026년 9~11월 공식 학원 일정표예요. 동그라미 표시는 라희 출석일(가을 12회)이에요."
   },
   "winter": {
-    "src": "assets/kimrahee/schedule-winter-checked.png?v=20261227d",
+    "src": "assets/kimrahee/schedule-winter-checked.png?v=20261228g",
     "label": "겨울 (12~2월)",
     "name": "2026-2027 foxart Winter",
     "caption": "2026년 12월~2027년 2월 공식 학원 일정표",
@@ -1494,6 +1506,10 @@ function setSchedule(key) {
     c.classList.toggle("active", on);
     c.setAttribute("aria-selected", on ? "true" : "false");
   });
+  const legendOrange = document.getElementById("schedLegendOrange");
+  if (legendOrange) legendOrange.hidden = key !== "autumn";
+  const legendBlue = document.getElementById("schedLegendBlue");
+  if (legendBlue) legendBlue.hidden = key !== "winter";
 }
 schedChips.forEach(c => c.addEventListener("click", () => setSchedule(c.dataset.sched)));
 if (schedView) schedView.addEventListener("click", () => {
