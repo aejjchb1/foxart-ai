@@ -446,13 +446,22 @@
   .sched-img { display: block; width: 100%; height: auto; }
   .sched-cap { margin: 8px 0 0; font-size: 12px; color: var(--ink-muted); text-align: center; line-height: 1.45; }
   .sched-legend {
-    display: flex; align-items: center; justify-content: center; gap: 5px;
-    margin: 6px 0 0; font-size: 12px; font-weight: 700; color: #C2401F; letter-spacing: -0.01em;
+    display: flex; flex-direction: column; align-items: center; gap: 4px;
+    margin: 6px 0 0; font-size: 12px; font-weight: 700; letter-spacing: -0.01em;
   }
+  .sched-legend-row {
+    display: flex; align-items: center; justify-content: center; gap: 5px;
+    margin: 0; text-align: center; line-height: 1.4; word-break: keep-all;
+  }
+  .sched-legend-row[hidden] { display: none; }
+  .sched-legend-row.orange { color: #C2401F; }
+  .sched-legend-row.blue { color: #1D4ED8; }
   .sched-legend-ring {
     display: inline-block; width: 11px; height: 11px; border-radius: 50%;
-    border: 2.5px solid #FF5A36; box-sizing: border-box; flex: none;
+    box-sizing: border-box; flex: none;
   }
+  .sched-legend-ring.orange { border: 2.5px solid #FF5A36; }
+  .sched-legend-ring.blue { border: 2.5px solid #2563EB; }
 
   /* Full history timeline */
   #historyCard { scroll-margin-top: 118px; }
@@ -806,8 +815,13 @@
             <div class="tl-date">2026.12.23 (수)</div>
             <div class="tl-text">헬로키티 &amp; 해바라기 캐릭터 드로잉 — 마커 라인과 채색 (출석)</div>
           </div>
+          <div class="tl-item">
+            <div class="tl-dot special"></div>
+            <div class="tl-date">2026.12.28 (월)</div>
+            <div class="tl-text">SERA 겨울방학 특강 1주차 — ‘거꾸로’ 발상으로 상상력을 펼쳐 ‘거꾸로 놀이터집’ 구상 (특강 출석)</div>
+          </div>
         </div>
-        <p class="card-sub" style="margin:10px 0 0;">11~1월 과정(12회)의 11~12월에 8회 수업에 참여했어요. 12월 23일 수업부터 수요일 16:30 반으로 옮겨 진행했어요. 12/27(일)~1/2(토)와 2/7(일)~2/13(토)은 5주차 휴강 기간(보강만 진행)이고, 센터 겨울방학은 12/30(수)~1/1(금)이에요. 다음 수업 일정은 ‘출석·일정’ 탭에 정리했어요.</p>
+        <p class="card-sub" style="margin:10px 0 0;">11~1월 과정(12회)의 11~12월에 8회 수업에 참여했어요. 12월 23일 수업부터 수요일 16:30 반으로 옮겨 진행했어요. 12월 28일(월)에는 SERA 겨울방학 특강 1주차 수업에 참여했어요(파란 동그라미). 12/27(일)~1/2(토)와 2/7(일)~2/13(토)은 5주차 휴강 기간(보강만 진행)이고, 센터 겨울방학은 12/30(수)~1/1(금)이에요. 다음 수업 일정은 ‘출석·일정’ 탭에 정리했어요.</p>
       </div>
     </section>
 
@@ -910,7 +924,10 @@
           <img class="sched-img" id="schedImg" src="" alt="">
         </button>
         <p class="sched-cap" id="schedCap"></p>
-        <p class="sched-legend"><span class="sched-legend-ring" aria-hidden="true"></span>동그라미 = 출석일 (11~1월 8회)</p>
+        <div class="sched-legend">
+          <p class="sched-legend-row orange" id="schedLegendOrange"><span class="sched-legend-ring orange" aria-hidden="true"></span>주황 동그라미 = 정규 출석일 (11~1월 8회)</p>
+          <p class="sched-legend-row blue" id="schedLegendBlue"><span class="sched-legend-ring blue" aria-hidden="true"></span>파란 동그라미 = SERA 특강 출석일 (12/28 · 1회)</p>
+        </div>
       </div>
 
       <div class="card">
@@ -968,7 +985,7 @@
             <div class="info-val">수업 1일 전 예약</div>
           </div>
         </div>
-        <p class="card-sub" style="margin:10px 0 0;">※ 12월 28일(월)은 5주차 휴강 기간(12/27~1/2)에 해당해요. 이 기간에는 보강 수업만 진행되고, 센터 겨울방학(12/30~1/1)에는 보강도 진행하지 않아요. 다음 정규 수업 일정은 학원 안내에 따라 달라질 수 있어요.</p>
+        <p class="card-sub" style="margin:10px 0 0;">※ 12월 28일(월)은 5주차 휴강 기간(12/27~1/2)에 해당하지만, 이날 소이는 SERA 겨울방학 특강 1주차 수업에 참여했어요(파란 동그라미). 이 기간에는 보강 수업만 진행되고, 센터 겨울방학(12/30~1/1)에는 보강도 진행하지 않아요. 다음 정규 수업 일정은 학원 안내에 따라 달라질 수 있어요.</p>
       </div>
     </section>
     <!-- TAB 5: 성취·상장 -->
@@ -1257,12 +1274,12 @@ const SCHEDULES = {
     "desc": "2026년 9~11월 공식 학원 일정표예요. 동그라미 표시는 소이의 11월 출석일 4회(11/6·11/13·11/20·11/27)예요."
   },
   "winter": {
-    "src": "assets/imsoi/schedule-winter-checked.png?v=20261228",
+    "src": "assets/imsoi/schedule-winter-checked.png?v=20261229a",
     "label": "겨울 (12~2월)",
     "name": "2026-2027 foxart Winter",
     "caption": "2026년 12월~2027년 2월 공식 학원 일정표",
-    "title": "《겨울 학원 일정표》 2026-2027 foxart Winter (12~2월) — 출석일 표시",
-    "desc": "2026년 12월~2027년 2월 공식 학원 일정표예요. 동그라미 표시는 소이의 12월 출석일 4회(12/4·12/11·12/18·12/23)예요."
+    "title": "《겨울 학원 일정표》 2026-2027 foxart Winter (12~2월) — 정규 출석·SERA 특강 표시",
+    "desc": "2026년 12월~2027년 2월 공식 학원 일정표예요. 주황 동그라미는 소이의 12월 정규 출석일 4회(12/4·12/11·12/18·12/23), 파란 동그라미는 SERA 겨울방학 특강 1주차 출석일(12/28)이에요."
   }
 };
 
@@ -1323,6 +1340,8 @@ function setSchedule(key) {
     c.classList.toggle("active", on);
     c.setAttribute("aria-selected", on ? "true" : "false");
   });
+  const legendBlue = document.getElementById("schedLegendBlue");
+  if (legendBlue) legendBlue.hidden = key !== "winter";
 }
 schedChips.forEach(c => c.addEventListener("click", () => setSchedule(c.dataset.sched)));
 if (schedView) schedView.addEventListener("click", () => {
