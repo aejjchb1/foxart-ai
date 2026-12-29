@@ -650,6 +650,8 @@
   }
 
   .pillar-head { flex-wrap: wrap; row-gap: 4px; }
+  /* 부제목 두 줄 접힘 균형 (opt3 스타일 값은 그대로) */
+  .history-entry.opt3 .history-entry-sub { text-wrap: balance; }
 </style>
 </head>
 <body>
@@ -719,6 +721,15 @@
     </section>
 
     
+
+    <!-- Profile → 응원 배너 (첫 전시·공모전 도전, history-entry.opt3 스타일) -->
+    <button class="history-entry opt3" id="historyEntry" type="button" aria-label="첫 전시·공모전 도전을 기다리며 — 지율의 첫 전시와 수상 기록">
+      <span class="history-entry-body">
+        <span class="history-entry-title">🌱 첫 전시·공모전 도전을 기다리며</span>
+        <span class="history-entry-sub">지율의 첫 전시와 수상 기록이 이곳에 채워질 거예요</span>
+      </span>
+      <span class="history-entry-go" aria-hidden="true">보기 ›</span>
+    </button>
 
     <!-- Share actions -->
     <div class="share-bar" aria-label="리포트 공유">
