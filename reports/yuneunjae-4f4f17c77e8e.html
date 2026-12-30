@@ -641,8 +641,6 @@
   }
 
   .pillar-head { flex-wrap: wrap; row-gap: 4px; }
-  /* 부제목 두 줄 접힘 균형 (opt3 스타일 값은 그대로) */
-  .history-entry.opt3 .history-entry-sub { text-wrap: balance; }
 </style>
 </head>
 <body>
@@ -696,11 +694,11 @@
         <div class="profile-meta">귀큰여우창작소 위례 · 토요일 10:30~12:00 (90분 수업)<br>기간: 2026.10.01 ~ 2026.12.31</div>
         <div class="stat-row">
           <div class="stat-chip attend">
-            <div class="stat-val">4회 출석</div>
+            <div class="stat-val">9회 출석</div>
             <div class="stat-lbl">10~12월 수업</div>
           </div>
           <div class="stat-chip">
-            <div class="stat-val">2점</div>
+            <div class="stat-val">3점</div>
             <div class="stat-lbl">10~12월 작품</div>
           </div>
           <div class="stat-chip">
@@ -712,15 +710,6 @@
     </section>
 
     
-
-    <!-- Profile → 응원 배너 (첫 전시·공모전 도전, history-entry.opt3 스타일) -->
-    <button class="history-entry opt3" id="historyEntry" type="button" aria-label="첫 전시·공모전 도전을 기다리며 — 은재의 첫 전시와 수상 기록">
-      <span class="history-entry-body">
-        <span class="history-entry-title">🌱 첫 전시·공모전 도전을 기다리며</span>
-        <span class="history-entry-sub">은재의 첫 전시와 수상 기록이 이곳에 채워질 거예요</span>
-      </span>
-      <span class="history-entry-go" aria-hidden="true">보기 ›</span>
-    </button>
 
     <!-- Share actions -->
     <div class="share-bar" aria-label="리포트 공유">
@@ -737,12 +726,16 @@
     <section class="tab-panel active" id="tab-overview">
       <div class="card">
         <h3 class="card-title">🎨 이번 기간 대표 작품 <span class="archive-tag">2026.10.01 ~ 2026.12.31</span></h3>
-        <p class="card-sub">이번 기간에 만든 작품 2점이에요. 사진을 누르면 크게 보고 저장할 수 있어요. (공식 제목이 없는 작품은 소재 이름으로 표기했어요.)</p>
+        <p class="card-sub">이번 기간에 만든 작품 3점이에요. 사진을 누르면 크게 보고 저장할 수 있어요. (공식 제목이 없는 작품은 소재 이름으로 표기했어요.)</p>
         <div class="gallery-grid" id="galleryGrid"></div>
       </div>
 
       <div class="card">
         <h3 class="card-title">💬 이번 기간, 가장 빛났던 순간</h3>
+        <div class="highlight-box" style="margin-bottom: 10px;">
+          <p class="quote-text">“평면으로그린 거리 위에 입체적인 요소들을 더하면서 평면과 입체가 함께 어우러지는 작품으로 발전시켰어요”</p>
+          <p class="quote-note">10월 3일 — 신혜림 작가의 작품을 재구성한 3D 프린트 페인팅으로 캐나다의 거리 풍경을 완성했어요. 작은 입체물을 하나씩 만들고 채색해 다시 화면 안에 구성하며 긴 작업을 끝까지 마무리했습니다.</p>
+        </div>
         <div class="highlight-box" style="margin-bottom: 10px;">
           <p class="quote-text">“제가 은재를 ‘작가’라고 표현하는 이유는 자신만의 생각과 표현 방식이 독특하고…”</p>
           <p class="quote-note">11월 14일 — 캔버스 세밀화와 인물 수채화 작업을 병행하며, 작품을 대하는 태도와 창작에 대한 진지함 등 작가로서의 소양을 충분히 갖추고 있다고 느꼈다고 전했어요.</p>
@@ -760,6 +753,31 @@
       <div class="card">
         <h3 class="card-title">🧭 이번 기간 작품 흐름 한눈에</h3>
         <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-dot special"></div>
+            <div class="tl-date">2026.10.03 (토)</div>
+            <div class="tl-text">《캐나다의 거리 풍경》 — 3D 프린트 페인팅 완성 (출석)</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-date">2026.10.10 (토)</div>
+            <div class="tl-text">유니콘을 주제로 양말·신발 디자인 창작 (출석)</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-date">2026.10.17 (토)</div>
+            <div class="tl-text">유니콘 창작화 캔버스 채색 시작 (출석)</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-date">2026.10.24 (토)</div>
+            <div class="tl-text">유니콘 캔버스 창작화 채색 이어가기 (출석)</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-date">2026.10.30 (금)</div>
+            <div class="tl-text">보강 수업 (보강 출석)</div>
+          </div>
           <div class="tl-item">
             <div class="tl-dot special"></div>
             <div class="tl-date">2026.11.07 (토)</div>
@@ -781,15 +799,15 @@
             <div class="tl-text">《금발 제복 인물화》 — 얼굴과 머리카락 다듬어 완성 (출석)</div>
           </div>
         </div>
-        <p class="card-sub" style="margin:10px 0 0;">이번 10~12월 기간에는 11월 7일~12월 26일 수업 4회에 참여했어요(11월 2 · 12월 2). 10월 31일과 12월 27일~1월 2일은 5주차 휴강 기간(보강만 진행), 센터 겨울방학은 12월 30일~1월 1일이에요. 다음 수업 일정은 ‘출석·일정’ 탭에 있어요.</p>
+        <p class="card-sub" style="margin:10px 0 0;">이번 10~12월 기간에는 10월 3일~12월 26일 수업 9회에 참여했어요(10월 5 · 11월 2 · 12월 2). 10월 31일과 12월 27일~1월 2일은 5주차 휴강 기간(보강만 진행), 센터 겨울방학은 12월 30일~1월 1일이에요. 다음 수업 일정은 ‘출석·일정’ 탭에 있어요.</p>
       </div>
     </section>
 
     <!-- TAB 2: 작품·브리핑 -->
     <section class="tab-panel" id="tab-works">
       <div class="card">
-        <h3 class="card-title">📝 선생님 수업 브리핑 전체 기록 <span class="archive-tag">누적 4회</span></h3>
-        <p class="card-sub">카카오 채널로 보내드린 은재의 수업 브리핑을 날짜순으로 모았어요. 2026년 11월 7일~12월 26일, 총 4개 브리핑이에요.</p>
+        <h3 class="card-title">📝 선생님 수업 브리핑 전체 기록 <span class="archive-tag">누적 8회</span></h3>
+        <p class="card-sub">카카오 채널로 보내드린 은재의 수업 브리핑을 날짜순으로 모았어요. 2026년 10월 3일~12월 26일, 총 8개 브리핑이에요.</p>
         <div id="briefingList" style="display:flex; flex-direction:column; gap:12px;"></div>
       </div>
     </section>
@@ -804,20 +822,20 @@
           <span class="sera-legend-item r"><b>R</b> Resilience <em>도전 · 끝까지 해내는 힘 · 과정의 태도</em></span>
           <span class="sera-legend-item a"><b>A</b> Achievement <em>기법 습득 · 작품 완성 · 수상·전시 성취</em></span>
         </div>
-        <p class="card-sub" style="margin:0 0 12px;">점수 대신 2026년 11월 7일~12월 26일 수업 기록과 브리핑을 바탕으로 10~12월 과정의 배움을 SERA의 네 가지 성장 영역으로 정리했어요. 11월 7일~12월 26일 4회 수업 기록이 이번 기간 기록이에요.</p>
+        <p class="card-sub" style="margin:0 0 12px;">점수 대신 2026년 10월 3일~12월 26일 수업 기록과 브리핑을 바탕으로 10~12월 과정의 배움을 SERA의 네 가지 성장 영역으로 정리했어요. 10월 3일~12월 26일 9회 수업 기록이 이번 기간 기록이에요.</p>
         <div class="sera-list">
           <div class="sera-card s">
             <div class="sera-head">
               <span class="sera-badge" aria-hidden="true">S</span>
               <span class="sera-label"><span class="sera-en">Story</span><span class="sera-ko">스토리</span></span>
-              <span class="sera-date">11/7 · 11/14 · 12/19 · 12/26</span>
+              <span class="sera-date">10/3 · 10/10 · 10/17 · 11/7 · 11/14 · 12/19 · 12/26</span>
             </div>
-            <p class="sera-title">‘작가’의 시선으로 그린 두 인물 — 좋아하는 캐릭터를 재료에 맞게</p>
-            <p class="sera-desc">좋아하는 캐릭터를 캔버스에 아크릴로, 금발의 제복 인물을 종이에 색연필로 담았어요. 캔버스에서는 인물의 의상과 다리의 움직임, 색의 대비를 살펴보며 채색을 이어 갔고, 제복 인물에서는 인물의 비례와 시선을 잡고 배경 기둥과 아치 밑그림으로 원근감을 살리는 구도를 연습했습니다. 선생님은 은재를 ‘작가’라고 표현하며 자신만의 생각과 표현 방식이 독특하고 작품을 대하는 태도와 창작에 대한 진지함이 작가의 소양이라고 전했어요.</p>
+            <p class="sera-title">캐나다의 거리 풍경에서 금발 제복 인물까지 — 좋아하는 것을 재료에 맞게</p>
+            <p class="sera-desc">10월에는 신혜림 작가의 작품을 재구성한 3D 프린트 페인팅으로 캐나다의 거리 풍경을 완성했어요. 상상 속 유니콘을 양말과 신발 디자인으로, 이어서 캔버스 창작화로 표현했고, 좋아하는 캐릭터를 캔버스에 아크릴로, 금발의 제복 인물을 종이에 색연필로 담았습니다. 캔버스에서는 인물의 의상과 다리의 움직임, 색의 대비를 살펴보며 채색을 이어 갔고, 제복 인물에서는 인물의 비례와 시선을 잡고 배경 기둥과 아치 밑그림으로 원근감을 살리는 구도를 연습했어요. 선생님은 은재를 ‘작가’라고 표현하며 자신만의 생각과 표현 방식이 독특하고 작품을 대하는 태도와 창작에 대한 진지함이 작가의 소양이라고 전했습니다.</p>
             <div class="tag-row">
               <span class="tag">#이야기구성</span>
               <span class="tag">#캐릭터표현</span>
-              <span class="tag">#인물구도</span>
+              <span class="tag">#입체표현</span>
               <span class="tag">#자기표현</span>
             </div>
           </div>
@@ -825,13 +843,13 @@
             <div class="sera-head">
               <span class="sera-badge" aria-hidden="true">E</span>
               <span class="sera-label"><span class="sera-en">Empathy</span><span class="sera-ko">공감</span></span>
-              <span class="sera-date">11/7 · 11/14 · 12/19 · 12/26</span>
+              <span class="sera-date">10/3 · 10/10 · 10/17 · 10/24 · 12/19 · 12/26</span>
             </div>
-            <p class="sera-title">자료를 오래 관찰하며 옮기는 힘 — 눈빛과 머리카락의 결까지</p>
-            <p class="sera-desc">금발 인물의 푸른 눈동자와 머리카락의 결, 옷깃의 금빛 테두리까지 세밀하게 살폈어요. 빛의 방향에 따라 피부의 밝고 어두운 면을 색연필의 강약으로 나누고, 머리카락의 흐름을 따라 선을 겹쳐 명암 대비와 질감을 살렸습니다. 캔버스에서는 형태와 질감을 꼼꼼하게 관찰하며 섬세한 표현력을 길렀어요.</p>
+            <p class="sera-title">자료를 오래 관찰하며 옮기는 힘 — 입체물의 굴곡과 눈빛·머리카락의 결까지</p>
+            <p class="sera-desc">3D 프린트 페인팅에서는 입체물의 앞·옆면과 굴곡까지 생각하며 색을 입혀야 했고, 캔버스에서는 형태와 질감을 꼼꼼하게 관찰하며 섬세한 표현력을 길렀어요. 금발 인물의 푸른 눈동자와 머리카락의 결, 옷깃의 금빛 테두리까지 세밀하게 살폈고, 빛의 방향에 따라 피부의 밝고 어두운 면을 색연필의 강약으로 나누고 머리카락의 흐름을 따라 선을 겹쳐 명암 대비와 질감을 살렸습니다. 유니콘 디자인에서는 상상 속 동물을 일상에서 사용하는 물건에 연결해 자신만의 아이디어로 구체화했어요.</p>
             <div class="tag-row">
               <span class="tag">#관찰력</span>
-              <span class="tag">#인물표현</span>
+              <span class="tag">#입체표현</span>
               <span class="tag">#명암대비</span>
               <span class="tag">#질감</span>
             </div>
@@ -840,10 +858,10 @@
             <div class="sera-head">
               <span class="sera-badge" aria-hidden="true">R</span>
               <span class="sera-label"><span class="sera-en">Resilience</span><span class="sera-ko">회복탄력성</span></span>
-              <span class="sera-date">11/14 · 12/19 · 12/26</span>
+              <span class="sera-date">10/3 · 10/17 · 10/24 · 11/14 · 12/19 · 12/26</span>
             </div>
-            <p class="sera-title">한 인물을 오래 들여다보며 다듬어 가는 끈기와 집중력</p>
-            <p class="sera-desc">여러 주에 걸쳐 한 인물을 채워 가며 스스로 색의 순서를 정하고 작은 장식까지 정성껏 다듬었어요. 한 인물을 오래 들여다보며 다듬어 가는 과정에서 끈기와 집중력이 자랐고, 섬세한 표현을 스스로 깎아 가는 경험이 그림의 자신감이 되었습니다. 미술을 부담스럽게 느끼기보다 즐기면서 자신만의 작품 세계를 만들어 가도록 작품의 방향과 선택을 존중하며 함께했어요.</p>
+            <p class="sera-title">긴 작업을 끝까지, 스스로 고치며 다듬는 끈기와 집중력</p>
+            <p class="sera-desc">긴 작업이었던 3D 프린트 페인팅을 끝까지 완성하며 성취감을 맛보았고, 캔버스 채색에서는 펜보다 어려운 붓으로 도전해 보고 싶다고 할 만큼 스스로의 표현을 고집하며 마음에 들지 않는 부분을 다시 살펴 고쳤어요. 여러 주에 걸쳐 한 인물을 채워 가며 스스로 색의 순서를 정하고 작은 장식까지 정성껏 다듬은 과정에서 끈기와 집중력이 자랐고, 미술을 부담스럽게 느끼기보다 즐기면서 자신만의 작품 세계를 만들어 가도록 작품의 방향과 선택을 존중하며 함께했어요.</p>
             <div class="tag-row">
               <span class="tag">#끝까지</span>
               <span class="tag">#집중력</span>
@@ -855,14 +873,14 @@
             <div class="sera-head">
               <span class="sera-badge" aria-hidden="true">A</span>
               <span class="sera-label"><span class="sera-en">Achievement</span><span class="sera-ko">성취</span></span>
-              <span class="sera-date">11/7 · 11/14 · 12/19 · 12/26</span>
+              <span class="sera-date">10/3 · 11/14 · 12/19 · 12/26</span>
             </div>
-            <p class="sera-title">캔버스 아크릴 인물화와 금발 제복 인물화 완성</p>
-            <p class="sera-desc">캔버스 아크릴화에서는 인물의 의상과 다리의 움직임, 색의 대비를 살펴보며 아크릴의 선명한 표현을 경험했고, 금발 제복 인물화에서는 색연필의 강약으로 검은 제복과 피부의 명암 대비, 금빛 장식의 질감과 양감을 표현했어요. 짙은 색과 금빛의 대비를 구스타프 클림트의 화려한 장식미에, 인물의 시선을 레오나르도 다빈치에 빗대어 칭찬해 주셨습니다.</p>
+            <p class="sera-title">《캐나다의 거리 풍경》 3D 프린트 페인팅과 두 인물화 완성</p>
+            <p class="sera-desc">《캐나다의 거리 풍경》 3D 프린트 페인팅으로 평면과 입체가 어우러지는 작품을 완성했고, 캔버스 아크릴화에서는 인물의 의상과 다리의 움직임, 색의 대비를 살펴보며 아크릴의 선명한 표현을 경험했어요. 금발 제복 인물화에서는 색연필의 강약으로 검은 제복과 피부의 명암 대비, 금빛 장식의 질감과 양감을 표현했고, 짙은 색과 금빛의 대비를 구스타프 클림트의 화려한 장식미에, 인물의 시선을 레오나르도 다빈치에 빗대어 칭찬해 주셨습니다.</p>
             <div class="tag-row">
+              <span class="tag">#3D프린트페인팅</span>
               <span class="tag">#아크릴</span>
               <span class="tag">#색연필</span>
-              <span class="tag">#인물화</span>
               <span class="tag">#작품완성</span>
             </div>
           </div>
@@ -883,7 +901,7 @@
           <img class="sched-img" id="schedImg" src="" alt="">
         </button>
         <p class="sched-cap" id="schedCap"></p>
-        <p class="sched-legend"><span class="sched-legend-ring" aria-hidden="true"></span>주황 동그라미 = 출석일 (10~12월 4회)</p>
+        <p class="sched-legend"><span class="sched-legend-ring" aria-hidden="true"></span>주황 동그라미 = 출석일 (10~12월 9회)</p>
       </div>
 
       <div class="card">
@@ -895,7 +913,7 @@
           </div>
           <div class="info-box">
             <div class="info-lbl">이번 기간 출석 (10/1~2026.12.31)</div>
-            <div class="info-val">4회 출석(11월 2 · 12월 2)</div>
+            <div class="info-val">9회 출석(10월 5 · 11월 2 · 12월 2)</div>
           </div>
           <div class="info-box">
             <div class="info-lbl">수업 시간</div>
@@ -903,12 +921,17 @@
           </div>
           <div class="info-box">
             <div class="info-lbl">수상 또는 주요 과정</div>
-            <div class="info-val">캔버스 아크릴 인물화 · 《금발 제복 인물화》 색연필 인물화</div>
+            <div class="info-val">《캐나다의 거리 풍경》 3D 프린트 페인팅 · 《캔버스 아크릴 인물화》 · 《금발 제복 인물화》 색연필 인물화</div>
           </div>
         </div>
         <div style="margin-top:14px;">
           <div class="info-lbl">출석 기록 (10~12월)</div>
           <div class="date-chips">
+            <span class="date-chip">10월 3일 · 출석</span>
+            <span class="date-chip">10월 10일 · 출석</span>
+            <span class="date-chip">10월 17일 · 출석</span>
+            <span class="date-chip">10월 24일 · 출석</span>
+            <span class="date-chip">10월 30일 · 보강 출석</span>
             <span class="date-chip">11월 7일 · 출석</span>
             <span class="date-chip">11월 14일 · 출석</span>
             <span class="date-chip">12월 19일 · 출석</span>
@@ -946,10 +969,17 @@
         <h3 class="card-title">🏆 이번 기간 빛나는 성취</h3>
         <div style="display:flex; flex-direction:column; gap:10px;">
           <div class="award-card">
+            <div class="award-icon">🍁</div>
+            <div>
+              <p class="award-title">《캐나다의 거리 풍경》 — 3D 프린트 페인팅</p>
+              <p class="award-desc">신혜림 작가의 작품을 재구성해 캐나다의 거리 풍경을 완성했어요. 평면 위에 입체 인물을 더해 실제 공간이 화면 밖으로 확장되는 듯한 작품입니다. (10/3)</p>
+            </div>
+          </div>
+          <div class="award-card">
             <div class="award-icon">🎨</div>
             <div>
               <p class="award-title">《캔버스 아크릴 인물화》 — 캔버스에 아크릴로 채색</p>
-              <p class="award-desc">좋아하는 캐릭터의 의상과 다리의 움직임, 색의 대비를 살펴보며 아크릴 물감으로 채색한 작품. (11/7~11/14)</p>
+              <p class="award-desc">좋아하는 캐릭터의 의상과 다리의 움직임, 색의 대비를 살펴보며 아크릴 물감으로 채색한 작품. (10/17~11/14)</p>
             </div>
           </div>
           <div class="award-card">
@@ -1013,8 +1043,8 @@
           <div class="step-card">
             <div class="step-num">3</div>
             <div>
-              <p class="step-title">다양한 재료로 좋아하는 캐릭터 표현하기</p>
-              <p class="step-desc">캔버스 아크릴과 색연필로 좋아하는 캐릭터를 표현한 경험을 바탕으로, 여러 재료의 선명함과 투명함을 살려 자신만의 작품 세계를 넓혀요.</p>
+              <p class="step-title">다양한 재료로 상상 속 캐릭터 표현하기</p>
+              <p class="step-desc">3D 프린트 페인팅, 캔버스 아크릴, 색연필과 디자인 활동으로 상상 속 유니콘과 좋아하는 캐릭터를 표현한 경험을 바탕으로, 여러 재료의 선명함과 입체감을 살려 자신만의 작품 세계를 넓혀요.</p>
             </div>
           </div>
         </div>
@@ -1024,7 +1054,7 @@
         <h3 class="card-title">💌 선생님 피드백</h3>
         <div class="highlight-box">
           <p class="quote-text" style="font-size:13.5px; line-height:1.65;">
-            은재는 2026년 11월 7일부터 12월 26일까지 4회 수업에 참여하며 좋아하는 캐릭터를 캔버스에 아크릴로, 금발의 제복 인물을 종이에 색연필로 담았어요.<br>캔버스 작품에서는 인물의 의상과 다리의 움직임, 색의 대비를 살펴보며 채색을 이어 갔고, 금발 제복 인물화에서는 자료를 관찰하며 푸른 눈동자와 머리카락의 결, 옷깃의 금빛 테두리까지 세밀하게 살폈습니다. 색연필의 강약을 조절해 겹겹이 쌓으며 검은 제복과 피부의 명암 대비, 금빛 장식의 질감과 양감을 익혔고, 얼굴과 머리카락을 한 올씩 다듬어 완성했어요.<br>제가 은재를 ‘작가’라고 표현하는 이유는 자신만의 생각과 표현 방식이 독특하고, 작품을 대하는 태도와 창작에 대한 진지함이 작가로서의 소양이라고 느끼기 때문입니다. 은재를 많이 칭찬해 주세요!
+            은재는 2026년 10월 3일부터 12월 26일까지 9회 수업에 참여하며 캐나다의 거리 풍경을 3D 프린트 페인팅으로 완성하고, 상상 속 유니콘 캐릭터를 캔버스에 아크릴로, 금발의 제복 인물을 종이에 색연필로 담았어요.<br>캔버스 작품에서는 인물의 의상과 다리의 움직임, 색의 대비를 살펴보며 채색을 이어 갔고, 금발 제복 인물화에서는 자료를 관찰하며 푸른 눈동자와 머리카락의 결, 옷깃의 금빛 테두리까지 세밀하게 살폈습니다. 색연필의 강약을 조절해 겹겹이 쌓으며 검은 제복과 피부의 명암 대비, 금빛 장식의 질감과 양감을 익혔고, 얼굴과 머리카락을 한 올씩 다듬어 완성했어요.<br>제가 은재를 ‘작가’라고 표현하는 이유는 자신만의 생각과 표현 방식이 독특하고, 작품을 대하는 태도와 창작에 대한 진지함이 작가로서의 소양이라고 느끼기 때문입니다. 은재를 많이 칭찬해 주세요!
           </p>
           <p class="quote-note" style="text-align:right; margin-top:8px;">— 귀큰여우창작소 선생님 (2026년 10~12월 브리핑 기준)</p>
         </div>
@@ -1059,52 +1089,92 @@
 const ARTWORKS = [
   {
     "id": 1,
-    "date": "2026.11.14",
-    "title": "《캔버스 아크릴 인물화》 — 캔버스에 아크릴로 채색",
-    "desc": "좋아하는 캐릭터를 캔버스에 아크릴 물감으로 채색한 인물화. 검은 모자와 분홍빛 긴 머리카락, 하얗게 펼친 날개, 그물 스타킹과 부츠까지 인물의 의상과 다리의 움직임, 색의 대비를 살펴보며 채색을 이어 갔어요. 아크릴은 색이 선명하고 덧칠이 가능해 강렬한 색감과 질감을 표현하기 좋은 재료입니다. (11월 7일~11월 14일)",
-    "src": "assets/yuneunjae/01_2026-11-14-캔버스-아크릴-인물화.jpg?v=20261229"
+    "date": "2026.10.03",
+    "title": "《캐나다의 거리 풍경》 — 3D 프린트 페인팅",
+    "desc": "신혜림 작가의 작품을 재구성해 캐나다의 거리 풍경을 완성한 3D 프린트 페인팅. 평면으로 그린 건물과 거리 풍경 위에 입체적인 인물들을 하나씩 만들고 채색해 다시 화면 안에 구성했어요. 입체물의 앞·옆면과 굴곡까지 생각하며 색을 입혀, 실제 공간이 화면 밖으로 확장되는 듯한 입체와 평면이 어우러진 작품입니다. (10월 3일 완성)",
+    "src": "assets/yuneunjae/01_2026-10-03-캐나다의-거리-풍경.jpg?v=20261230"
   },
   {
     "id": 2,
+    "date": "2026.11.14",
+    "title": "《캔버스 아크릴 인물화》 — 캔버스에 아크릴로 채색",
+    "desc": "좋아하는 캐릭터를 캔버스에 아크릴 물감으로 채색한 인물화. 검은 모자와 분홍빛 긴 머리카락, 하얗게 펼친 날개, 그물 스타킹과 부츠까지 인물의 의상과 다리의 움직임, 색의 대비를 살펴보며 채색을 이어 갔어요. 아크릴은 색이 선명하고 덧칠이 가능해 강렬한 색감과 질감을 표현하기 좋은 재료입니다. (10월 17일~11월 14일)",
+    "src": "assets/yuneunjae/02_2026-11-14-캔버스-아크릴-인물화.jpg?v=20261230"
+  },
+  {
+    "id": 3,
     "date": "2026.12.26",
     "title": "《금발 제복 인물화》 — 색연필 인물화",
     "desc": "자료를 관찰하며 금발의 인물이 검은 제복과 붉은 띠, 금빛 견장과 훈장을 두른 모습을 색연필로 채색한 인물화. 푸른 눈동자와 머리카락의 결, 옷깃의 금빛 테두리까지 세밀하게 살렸고, 색연필의 강약을 조절해 겹겹이 쌓으며 검은 제복과 피부의 명암 대비, 금빛 장식의 질감과 양감을 표현했어요. 배경 기둥과 아치 밑그림으로 원근감을 살리는 구도 연습도 했습니다. (11월 7일 연필 스케치 → 12월 19일 색연필 채색 → 12월 26일 얼굴과 머리카락 다듬어 완성)",
-    "src": "assets/yuneunjae/02_2026-12-26-금발-제복-인물화.jpg?v=20261229"
+    "src": "assets/yuneunjae/03_2026-12-26-금발-제복-인물화.jpg?v=20261230"
   }
 ];
 
 const BRIEFINGS = [
   {
+    "date": "2026.10.03 (토)",
+    "title": "《캐나다의 거리 풍경》 3D 프린트 페인팅 완성 — 평면 위에 입체를 더하다",
+    "body": "어머님 안녕하세요. 😊\n\n은재는 신혜림 작가의 작품을재구성 한 3D 프린트 페인팅 작업으로 캐나다의 거리 풍경을 완성했습니다. 🇨🇦🎨 평면으로그린 거리 위에 입체적인 요소들을 더하면서 평면과 입체가 함께 어우러지는 작품으로 발전시켰어요.\n\n그동안 배경을그리고, 작은 입체물들을 하나씩 만들고 채색해 다시 화면 안에 구성하는 과정까지 꽤 긴 여행이었습니다. ^^ 특히 은재는작은 형태를 섬세하게 다루고 표현하는 데 강점이 있어, 이번 작업에서도 세밀한 부분까지 집중해서 완성도를 높여주었습니다.\n\n3D 프린트 페인팅은 평면에 색을 칠하는 것과 달리 입체물의 앞·옆면과 굴곡까지 생각하며 색을 입혀야 합니다.완성된 입체물들을 거리 풍경과 연결하면서 실제 공간이 화면 밖으로 확장되는 듯한 재미도 경험해보았어요.\n\n긴 작업이었지만 끝까지 완성하고 나니 은재도 성취감이 컸을 것 같습니다. 😊 하나의 작품을 오랜 시간 끌고 가며 마지막까지 완성해낸 경험도 은재에게 좋은 힘이 될 것 같아요. 많이 칭찬해 주세요.♡",
+    "imgId": 1,
+    "special": true
+  },
+  {
+    "date": "2026.10.10 (토)",
+    "title": "유니콘 양말·신발 디자인 — 상상 속 동물을 일상의 물건으로",
+    "body": "어머님 안녕하세요. 😊\n\n은재는 오늘 유니콘을 주제로양말과 신발 디자인을 진행했습니다. 🦄🧦👟\n\n감기로 컨디션이 좋지 않아 ㅠ 은재가즐겁게 참여할 수 있는 소재를 찾아 디자인 활동으로 이어가 보았습니다.\n\n그런데 완성되어가는 디자인이 정말 재미있고 독특하더라고요. ^^ 유니콘이라는 상상 속 동물을 양말과 신발에 연결해 은재만의 개성 있는 디자인으로 표현하고 있습니다.\n\n이번 작업은 단순히 예쁜 그림을 그리는 것이 아니라, 하나의 소재를 일상에서 사용하는 물건에 적용해보는 디자인 활동입니다. 형태와 색, 장식의 조화를 생각하면서 자신만의 아이디어를 구체화하는 과정이에요.\n\n특히 은재는 익숙한 소재도 자신만의 시선으로 새롭게 표현하는 창의력이 돋보입니다. 정해진 모양을 따라 그리기보다 스스로 상상하고 변형해 독특한 결과물을 만들어내는 점이 참 좋아요.\n\n오늘은 컨디션을 고려해 즐겁게 작업하는 데 중점을 두었는데, 오히려 은재만의 재미있는 아이디어를 발견할 수 있었던 시간이었습니다. 😊\n\n감기 얼른 낫고 건강한 모습으로 만나길 바랍니다. 은재의 독특하고 사랑스러운 디자인도 기대해주세요.♡",
+    "imgId": 2,
+    "special": true
+  },
+  {
+    "date": "2026.10.17 (토)",
+    "title": "유니콘 창작화 캔버스 채색 시작 — 붓으로 도전해 보고 싶다는 은재",
+    "body": "어머님 안녕하세요. 😊\n\n은재는 지난주에 스케치해두었던 유니콘 창작화를 캔버스로 옮겨 채색하고 있습니다. 🦄🎨\n\n자신이 상상한 유니콘을 캔버스에 표현하며 형태와 색의 조화를 생각해보는 작업이에요.\n\n채색하는 과정에서 마음에 들지 않는 부분이 있어 스스로수정을 시작했고, 그러다 보니 오늘은 진도가 많이 나가지는 못했습니다.\n\n특히 세밀한 부분은 펜을 활용하면 조금 더쉽게 표현할 수 있어 권유해보았는데, 은재는 꼭 붓으로 도전해보고 싶다고 하네요. ^^\n\n붓은 펜보다 선의 굵기와 물감의 양을 조절하기 어려워 섬세한 표현에 더 많은 집중력이 필요합니다. 하지만 그만큼 붓을 다루는 힘과 손의 조절 능력을키울 수 있는 좋은 연습이기도 합니다.\n\n완성 속도보다는 은재가 스스로 만족할 수 있는 표현을 찾아가는 과정에 의미를 두고 있습니다. 다만 수정이 부담으로 이어지지 않도록 적절히 도와주면서, 그림 그리는 즐거움도 함께 지켜가겠습니다.😊♡",
+    "imgId": 2,
+    "special": true
+  },
+  {
+    "date": "2026.10.24 (토)",
+    "title": "유니콘 캔버스 창작화 채색 이어가기 — 스스로 고치며 색의 조화를 고민",
+    "body": "어머님 안녕하세요. 😊전화 드렸는데 바쁘신 듯 통화가 안되었습니다. \n\n은재는 이번 공모전 참여를 원하지 않아 해서요.^^'' 본인의 의견을 존중하고, 지난주부터 작업하던 유니콘 캔버스 창작화의 채색을 이어가고 있습니다. 🎨🦄\n\n자신이 상상한 유니콘을 중심으로 색을 입히며, 원하는 분위기와 표현을 찾아가는 과정이에요.\n\n은재는 자신이 표현하고 싶은 모습이 분명해서 마음에 들지 않는 부분은 다시 살펴보고 수정하며 작업하고 있습니다.\n\n이러한 과정에서 색의 조화와 구성을 고민하고, 원하는 표현을 위해 여러 방법을 시도하는 경험을 쌓고 있어요.\n\n무엇보다 자신의 생각을 이야기하고 스스로 선택하는 과정도 미술에서 중요한 배움이라고 생각합니다.\n\n은재가 부담 없이 즐겁게 작업하면서 자신만의 작품을 완성할 수 있도록 차근차근 지도하겠습니다.😊♡",
+    "imgId": 2,
+    "special": true
+  },
+  {
     "date": "2026.11.07 (토)",
     "title": "캔버스 아크릴화 채색 · 웹툰 주인공 인물 스케치",
     "body": "어머님 안녕하세요. 😊\n\n은재는 오늘 캔버스 아크릴화와 웹툰 주인공 수채화 작업을 병행하며 즐겁게 수업했습니다. 🎨\n\n캔버스 작품에서는 인물의 의상과 다리의 움직임, 색의 대비를 살펴보며 아크릴 물감으로 채색을 이어가고 있어요.\n\n아크릴은 색이 선명하고 덧칠이 가능해 강렬한 색감과 질감을 표현하기 좋은 재료입니다.\n\n한편 웹툰 주인공 작업에서는 인물의 얼굴 비율과 눈매, 머리카락의 흐름, 의상의 장식까지 세밀하게 관찰하며 연필 스케치를 진행하고 있습니다.\n\n앞으로 수채화로 채색하면서 물의 양과 붓의 터치를 조절해 맑은 색감과 자연스러운 명암을 표현해볼 예정이고요.\n\n서로 다른 두 작품을 통해 아크릴의 선명한 표현과 수채화의 투명한 표현을 경험하고, 인물의 형태와 캐릭터 디자인도 함께 배워가는 과정입니다.\n\n앞으로 AI 시대에 더욱 중요해질 이야기 구성 능력과 공감 능력, 어려움을 극복하는 회복탄력성, 스스로 완성하며 느끼는 성취감을 예술 활동 속에서 경험하도록 지도하겠습니다.\n\n은재가 좋아하는 캐릭터를 다양한 재료로 표현하며 자신만의 개성과 표현력을 넓혀갈 수 있도록 지도하겠습니다. 😊♡",
-    "imgId": 1,
+    "imgId": 2,
     "special": true
   },
   {
     "date": "2026.11.14 (토)",
     "title": "캔버스 세밀화와 웹툰 인물 수채화 — 은재를 ‘작가’라고 부르는 이유",
     "body": "어머님 안녕하세요. 😊\n\n은재는 현재 캔버스 세밀화와 웹툰 인물 수채화 작업을 병행하며 다양한 미술 활동을 이어가고 있습니다. 🎨\n\n캔버스 세밀화에서는 형태와 질감을 꼼꼼하게 관찰하며 섬세한 표현력을 기르고, 웹툰 인물 수채화에서는 캐릭터의 표정과 색채, 자연스러운 명암 표현을 배워가고 있어요.\n\n제가 은재를 ‘작가’라고 표현하는 이유는 자신만의 생각과 표현 방식이 독특하고, 작품을 대하는 태도와 창작에 대한 진지함 등 작가로서의 소양을 충분히 갖추고 있다고 느끼기 때문입니다. 😊 무엇보다 은재가 미술을 부담스럽게 느끼기보다 즐기면서 자신만의 작품 세계를 만들어가는 것이 중요하다고 생각합니다. 그래서 필요한 미술 지식과 표현 방법은 안내하되, 작품의 방향과 선택은 은재의 생각을 존중하며 수업을 진행하고 있어요.\n\n요즘은 은재의 표정도 한결 편안해 보여 참 반갑습니다. 사춘기를 지나며 마음도 조금씩 안정되어 가는 것은 아닐까 조심스럽게 생각해봅니다.\n\n앞으로도 은재의 개성과 생각을 존중하며, 작가로서 자신만의 작품 세계를 자유롭게 펼쳐갈 수 있도록 응원하겠습니다. 이번 완성 작품도 선생님들 모두 기대하고있답니다.😊♡",
-    "imgId": 1,
+    "imgId": 2,
     "special": true
   },
   {
     "date": "2026.12.19 (토)",
     "title": "《금발 제복 인물화》 색연필 채색 — 검은 제복과 금빛 장식, 푸른 눈동자",
     "body": "어머님 안녕하세요. 😊 은재는 자료를 관찰하며 금발의 인물이 검은 제복과 붉은 띠, 금빛 견장과 훈장을 두른 모습을 색연필로 채색했습니다. 푸른 눈동자와 머리카락의 결, 옷깃의 금빛 테두리까지 세밀하게 살렸어요.\n\n색연필의 강약을 조절해 겹겹이 쌓으며 검은 제복과 피부의 명암 대비, 금빛 장식의 질감과 양감을 익혔습니다. 인물의 비례와 시선을 잡고, 배경 기둥과 아치 밑그림으로 원근감을 살리는 구도 연습도 했어요. 짙은 색과 금빛의 대비는 구스타프 클림트의 화려한 장식미를 떠올리게 합니다.\n\n한 인물을 채워 가며 스스로 색의 순서를 정하고 작은 장식까지 정성껏 다듬은 시간이었습니다. 집중과 인내로 자기만의 세계를 빚어 가는 태도가 참 대견합니다. 작품을 향해 나아가는 은재를 많이 칭찬해 주세요. 😊♡",
-    "imgId": 2,
+    "imgId": 3,
     "special": true
   },
   {
     "date": "2026.12.26 (토)",
     "title": "《금발 제복 인물화》 얼굴과 머리카락을 다듬어 완성",
     "body": "어머님 안녕하세요. 😊 은재는 금발 제복 인물화의 얼굴과 머리카락을 색연필로 다듬었습니다. 금발의 머리결을 한 올씩 살리고, 청록빛 눈동자와 눈썹, 입술의 명암을 섬세하게 표현했어요. 금빛 견장과 훈장, 붉은 띠도 한층 빛납니다.\n\n빛의 방향에 따라 피부의 밝고 어두운 면을 색연필의 강약으로 나누고, 머리카락의 흐름을 따라 선을 겹쳐 명암 대비와 질감을 살렸습니다. 표정이 살아나도록 시선과 구도를 잡는 힘도 길렀어요. 인물의 시선을 깊게 담아낸 레오나르도 다빈치처럼, 은재의 인물도 생생합니다.\n\n한 인물을 오래 들여다보며 다듬어 가는 과정에서 끈기와 집중력이 자랐습니다. 섬세한 표현을 스스로 깎아 가는 경험이 그림의 자신감이 됩니다. 자기 속도로 나아가는 힘을 믿어 주세요. 은재를 많이 칭찬해 주세요. 😊♡",
-    "imgId": 2,
+    "imgId": 3,
     "special": true
   }
 ];
 
 const STICKERS = [
+  {
+    "id": "st_canada",
+    "emoji": "🍁",
+    "label": "《캐나다의 거리 풍경》"
+  },
   {
     "id": "st_canvas",
     "emoji": "🎨",
@@ -1133,8 +1203,8 @@ const SCHEDULES = {
     "name": "2026 foxart Autumn",
     "caption": "2026년 9~11월 공식 학원 일정표",
     "title": "《가을 학원 일정표》 2026 foxart Autumn (9~11월) — 출석일 표시",
-    "desc": "2026년 9~11월 공식 학원 일정표예요. 주황 동그라미 표시는 은재의 10~11월 출석일 2회(11/7·11/14)예요.",
-    "src": "assets/yuneunjae/schedule-autumn-checked.png?v=20261229"
+    "desc": "2026년 9~11월 공식 학원 일정표예요. 주황 동그라미 표시는 은재의 10~11월 출석일 7회(10/3·10/10·10/17·10/24·10/30·11/7·11/14)예요.",
+    "src": "assets/yuneunjae/schedule-autumn-checked.png?v=20261230"
   },
   "winter": {
     "label": "겨울 (12~2월)",
@@ -1142,7 +1212,7 @@ const SCHEDULES = {
     "caption": "2026년 12월~2027년 2월 공식 학원 일정표",
     "title": "《겨울 학원 일정표》 2026-2027 foxart Winter (12~2월) — 출석일 표시",
     "desc": "2026년 12월~2027년 2월 공식 학원 일정표예요. 주황 동그라미 표시는 은재의 12월 출석일 2회(12/19·12/26)예요.",
-    "src": "assets/yuneunjae/schedule-winter-checked.png?v=20261229"
+    "src": "assets/yuneunjae/schedule-winter-checked.png?v=20261230"
   }
 };
 
@@ -1315,7 +1385,7 @@ function briefingCard(b, idx) {
 BRIEFINGS.forEach((b, idx) => bList.appendChild(briefingCard(b, idx)));
 
 // Render Stickers (persisted locally)
-let savedStickers = {"st_canvas": true, "st_portrait": true, "st_sketch": true, "st_author": true};
+let savedStickers = {"st_canada": true, "st_canvas": true, "st_portrait": true, "st_sketch": true, "st_author": true};
 try {
   const raw = localStorage.getItem(STICKER_KEY);
   if (raw) savedStickers = JSON.parse(raw);
