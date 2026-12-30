@@ -927,6 +927,8 @@
         <h3 class="card-title">📅 학원 일정표</h3>
         <p class="card-sub">센터 공식 학원 일정표예요. 이미지를 누르면 크게 보고 저장할 수 있어요.</p>
         <div class="sched-chips" role="tablist" aria-label="학원 일정표 선택">
+          <button class="sched-chip" type="button" role="tab" aria-selected="false" data-sched="spring">봄 (3~5월)</button>
+          <button class="sched-chip" type="button" role="tab" aria-selected="false" data-sched="summer">여름 (6~8월)</button>
           <button class="sched-chip active" type="button" role="tab" aria-selected="true" data-sched="autumn">가을 (9~11월)</button>
           <button class="sched-chip" type="button" role="tab" aria-selected="false" data-sched="winter">겨울 (12~2월)</button>
         </div>
@@ -934,7 +936,58 @@
           <img class="sched-img" id="schedImg" src="" alt="">
         </button>
         <p class="sched-cap" id="schedCap"></p>
-        <p class="sched-legend"><span class="sched-legend-ring" aria-hidden="true"></span>동그라미 = 출석일 (10~12월 11회)</p>
+        <p class="sched-legend"><span class="sched-legend-ring" aria-hidden="true"></span><span id="schedLegend">동그라미 = 출석일 (10~12월 11회)</span></p>
+        <p class="sched-cap" style="margin-top:6px;">봄·여름 달력은 2026년 3월 6일~8월 28일 출석 기록이에요. 3~8월 출석은 모두 24회(봄 12회 · 여름 12회)예요.</p>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title">🌸☀️ 봄·여름 출석 기록 (3~8월)</h3>
+        <p class="card-sub">2026년 3~8월 카카오 채널 수업 기록에서 확인한 규리의 출석일이에요. 3~8월 여섯 달 모두 금요일 정규 수업으로 등원했어요.</p>
+        <div class="info-grid">
+          <div class="info-box">
+            <div class="info-lbl">봄 학기 출석 (3~5월)</div>
+            <div class="info-val">12회 출석(3월 4 · 4월 4 · 5월 4)</div>
+          </div>
+          <div class="info-box">
+            <div class="info-lbl">여름 학기 출석 (6~8월)</div>
+            <div class="info-val">12회 출석(6월 4 · 7월 4 · 8월 4)</div>
+          </div>
+        </div>
+        <div style="margin-top:14px;">
+          <div class="info-lbl">봄 출석일 (3~5월 · 12회)</div>
+          <div class="date-chips">
+            <span class="date-chip">3월 6일 · 출석</span>
+            <span class="date-chip">3월 13일 · 출석</span>
+            <span class="date-chip">3월 20일 · 출석</span>
+            <span class="date-chip">3월 27일 · 출석</span>
+            <span class="date-chip">4월 3일 · 출석</span>
+            <span class="date-chip">4월 10일 · 출석</span>
+            <span class="date-chip">4월 17일 · 출석</span>
+            <span class="date-chip">4월 24일 · 출석</span>
+            <span class="date-chip">5월 1일 · 출석</span>
+            <span class="date-chip">5월 8일 · 출석</span>
+            <span class="date-chip">5월 15일 · 출석</span>
+            <span class="date-chip">5월 22일 · 출석</span>
+          </div>
+        </div>
+        <div style="margin-top:14px;">
+          <div class="info-lbl">여름 출석일 (6~8월 · 12회)</div>
+          <div class="date-chips">
+            <span class="date-chip">6월 5일 · 출석</span>
+            <span class="date-chip">6월 12일 · 출석</span>
+            <span class="date-chip">6월 19일 · 출석</span>
+            <span class="date-chip">6월 26일 · 출석</span>
+            <span class="date-chip">7월 3일 · 출석</span>
+            <span class="date-chip">7월 10일 · 출석</span>
+            <span class="date-chip">7월 17일 · 출석</span>
+            <span class="date-chip">7월 24일 · 출석</span>
+            <span class="date-chip">8월 7일 · 출석</span>
+            <span class="date-chip">8월 14일 · 출석</span>
+            <span class="date-chip">8월 21일 · 출석</span>
+            <span class="date-chip">8월 28일 · 출석</span>
+          </div>
+        </div>
+        <p class="card-sub" style="margin:10px 0 0;">※ 5월 29일은 여행 일정으로 결석했고, 7월 31일은 여름방학 5주차 휴강이었어요. 3~8월 24회 출석 중 보강·특강은 없었어요.</p>
       </div>
 
       <div class="card">
@@ -1288,13 +1341,32 @@ const STICKERS = [
 ];
 
 const SCHEDULES = {
+  "spring": {
+    "src": "assets/kimgyuri/schedule-spring-checked.png?v=20261230",
+    "label": "봄 (3~5월)",
+    "name": "2026 foxart Spring",
+    "caption": "2026년 3~5월 공식 학원 일정표",
+    "title": "《봄 학원 일정표》 2026 foxart Spring (3~5월) — 출석일 표시",
+    "desc": "2026년 3~5월 공식 학원 일정표예요. 동그라미 표시는 규리의 봄 학기 출석일 12회(3/6·3/13·3/20·3/27 · 4/3·4/10·4/17·4/24 · 5/1·5/8·5/15·5/22)예요. 5월 29일은 여행 일정으로 결석했어요.",
+    "legend": "3~5월 12회"
+  },
+  "summer": {
+    "src": "assets/kimgyuri/schedule-summer-checked.png?v=20261230",
+    "label": "여름 (6~8월)",
+    "name": "2026 foxart Summer",
+    "caption": "2026년 6~8월 공식 학원 일정표",
+    "title": "《여름 학원 일정표》 2026 foxart Summer (6~8월) — 출석일 표시",
+    "desc": "2026년 6~8월 공식 학원 일정표예요. 동그라미 표시는 규리의 여름 학기 출석일 12회(6/5·6/12·6/19·6/26 · 7/3·7/10·7/17·7/24 · 8/7·8/14·8/21·8/28)예요. 7월 31일은 여름방학 5주차 휴강이었어요.",
+    "legend": "6~8월 12회"
+  },
   "autumn": {
     "src": "assets/kimgyuri/schedule-autumn-checked.png?v=20261228",
     "label": "가을 (9~11월)",
     "name": "2026 foxart Autumn",
     "caption": "2026년 9~11월 공식 학원 일정표",
     "title": "《가을 학원 일정표》 2026 foxart Autumn (9~11월) — 출석일 표시",
-    "desc": "2026년 9~11월 공식 학원 일정표예요. 동그라미 표시는 규리의 10~11월 출석일 8회(10/2·10/16·10/23·10/29·11/6·11/13·11/20·11/27)예요."
+    "desc": "2026년 9~11월 공식 학원 일정표예요. 동그라미 표시는 규리의 10~11월 출석일 8회(10/2·10/16·10/23·10/29·11/6·11/13·11/20·11/27)예요.",
+    "legend": "10~12월 11회"
   },
   "winter": {
     "src": "assets/kimgyuri/schedule-winter-checked.png?v=20261228",
@@ -1302,7 +1374,8 @@ const SCHEDULES = {
     "name": "2026-2027 foxart Winter",
     "caption": "2026년 12월~2027년 2월 공식 학원 일정표",
     "title": "《겨울 학원 일정표》 2026-2027 foxart Winter (12~2월) — 출석일 표시",
-    "desc": "2026년 12월~2027년 2월 공식 학원 일정표예요. 동그라미 표시는 규리의 12월 출석일 3회(12/4·12/11·12/18)예요."
+    "desc": "2026년 12월~2027년 2월 공식 학원 일정표예요. 동그라미 표시는 규리의 12월 출석일 3회(12/4·12/11·12/18)예요.",
+    "legend": "12월 3회"
   }
 };
 
@@ -1345,11 +1418,12 @@ function openArt(id) {
 document.getElementById("modalClose").addEventListener("click", () => modal.classList.remove("open"));
 modal.addEventListener("click", e => { if (e.target === modal) modal.classList.remove("open"); });
 
-// 학원 일정표 (가을 9~11월 · 겨울 12~2월): 칩으로 전환, 이미지 누르면 크게 보기 모달(사진 저장 포함)
+// 학원 일정표 (봄 3~5월 · 여름 6~8월 · 가을 9~11월 · 겨울 12~2월): 칩으로 전환, 이미지 누르면 크게 보기 모달(사진 저장 포함)
 let currentSched = DEFAULT_SCHED;
 const schedImg = document.getElementById("schedImg");
 const schedView = document.getElementById("schedView");
 const schedCap = document.getElementById("schedCap");
+const schedLegend = document.getElementById("schedLegend");
 const schedChips = document.querySelectorAll(".sched-chip");
 function setSchedule(key) {
   const s = SCHEDULES[key];
@@ -1358,6 +1432,7 @@ function setSchedule(key) {
   schedImg.src = s.src;
   schedImg.alt = s.title + " 크게 보기";
   if (schedCap) schedCap.textContent = s.label + " · " + s.name + " — 누르면 크게 보고 저장할 수 있어요.";
+  if (schedLegend && s.legend) schedLegend.textContent = "동그라미 = 출석일 (" + s.legend + ")";
   schedChips.forEach(c => {
     const on = c.dataset.sched === key;
     c.classList.toggle("active", on);
