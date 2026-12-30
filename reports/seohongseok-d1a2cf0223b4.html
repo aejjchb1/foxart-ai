@@ -937,7 +937,7 @@
             <div class="tl-text">2026년 12월 SERA 겨울 특강 신청 (평일 오후 15:00~19:00)</div>
           </div>
         </div>
-        <p class="card-sub" style="margin:10px 0 0;">2024년 2월 17일 첫 수업부터 2026년 12월까지의 누적 기록이에요. 2026년에는 1월 4일과 6월 20일 수업에 참여했고, 5월 30일 AI 미술재능진단 검사와 6월 14일 학부모 상담을 거쳐 12월 SERA 겨울 특강을 신청했어요. 2026년 달력에는 사진과 브리핑으로 확인된 6월 20일 수업을 파란 동그라미로 표시했어요.</p>
+        <p class="card-sub" style="margin:10px 0 0;">2024년 2월 17일 첫 수업부터 2026년 12월까지의 누적 기록이에요. 2026년에는 1월 4일과 6월 20일 수업에 참여했고, 5월 30일 AI 미술재능진단 검사와 6월 14일 학부모 상담을 거쳐 12월 SERA 겨울 특강을 신청했어요. 2026년 달력에는 사진과 브리핑으로 확인된 6월 20일 AI 미술 진단 검사를 파란 동그라미로 표시했어요.</p>
       </div>
     </section>
 
@@ -1043,7 +1043,7 @@
         <p class="sched-cap" id="schedCap"></p>
         <div class="sched-legend">
           <p class="sched-legend-row orange" id="schedLegendOrange" hidden><span class="sched-legend-ring orange" aria-hidden="true"></span>주황 동그라미 = 정규 출석일 (0회)</p>
-          <p class="sched-legend-row blue" id="schedLegendBlue"><span class="sched-legend-ring blue" aria-hidden="true"></span>파란 동그라미 = 1:1 수업 출석일 (1회)</p>
+          <p class="sched-legend-row blue" id="schedLegendBlue"><span class="sched-legend-ring blue" aria-hidden="true"></span>파란 동그라미 = AI 미술 진단 검사 (1회)</p>
           <p class="sched-legend-row none" id="schedLegendNone" hidden>2026년 이 계절에는 표시된 출석일이 없어요</p>
         </div>
       </div>
@@ -1072,7 +1072,7 @@
           <div class="info-lbl">출석 기록 (2026년)</div>
           <div class="date-chips">
             <span class="date-chip">1월 4일 · 출석</span>
-            <span class="date-chip">6월 20일 · 출석 (1:1 수업)</span>
+            <span class="date-chip">6월 20일 · AI 미술 진단 검사</span>
           </div>
         </div>
       </div>
@@ -1551,7 +1551,7 @@ const SCHEDULES = {
     "name": "2026 foxart Summer",
     "caption": "2026년 6~8월 공식 학원 일정표",
     "title": "《여름 학원 일정표》 2026 foxart Summer (6~8월) — 출석일 표시",
-    "desc": "2026년 6~8월 공식 학원 일정표예요. 파란 동그라미 표시는 홍석이의 6월 20일 1:1 수업 출석일 1회예요.",
+    "desc": "2026년 6~8월 공식 학원 일정표예요. 파란 동그라미 표시는 홍석이의 6월 20일 AI 미술 진단 검사 1회예요.",
     "src": "assets/seohongseok/schedule-summer-checked.png?v=20261230",
     "orange": 0,
     "blue": 1
@@ -1643,7 +1643,7 @@ function setSchedule(key) {
   const legendBlue = document.getElementById("schedLegendBlue");
   if (legendBlue) {
     legendBlue.hidden = !s.blue;
-    if (s.blue) legendBlue.innerHTML = '<span class="sched-legend-ring blue" aria-hidden="true"></span>파란 동그라미 = 1:1 수업 출석일 (' + s.blue + '회)';
+    if (s.blue) legendBlue.innerHTML = '<span class="sched-legend-ring blue" aria-hidden="true"></span>파란 동그라미 = AI 미술 진단 검사 (' + s.blue + '회)';
   }
   const legendNone = document.getElementById("schedLegendNone");
   if (legendNone) legendNone.hidden = Boolean(s.orange || s.blue);
