@@ -641,6 +641,51 @@
   }
 
   .pillar-head { flex-wrap: wrap; row-gap: 4px; }
+
+  /* 📈 함께한 수강 여정 (B안: 부드러운 선 그래프) */
+  .journey-card { padding: 15px 16px 13px; }
+  .journey-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .journey-head .card-title { margin: 0; font-size: 15.5px; gap: 5px; }
+  .journey-badge {
+    flex: none; white-space: nowrap; font-size: 10.5px; font-weight: 800; letter-spacing: -0.01em;
+    padding: 3px 9px; border-radius: 999px; line-height: 1.3;
+    background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe;
+  }
+  .journey-sub { margin: 5px 0 10px; font-size: 12px; line-height: 1.4; color: var(--ink-muted); letter-spacing: -0.015em; }
+  .jg-panel {
+    background: #f7fafd; border: 1px solid #e3ebf5; border-radius: 14px;
+    padding: 10px 10px 6px;
+  }
+  .jg-b { padding: 3px 8px 2px 8px; }
+  .jg-b svg { display: block; width: 100%; height: auto; }
+  .jg-items { display: flex; gap: 10px; margin-top: 8px; }
+  .jg-item { display: flex; flex-direction: column; gap: 1px; min-width: 0; line-height: 1.25; }
+  .jg-item + .jg-item { padding-left: 10px; border-left: 1px solid #e6edf5; }
+  .jg-item-t { display: flex; align-items: center; gap: 4px; font-size: 10.5px; font-weight: 800; color: #334155; letter-spacing: -0.02em; white-space: nowrap; }
+  .jg-item-v { font-size: 10px; font-weight: 600; color: #64748b; white-space: nowrap; letter-spacing: -0.01em; }
+  .jg-item-v b { font-weight: 800; }
+  .jg-item-1 .jg-item-v b { color: #2f7cf6; }
+  .jg-item-2 .jg-item-v b { color: #64748b; }
+  .jg-item-3 .jg-item-v b { color: #0e9f8e; }
+  .jg-bullet { width: 8px; height: 8px; border-radius: 50%; flex: none; display: inline-block; }
+  .jg-b1 { background: #2f7cf6; }
+  .jg-b2 { background: repeating-linear-gradient(135deg, #dbe3ed 0 2px, #f5f8fc 2px 4px); border: 1px solid #b9c6d6; box-sizing: border-box; }
+  .jg-b3 { background: linear-gradient(90deg, #2f7cf6, #14b8a6); }
+  .jg-legend { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 5px 14px; margin-top: 8px; font-size: 10.5px; font-weight: 700; color: #64748b; }
+  .jg-lg { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+  .jg-lg-dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+  .jg-lg-active { background: linear-gradient(90deg, #2f7cf6, #14b8a6); }
+  .jg-lg-pause { background: repeating-linear-gradient(135deg, #dde4ed 0 2px, #f8fafc 2px 4px); border: 1px dashed #a9b8ca; box-sizing: border-box; }
+  .jg-lg-now { background: #FF5A36; box-shadow: 0 0 0 2px rgba(255,90,54,.22); }
+  @media (max-width: 400px) {
+    .jg-items { gap: 7px; }
+    .jg-item + .jg-item { padding-left: 7px; }
+    .jg-item-t { font-size: 10px; }
+    .jg-item-v { font-size: 9px; letter-spacing: -0.02em; }
+  }
+  @media (max-width: 350px) {
+    .jg-item-v { font-size: 8.4px; letter-spacing: -0.03em; }
+  }
 </style>
 </head>
 <body>
@@ -888,6 +933,67 @@
 
     <!-- TAB 4: 출석·일정 -->
     <section class="tab-panel" id="tab-schedule">
+
+      <!-- 📈 함께한 수강 여정 (B안: 부드러운 선 그래프) -->
+      <div class="card journey-card" id="journeyCard">
+        <div class="journey-head">
+          <h3 class="card-title">📈 함께한 수강 여정</h3>
+          <span class="journey-badge">누적 29개월</span>
+        </div>
+        <p class="journey-sub">첫 등록부터 지금까지의 수업 흐름을 한눈에 볼 수 있어요.</p>
+        <div class="jg-panel jg-b">
+          <svg viewBox="0 0 304 80" role="img" aria-label="첫 등록 2024.08부터 2025.07까지 이어지고, 2025.08~2026.05 휴원 구간은 수평 점선, 2026.06 재등록 후 현재까지 다시 우상향하는 누적 수강 흐름 그래프">
+            <defs>
+              <linearGradient id="jgAreaGrad" x1="10" y1="0" x2="294" y2="0" gradientUnits="userSpaceOnUse">
+                <stop offset="0" stop-color="#2F7CF6" stop-opacity="0.20"/>
+                <stop offset="0.5" stop-color="#3D9BE0" stop-opacity="0.13"/>
+                <stop offset="1" stop-color="#14b8a6" stop-opacity="0.24"/>
+              </linearGradient>
+              <linearGradient id="jgLineGrad" x1="225.45" y1="0" x2="294" y2="0" gradientUnits="userSpaceOnUse">
+                <stop offset="0" stop-color="#2F7CF6"/>
+                <stop offset="0.55" stop-color="#2F94E0"/>
+                <stop offset="1" stop-color="#14b8a6"/>
+              </linearGradient>
+              <linearGradient id="jgMaskGrad" x1="0" y1="17.5" x2="0" y2="60" gradientUnits="userSpaceOnUse">
+                <stop offset="0" stop-color="#ffffff" stop-opacity="1"/>
+                <stop offset="1" stop-color="#ffffff" stop-opacity="0.25"/>
+              </linearGradient>
+              <mask id="jgAreaMask" maskUnits="userSpaceOnUse" x="0" y="0" width="304" height="80">
+                <rect x="0" y="0" width="304" height="80" fill="url(#jgMaskGrad)"/>
+              </mask>
+            </defs>
+            <path d="M10.00 56.00 C49.17 56.00 88.34 31.68 127.52 31.68 L225.45 31.68 C232.65 31.68 288.00 17.90 294.00 17.50 L294.00 60.00 L10.00 60.00 Z" fill="url(#jgAreaGrad)" mask="url(#jgAreaMask)"/>
+            <line x1="4" y1="60" x2="300" y2="60" stroke="#dde6f0" stroke-width="1"/>
+            <g stroke="#cbd5e1" stroke-width="1">
+              <line x1="14.90" y1="60" x2="14.90" y2="63"/> <line x1="44.28" y1="60" x2="44.28" y2="63"/> <line x1="73.66" y1="60" x2="73.66" y2="63"/> <line x1="103.03" y1="60" x2="103.03" y2="63"/> <line x1="132.41" y1="60" x2="132.41" y2="63"/> <line x1="161.79" y1="60" x2="161.79" y2="63"/> <line x1="191.17" y1="60" x2="191.17" y2="63"/> <line x1="220.55" y1="60" x2="220.55" y2="63"/> <line x1="249.93" y1="60" x2="249.93" y2="63"/> <line x1="279.31" y1="60" x2="279.31" y2="63"/>
+            </g>
+            <g fill="#7b8899" font-size="8.3" font-weight="700" text-anchor="middle">
+              <text x="3.5" y="72" text-anchor="start">2024.08</text> <text x="73.66" y="72">2025.02</text> <text x="132.41" y="72">2025.08</text> <text x="191.17" y="72">2026.02</text> <text x="249.93" y="72">2026.08</text> <text x="300.5" y="72" text-anchor="end">2026.12</text>
+            </g>
+            <path d="M10.00 56.00 C49.17 56.00 88.34 31.68 127.52 31.68" fill="none" stroke="#2F7CF6" stroke-width="2.4" stroke-linecap="round"/>
+            <line x1="127.52" y1="31.68" x2="225.45" y2="31.68" stroke="#9aa8ba" stroke-width="2.2" stroke-dasharray="3.5 4.5" stroke-linecap="round"/>
+            <path d="M225.45 31.68 C232.65 31.68 288.00 17.90 294.00 17.50" fill="none" stroke="url(#jgLineGrad)" stroke-width="2.6" stroke-linecap="round"/>
+            <circle cx="10.00" cy="56.00" r="4" fill="#2F7CF6" stroke="#ffffff" stroke-width="2"/>
+            <circle cx="225.45" cy="31.68" r="3" fill="#ffffff" stroke="#2F7CF6" stroke-width="1.8"/>
+            <circle cx="294.00" cy="17.50" r="9.5" fill="#FF5A36" opacity="0.15"/>
+            <circle cx="294.00" cy="17.50" r="5" fill="#FF5A36" stroke="#ffffff" stroke-width="2"/>
+            <text x="4" y="42" font-size="8.8" font-weight="800" fill="#1d4ed8">첫 등록</text>
+            <text x="256" y="13" font-size="8.4" font-weight="800" fill="#64748b" text-anchor="end">휴원 2025.08~2026.05 <tspan font-weight="600">· 10개월</tspan></text>
+            <text x="280" y="12" font-size="9.2" font-weight="800" fill="#FF5A36" text-anchor="end">현재</text>
+          </svg>
+        </div>
+        <div class="jg-items">
+          <div class="jg-item jg-item-1"><span class="jg-item-t"><i class="jg-bullet jg-b1"></i>첫 등록</span><span class="jg-item-v"><b>2024.08~2025.07</b> · 12개월</span></div>
+          <div class="jg-item jg-item-2"><span class="jg-item-t"><i class="jg-bullet jg-b2"></i>휴원</span><span class="jg-item-v"><b>2025.08~2026.05</b> · 10개월</span></div>
+          <div class="jg-item jg-item-3"><span class="jg-item-t"><i class="jg-bullet jg-b3"></i>재등록·진행 중</span><span class="jg-item-v"><b>2026.06~현재</b> · 7개월</span></div>
+        </div>
+        <div class="jg-legend">
+          <span class="jg-lg"><i class="jg-lg-dot jg-lg-active"></i>수강·진행 중</span>
+          <span class="jg-lg"><i class="jg-lg-dot jg-lg-pause"></i>휴원</span>
+          <span class="jg-lg"><i class="jg-lg-dot jg-lg-now"></i>현재</span>
+        </div>
+      </div>
+
       <div class="card" id="scheduleCard">
         <h3 class="card-title">📅 학원 일정표</h3>
         <p class="card-sub">센터 공식 학원 일정표예요. 이미지를 누르면 크게 보고 저장할 수 있어요.</p>
