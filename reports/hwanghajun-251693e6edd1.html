@@ -456,12 +456,14 @@
   .sched-legend-row[hidden] { display: none; }
   .sched-legend-row.orange { color: #C2401F; }
   .sched-legend-row.blue { color: #1D4ED8; }
+  .sched-legend-row.purple { color: #6D28D9; }
   .sched-legend-ring {
     display: inline-block; width: 11px; height: 11px; border-radius: 50%;
     box-sizing: border-box; flex: none;
   }
   .sched-legend-ring.orange { border: 2.5px solid #FF5A36; }
   .sched-legend-ring.blue { border: 2.5px solid #2563EB; }
+  .sched-legend-ring.purple { border: 2.5px solid #7C3AED; }
 
   /* Full history timeline */
   #historyCard { scroll-margin-top: 118px; }
@@ -743,17 +745,17 @@
       <div class="profile-info">
         <div class="profile-name-row">
           <h2 class="profile-name">황하준</h2>
-          <span class="profile-badge">8세 · 10~12월 리포트</span>
+          <span class="profile-badge">8세 · 10~2월 리포트</span>
         </div>
-        <div class="profile-meta">귀큰여우창작소 위례 · 토요일 09:00~10:30<br>기간: 2026.10.01 ~ 2026.12.31</div>
+        <div class="profile-meta">귀큰여우창작소 위례 · 토요일 09:00~10:30<br>기간: 2026.10.01 ~ 2027.02.28</div>
         <div class="stat-row">
           <div class="stat-chip attend">
-            <div class="stat-val">13회 출석</div>
-            <div class="stat-lbl">10~12월 수업</div>
+            <div class="stat-val">14회 출석</div>
+            <div class="stat-lbl">10~2월 수업</div>
           </div>
           <div class="stat-chip">
-            <div class="stat-val">5점</div>
-            <div class="stat-lbl">10~12월 작품</div>
+            <div class="stat-val">6점</div>
+            <div class="stat-lbl">10~2월 작품</div>
           </div>
           <div class="stat-chip">
             <div class="stat-val">1건</div>
@@ -785,8 +787,8 @@
     <!-- TAB 1: 수업 흐름 -->
     <section class="tab-panel active" id="tab-overview">
       <div class="card">
-        <h3 class="card-title">🎨 이번 기간 대표 작품 <span class="archive-tag">2026.10.01 ~ 2026.12.31</span></h3>
-        <p class="card-sub">이번 기간(10~12월)에 만든 작품 5점과 9월 수업에서 만든 작품 2점, 총 7점이에요. 사진을 누르면 크게 보고 저장할 수 있어요. (공식 제목이 없는 작품은 소재 이름으로 표기했어요.)</p>
+        <h3 class="card-title">🎨 이번 기간 대표 작품 <span class="archive-tag">2026.10.01 ~ 2027.02.28</span></h3>
+        <p class="card-sub">이번 기간(10~2월)에 만든 작품 6점과 9월 수업에서 만든 작품 2점, 총 8점이에요. 사진을 누르면 크게 보고 저장할 수 있어요. (공식 제목이 없는 작품은 소재 이름으로 표기했어요.)</p>
         <div class="gallery-grid" id="galleryGrid"></div>
       </div>
 
@@ -894,16 +896,21 @@
             <div class="tl-date">2026.12.13 (일)</div>
             <div class="tl-text">노을 풍경 — 캔버스 아크릴 채색 (출석·보강)</div>
           </div>
+          <div class="tl-item">
+            <div class="tl-dot special"></div>
+            <div class="tl-date">2027.01.02 (토)</div>
+            <div class="tl-text">보강 수업 — 《시드니 풍경》 연필 드로잉 (호주 여행 책자를 보며 하버 브리지·오페라하우스 스케치) (출석·보강)</div>
+          </div>
         </div>
-        <p class="card-sub" style="margin:10px 0 0;">12/27(일)~1/2(토)는 5주차 휴강(보강만), 센터 겨울방학은 12/30~1/1이에요. 다음 수업 일정은 ‘출석·일정’ 탭에 정리했어요.</p>
+        <p class="card-sub" style="margin:10px 0 0;">1월 2일(토)은 5주차 휴강 기간에 진행된 보강 수업으로, 호주 여행 책자를 보며 《시드니 풍경》을 연필로 드로잉했어요. 12/27(일)~1/2(토)는 5주차 휴강(보강만), 센터 겨울방학은 12/30~1/1이에요. 다음 수업 일정은 ‘출석·일정’ 탭에 정리했어요.</p>
       </div>
     </section>
 
     <!-- TAB 2: 작품·브리핑 -->
     <section class="tab-panel" id="tab-works">
       <div class="card">
-        <h3 class="card-title">📝 선생님 수업 브리핑 전체 기록 <span class="archive-tag">누적 16회</span></h3>
-        <p class="card-sub">카카오 채널로 보내드린 브리핑과 수업 사진을 날짜순으로 모았어요. 2026년 10~12월 13개 브리핑과 9월 수업 브리핑 3개, 총 16개 브리핑이에요.</p>
+        <h3 class="card-title">📝 선생님 수업 브리핑 전체 기록 <span class="archive-tag">누적 17회</span></h3>
+        <p class="card-sub">카카오 채널로 보내드린 브리핑과 수업 사진을 날짜순으로 모았어요. 2026년 10~2월 14개 브리핑과 9월 수업 브리핑 3개, 총 17개 브리핑이에요.</p>
         <div id="briefingList" style="display:flex; flex-direction:column; gap:12px;"></div>
       </div>
     </section>
@@ -918,7 +925,7 @@
           <span class="sera-legend-item r"><b>R</b> Resilience <em>도전 · 끝까지 해내는 힘 · 과정의 태도</em></span>
           <span class="sera-legend-item a"><b>A</b> Achievement <em>기법 습득 · 작품 완성 · 수상·전시 성취</em></span>
         </div>
-        <p class="card-sub" style="margin:0 0 12px;">점수 대신 수업 기록과 브리핑(2026년 10~12월)을 바탕으로 배움을 SERA의 네 가지 성장 영역으로 정리했어요. 10월 3일~12월 13일 수업 기록(9월 수업 3회는 파란 동그라미로 표시)이 이번 기간 기록이에요.</p>
+        <p class="card-sub" style="margin:0 0 12px;">점수 대신 수업 기록과 브리핑(2026년 10~2월)을 바탕으로 배움을 SERA의 네 가지 성장 영역으로 정리했어요. 10월 3일~2027년 1월 2일 수업 기록(9월 수업 3회는 파란 동그라미로 표시)이 이번 기간 기록이에요.</p>
         <div class="sera-list">
           <div class="sera-card s">
             <div class="sera-head">
@@ -1054,7 +1061,8 @@
         <p class="sched-cap" id="schedCap"></p>
         <div class="sched-legend">
           <p class="sched-legend-row blue" id="schedLegendBlue"><span class="sched-legend-ring blue" aria-hidden="true"></span>파란 동그라미 = 9월 수업 (3회)</p>
-          <p class="sched-legend-row orange"><span class="sched-legend-ring orange" aria-hidden="true"></span>주황 동그라미 = 10~12월 수업 (13회)</p>
+          <p class="sched-legend-row orange"><span class="sched-legend-ring orange" aria-hidden="true"></span>주황 동그라미 = 10~2월 수업 (13회)</p>
+          <p class="sched-legend-row purple" id="schedLegendPurple" hidden><span class="sched-legend-ring purple" aria-hidden="true"></span>보라 동그라미 = 5주차 휴강 기간 보강 출석일 (1/2 · 1회)</p>
         </div>
       </div>
 
@@ -1063,11 +1071,11 @@
         <div class="info-grid">
           <div class="info-box">
             <div class="info-lbl">리포트 기간</div>
-            <div class="info-val">2026.10.01 ~ 2026.12.31</div>
+            <div class="info-val">2026.10.01 ~ 2027.02.28</div>
           </div>
           <div class="info-box">
-            <div class="info-lbl">이번 기간 출석 (10/1~12/31)</div>
-            <div class="info-val">13회 출석(10월 5 · 11월 4 · 12월 4)</div>
+            <div class="info-lbl">이번 기간 출석 (10/1~2027.02.28)</div>
+            <div class="info-val">14회 출석(10월 5 · 11월 4 · 12월 4 · 1월 1)</div>
           </div>
           <div class="info-box">
             <div class="info-lbl">수업 시간</div>
@@ -1079,7 +1087,7 @@
           </div>
         </div>
         <div style="margin-top:14px;">
-          <div class="info-lbl">출석 기록 (10~12월)</div>
+          <div class="info-lbl">출석 기록 (10~1월)</div>
           <div class="date-chips">
             <span class="date-chip">9월 5일 · 출석(9월 수업)</span>
             <span class="date-chip">9월 12일 · 출석(9월 수업)</span>
@@ -1097,8 +1105,9 @@
             <span class="date-chip">12월 6일 · 출석</span>
             <span class="date-chip">12월 12일 · 출석</span>
             <span class="date-chip">12월 13일 · 출석</span>
+            <span class="date-chip">1월 2일 · 출석(보강)</span>
           </div>
-          <p class="card-sub" style="margin:8px 0 0;">※ 파란 동그라미로 표시한 9월 5일·12일·19일은 9월 수업 3회예요. 10~12월 출석은 13회예요.</p>
+          <p class="card-sub" style="margin:8px 0 0;">※ 파란 동그라미로 표시한 9월 5일·12일·19일은 9월 수업 3회예요. 10~2월 출석은 14회예요.</p>
         </div>
       </div>
 
@@ -1210,6 +1219,15 @@
             <p class="hist-title">수상작 특별 전시회 — 알파갤러리 5층</p>
             <p class="hist-desc">전시 참가 신청은 하지 않았어요.</p>
           </div>
+
+          <div class="hist-item register">
+            <div class="hist-head">
+              <span class="hist-date">2027.01.02</span>
+              <span class="hist-tag register">상장 수령</span>
+            </div>
+            <p class="hist-title">상장 수령 — 스토리상 (Story Award · FOXART 대표자상)</p>
+            <p class="hist-desc">1월 2일(토) 센터에서 2026 한·프랑스 미술교류 공모전 스토리상 상장을 수령했어요.</p>
+          </div>
         </div>
       </div>
 
@@ -1224,7 +1242,7 @@
     <section class="tab-panel" id="tab-next">
       <div class="card">
         <h3 class="card-title">🚀 앞으로의 지도 방향</h3>
-        <p class="card-sub">수업 브리핑(2026년 10~12월)에서 선생님이 남긴 다음 단계 계획이에요.</p>
+        <p class="card-sub">수업 브리핑(2026년 10~2월)에서 선생님이 남긴 다음 단계 계획이에요.</p>
         <div style="display:flex; flex-direction:column; gap:10px;">
           <div class="step-card">
             <div class="step-num">1</div>
@@ -1256,13 +1274,13 @@
           <p class="quote-text" style="font-size:13.5px; line-height:1.65;">
             하준이는 상상력이 풍부하고 표현하고 싶은 이야기가 많은 아이예요. 좋아하는 캐릭터와 인물을 자유롭게 그리는 재미를 살리면서, 관찰한 것을 끝까지 손으로 옮겨 내는 힘을 키워 가고 있습니다.<br>에릭 칼의 수탉 콜라주에서 시작해 이상원 작가의 바다, 자화상 캐리커쳐, 자전거를 고치는 손, 축구 경기장 계단, 새우깡 관찰 소묘, 노을 풍경까지 — 콜라주·부조·수채화·아크릴을 오가며 기법을 넓혔습니다.<br>《풀잎 아래 또 하나의 도시》로 2026 한·프랑스 미술교류 공모전 스토리상(Story Award · FOXART 대표자상)을 받았어요. 이번 경험이 앞으로의 도전에 자신감이 되길 바랍니다. 하준이를 많이 칭찬해 주세요!
           </p>
-          <p class="quote-note" style="text-align:right; margin-top:8px;">— 귀큰여우창작소 선생님 (2026년 10~12월 브리핑 기준)</p>
+          <p class="quote-note" style="text-align:right; margin-top:8px;">— 귀큰여우창작소 선생님 (2026년 10~2월 브리핑 기준)</p>
         </div>
       </div>
     </section>
 
     <div class="footer-note">
-      귀큰여우창작소 위례 · 2026년 10~12월 리포트
+      귀큰여우창작소 위례 · 2026년 10~2월 리포트
     </div>
   </main>
 </div>
@@ -1335,6 +1353,13 @@ const ARTWORKS = [
     "title": "《노을 풍경》 — 캔버스 아크릴",
     "desc": "노을 풍경 캔버스에 아크릴로 채색한 작품. 노란빛·주황빛·붉은빛이 자연스럽게 이어지는 하늘과 밝게 빛나는 해, 검은 나뭇가지 실루엣으로 화면에 깊이감을 주었어요. 마르기 전 붓 터치를 연결해 부드러운 그라데이션을 만들었습니다.",
     "src": "assets/hwanghajun/07_2026-12-13-노을-풍경.jpg?v=20261226"
+  },
+  {
+    "id": 8,
+    "date": "2027.01.02",
+    "title": "《시드니 풍경》 — 연필 드로잉",
+    "desc": "호주 여행 책자를 보며 시드니의 풍경을 연필로 드로잉한 작품. 아치형 트러스 교량(하버 브리지) 위 도로에 버스·트럭·자동차, 오페라하우스와 시드니 타워, 고층 빌딩들, 강 위 유람선·요트·범선, 해와 구름과 깃발까지 화면에 담았어요. 반복되는 트러스 구조와 도시의 원근감을 살펴보며 큰 덩어리에서 작은 부분으로 나아가는 드로잉 연습을 이어 갔습니다. (1월 2일)",
+    "src": "assets/hwanghajun/08_2027-01-02-시드니-풍경-연필-드로잉.jpg?v=20270102"
   }
 ];
 
@@ -1450,6 +1475,13 @@ const BRIEFINGS = [
     "imgId": 7,
     "special": true,
     "body": "어머님 안녕하세요. 😊 하준이는 오늘 노을 풍경 캔버스 위에 아크릴 물감으로 채색을 더했습니다. 🌅🎨 노란빛과 주황빛, 붉은빛이 자연스럽게 이어지는 하늘과 밝게 빛나는 해를 담고, 앞쪽에는 검은색 나뭇가지 실루엣을 올려 화면에 깊이감을 주었어요. 물감이 마르기 전 붓 터치를 연결해 부드러운 그러데이션을 만들고, 밝은 노을과 어두운 실루엣의 색의 대비를 통해 공간감과 원근감을 살리는 기법을 배웠습니다. 주말 보강 수업에서도 흔들림 없이 차분하게 붓을 움직이며, 자신이 보고 느낀 풍경의 분위기를 색으로 풀어내려는 하준이의 집중력과 끈기가 참 대견했어요. 오늘도 많이 칭찬해 주세요. 😊♡"
+  },
+  {
+    "date": "2027.01.02 (토)",
+    "title": "《시드니 풍경》 연필 드로잉 — 호주 여행 책자를 보며",
+    "imgId": 8,
+    "special": true,
+    "body": "어머님 안녕하세요. 😊\n\n하준이는 시드니 여행을 소재로 한 풍경화를 원해 오늘 호주 여행 책자를 보며 하버 브리지와 오페라하우스, 배와 건물을 연필 드로잉으로 스케치했습니다. 시윤이는 체험 수업으로 연필과 검은 마커 라인을 잡아 피카츄와 몬스터볼을 수채화 물감으로 채색하고 구슬·스티커로 장식했습니다.\n\n시윤이는 오늘 수업을 정말 재밌어하고 잘 따라해 주었습니다. 그림도 잘 그리고 색이 섞이면 지저분해지는 이유와 깔끔하게 채색하는 방법도 함께 익혀 보았는데요. 아버님께도 전달드렸듯 시윤이가 수업을 충분히 잘 따라올 수 있어, 시윤이가 원하면 시작해 주시면 좋을 것 같습니다. 앞으로 함께하게 되면 드로잉뿐 아니라 다양한 재료를 경험할 수 있는 수업들로 이어집니다.\n\n좋아하는 캐릭터와 가보고 싶은 세계를 각자의 시선으로 탐구하며, 관찰력과 표현의 즐거움을 함께 키운 뜻깊은 시간이었습니다. 😊♡"
   }
 ];
 
@@ -1498,15 +1530,15 @@ const SCHEDULES = {
     "name": "2026 foxart Autumn",
     "caption": "2026년 9~11월 공식 학원 일정표",
     "title": "《가을 학원 일정표》 2026 foxart Autumn (9~11월) — 출석일 표시",
-    "desc": "2026년 9~11월 공식 학원 일정표예요. 파란 동그라미는 9월 수업 3회, 주황 동그라미는 10~12월 수업 13회 출석일이에요."
+    "desc": "2026년 9~11월 공식 학원 일정표예요. 파란 동그라미는 9월 수업 3회, 주황 동그라미는 10~11월 출석일 9회(10/3·10/10·10/18·10/24·10/25·11/1·11/8·11/15·11/21)예요."
   },
   "winter": {
-    "src": "assets/hwanghajun/schedule-winter-checked.png?v=20261228f",
+    "src": "assets/hwanghajun/schedule-winter-checked.png?v=20270102purple",
     "label": "겨울 (12~2월)",
     "name": "2026-2027 foxart Winter",
     "caption": "2026년 12월~2027년 2월 공식 학원 일정표",
     "title": "《겨울 학원 일정표》 2026-2027 foxart Winter (12~2월) — 출석일 표시",
-    "desc": "2026년 12월~2027년 2월 공식 학원 일정표예요. 주황 동그라미는 하준이 10~12월 수업 출석일이에요."
+    "desc": "2026년 12월~2027년 2월 공식 학원 일정표예요. 주황 동그라미는 하준이의 12월 출석일 4회(12/5·12/6·12/12·12/13), 보라 동그라미는 5주차 휴강 기간 보강 출석일 1회(1/2)예요."
   }
 };
 
@@ -1515,7 +1547,7 @@ const STICKER_KEY = "hwanghajun_report_stickers_v1";
 const DEFAULT_SCHED = "autumn";
 const SHARE_URL = "https://aejjchb1.github.io/foxart-ai/reports/hwanghajun-251693e6edd1.html";
 const SHARE_TITLE = "[귀큰여우창작소] 황하준(8세) 분기 성장 리포트";
-const SHARE_TEXT = "하준이의 2026년 10~12월 수업 기록·작품·수상 이력을 담은 성장 리포트예요.";
+const SHARE_TEXT = "하준이의 2026년 10월~2027년 1월 수업 기록·작품·수상 이력을 담은 성장 리포트예요.";
 
 // Tabs
 document.querySelectorAll(".tab-btn").forEach(btn => {
@@ -1569,6 +1601,8 @@ function setSchedule(key) {
   });
   const legendBlue = document.getElementById("schedLegendBlue");
   if (legendBlue) legendBlue.hidden = key !== "autumn";
+  const legendPurple = document.getElementById("schedLegendPurple");
+  if (legendPurple) legendPurple.hidden = key !== "winter";
 }
 schedChips.forEach(c => c.addEventListener("click", () => setSchedule(c.dataset.sched)));
 if (schedView) schedView.addEventListener("click", () => {
