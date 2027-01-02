@@ -1,0 +1,1669 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="light only">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="googlebot" content="noindex, nofollow">
+<title>김세연 성장 리포트 · 귀큰여우창작소</title>
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #eef4fa;
+    --surface: #ffffff;
+    --surface-soft: #f5f8fc;
+    --ink: #1e293b;
+    --ink-muted: #5b6b7f;
+    --line: #dbe4ee;
+    --header-bg: #8ccbf2;
+    --header-ink: #0f2c44;
+    --tab-bg: #9fd2f4;
+    --tab-active-bg: #2f80ed;
+    --tab-active-ink: #ffffff;
+    --coral: #ff6b5b;
+    --emerald: #28b87e;
+    --blue: #3b82f6;
+    --violet: #8b5cf6;
+    --amber: #f59e0b;
+    --shadow: 0 4px 16px rgba(15, 44, 68, 0.06);
+    --radius-lg: 20px;
+    --radius-md: 14px;
+    --radius-pill: 999px;
+  }
+
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg); color: var(--ink);
+    font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    line-height: 1.55; overflow-x: hidden;
+    word-break: keep-all; overflow-wrap: anywhere;
+  }
+  button { font: inherit; color: inherit; cursor: pointer; }
+
+  .app-shell {
+    max-width: 960px; margin: 0 auto;
+    padding-bottom: calc(40px + env(safe-area-inset-bottom));
+  }
+
+  /* Sticky Sky Header */
+  .report-header {
+    background: var(--header-bg); color: var(--header-ink);
+    padding: 15px 16px 12px;
+    position: sticky; top: 0; z-index: 30;
+    box-shadow: 0 2px 10px rgba(15, 44, 68, 0.08);
+    text-align: center;
+  }
+  .header-top {
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    margin-bottom: 10px;
+  }
+  .header-title {
+    margin: 0; font-size: 18px; font-weight: 800; letter-spacing: -0.02em;
+  }
+  .tabs {
+    display: flex; gap: 6px; overflow-x: auto; padding: 2px 2px 4px;
+    scrollbar-width: none; justify-content: flex-start;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  @media (min-width: 680px) { .tabs { justify-content: center; } }
+  .tab-btn {
+    flex: 0 0 auto;
+    border: none; border-radius: var(--radius-pill);
+    padding: 7px 14px; font-size: 13px; font-weight: 700;
+    background: var(--tab-bg); color: var(--header-ink);
+    transition: transform 0.12s, background 0.15s;
+    white-space: nowrap;
+  }
+  .tab-btn.active {
+    background: var(--tab-active-bg); color: var(--tab-active-ink);
+    box-shadow: 0 2px 8px rgba(47, 128, 237, 0.35);
+  }
+  .tab-btn:active { transform: scale(0.96); }
+
+  /* Main Container */
+  .content { padding: 16px; display: flex; flex-direction: column; gap: 14px; }
+
+  /* Profile Card */
+  .profile-card {
+    background: var(--surface); border-radius: var(--radius-lg);
+    padding: 18px; box-shadow: var(--shadow);
+    display: flex; align-items: center; gap: 16px;
+    flex-wrap: wrap; max-width: 100%; min-width: 0;
+    border: 1px solid var(--line);
+  }
+  .avatar {
+    width: 72px; height: 72px; flex: 0 0 72px;
+    border-radius: 22px;
+    background: linear-gradient(135deg, #e0f2fe 0%, #ede9fe 100%);
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: inset 0 0 0 1px rgba(139, 92, 246, 0.18);
+  }
+  .profile-info { flex: 1 1 150px; min-width: 0; max-width: 100%; }
+  .profile-name-row {
+    display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px;
+    min-width: 0; max-width: 100%;
+  }
+  .profile-name { font-size: 20px; font-weight: 800; letter-spacing: -0.02em; margin: 0; max-width: 100%; overflow-wrap: anywhere; }
+  .profile-badge {
+    font-size: 12px; font-weight: 700; padding: 3px 9px;
+    border-radius: var(--radius-pill); background: #ede9fe; color: #6d28d9;
+    max-width: 100%; white-space: normal; overflow-wrap: anywhere; line-height: 1.35;
+  }
+  .profile-meta {
+    font-size: 13px; color: var(--ink-muted); margin-top: 4px;
+    max-width: 100%; min-width: 0; white-space: normal;
+    word-break: keep-all; overflow-wrap: anywhere; line-height: 1.5;
+  }
+  .profile-remain {
+    display: inline-block; max-width: 100%; box-sizing: border-box;
+    margin-top: 8px; padding: 4px 10px;
+    border-radius: var(--radius-pill);
+    background: #ecfdf5; color: #047857;
+    border: 1px solid #a7f3d0;
+    font-size: 12px; font-weight: 700; letter-spacing: -0.01em;
+    line-height: 1.35; white-space: normal; word-break: keep-all; overflow-wrap: anywhere;
+  }
+  .profile-remain b { font-weight: 800; color: #065f46; }
+  .stat-row {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(min(3.7rem, 100%), 1fr)); gap: 8px;
+    margin-top: 12px; width: 100%; max-width: 100%;
+  }
+  .stat-chip {
+    background: var(--surface-soft); border-radius: 12px; padding: 8px 4px;
+    text-align: center; border: 1px solid var(--line); min-width: 0; max-width: 100%;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    white-space: normal; word-break: keep-all; overflow-wrap: anywhere;
+  }
+  .stat-val {
+    font-size: 13.5px; font-weight: 800; color: var(--ink);
+    white-space: normal; letter-spacing: -0.02em; line-height: 1.3;
+    max-width: 100%; overflow-wrap: anywhere;
+  }
+  .stat-lbl {
+    font-size: 10.5px; color: var(--ink-muted); margin-top: 1px; letter-spacing: -0.02em;
+    white-space: normal; word-break: keep-all; overflow-wrap: anywhere; line-height: 1.3;
+    max-width: 100%;
+  }
+  .stat-chip.attend .stat-val { white-space: nowrap; }
+  .stat-chip.attend .stat-lbl {
+    color: #047857; font-weight: 700; font-size: 10px; letter-spacing: -0.04em;
+  }
+  @media (max-width: 380px) {
+    .stat-chip.attend .stat-val { white-space: normal; font-size: 12px; }
+  }
+  @media (max-width: 350px) {
+    .stat-chip { padding: 8px 2px; }
+    .stat-val { font-size: 11.5px; }
+    .stat-chip.attend .stat-val { font-size: 11.5px; }
+    .stat-lbl { font-size: 9.5px; letter-spacing: -0.03em; }
+    .stat-chip.attend .stat-lbl { font-size: 9px; letter-spacing: -0.04em; }
+  }
+  .stat-note {
+    font-size: 10.5px; color: var(--ink-muted); margin-top: 6px; line-height: 1.45; letter-spacing: -0.01em;
+    max-width: 100%; white-space: normal; word-break: keep-all; overflow-wrap: anywhere;
+  }
+
+  /* Section Card */
+  .card {
+    background: var(--surface); border-radius: var(--radius-lg);
+    padding: 18px; box-shadow: var(--shadow);
+    border: 1px solid var(--line);
+  }
+  .card-title {
+    margin: 0 0 12px; font-size: 16px; font-weight: 800;
+    display: flex; align-items: center; gap: 7px; letter-spacing: -0.01em;
+  }
+  .card-sub {
+    margin: -6px 0 12px; font-size: 12.5px; color: var(--ink-muted);
+  }
+
+  /* Panels */
+  .tab-panel { display: none; flex-direction: column; gap: 14px; }
+  .tab-panel.active { display: flex; }
+
+  /* Artwork Gallery */
+  .gallery-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px;
+  }
+  #galleryGridPast:empty { display: none; }
+  @media (min-width: 640px) {
+    .gallery-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+  .art-tile {
+    background: var(--surface-soft); border-radius: 14px; overflow: hidden;
+    border: 1px solid var(--line); padding: 0; text-align: left;
+    transition: transform 0.14s, box-shadow 0.14s;
+    display: flex; flex-direction: column;
+  }
+  .art-tile:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(15,44,68,0.1); }
+  .art-thumb {
+    width: 100%; aspect-ratio: 3 / 4; object-fit: cover; display: block;
+    background: #dbeafe;
+  }
+  /* 문서형 작품(워크시트 등)은 잘리지 않게 전체를 흰 바탕에 담는다 */
+  .art-thumb.contain { object-fit: contain; background: #fff; }
+  .art-cap { padding: 9px 10px 10px; }
+  .art-date { font-size: 11px; font-weight: 700; color: var(--blue); }
+  .art-name {
+    font-size: 12.5px; font-weight: 700; margin-top: 2px; line-height: 1.3;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+    overflow: hidden; min-height: 2.6em; word-break: keep-all;
+  }
+
+  /* Story Highlights */
+  .highlight-box {
+    background: linear-gradient(135deg, #f0f9ff 0%, #f5f3ff 100%);
+    border: 1px solid #ddd6fe; border-radius: 16px; padding: 14px 16px;
+  }
+  .quote-text {
+    font-size: 14px; font-weight: 700; color: var(--ink);
+    margin: 0 0 6px;
+  }
+  .quote-note { font-size: 12.5px; color: var(--ink-muted); margin: 0; }
+
+  /* Growth Pillars */
+  .pillar-list { display: flex; flex-direction: column; gap: 10px; }
+  .pillar {
+    background: var(--surface-soft); border-radius: 14px;
+    padding: 13px 14px; border: 1px solid var(--line);
+    border-left: 5px solid var(--blue);
+  }
+  .pillar.coral { border-left-color: var(--coral); }
+  .pillar.emerald { border-left-color: var(--emerald); }
+  .pillar.violet { border-left-color: var(--violet); }
+  .pillar.amber { border-left-color: var(--amber); }
+  .pillar-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    margin-bottom: 6px;
+  }
+  .pillar-name { font-size: 14px; font-weight: 800; }
+  .pill {
+    font-size: 11px; font-weight: 700; padding: 2px 8px;
+    border-radius: var(--radius-pill); background: var(--surface);
+    border: 1px solid var(--line); color: var(--ink-muted); white-space: nowrap;
+  }
+  .pillar-desc { font-size: 13px; color: var(--ink); margin: 0; }
+  /* SERA Growth Pillars */
+  .sera-legend { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; }
+  .sera-legend-item {
+    display: inline-flex; align-items: baseline; gap: 5px; flex-wrap: wrap;
+    font-size: 11px; font-weight: 800; color: var(--ink); line-height: 1.35;
+    background: var(--surface-soft); border: 1px solid var(--line);
+    border-radius: 999px; padding: 4px 10px;
+  }
+  .sera-legend-item b { font-size: 12px; font-weight: 900; }
+  .sera-legend-item em { font-style: normal; font-weight: 600; font-size: 10.5px; color: var(--ink-muted); }
+  .sera-legend-item.s b { color: var(--blue); }
+  .sera-legend-item.e b { color: #d9483a; }
+  .sera-legend-item.r b { color: #16926a; }
+  .sera-legend-item.a b { color: var(--violet); }
+  .sera-list { display: flex; flex-direction: column; gap: 10px; }
+  .sera-card {
+    background: var(--surface-soft); border-radius: 14px;
+    padding: 13px 14px; border: 1px solid var(--line);
+    border-left: 5px solid var(--blue);
+  }
+  .sera-card.e { border-left-color: var(--coral); }
+  .sera-card.r { border-left-color: var(--emerald); }
+  .sera-card.a { border-left-color: var(--violet); }
+  .sera-head { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; margin-bottom: 5px; }
+  .sera-badge {
+    width: 30px; height: 30px; flex: 0 0 30px; border-radius: 10px;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 16px; font-weight: 900; color: #fff; background: var(--blue);
+    box-shadow: 0 2px 6px rgba(59, 130, 246, 0.28);
+  }
+  .sera-card.e .sera-badge { background: var(--coral); box-shadow: 0 2px 6px rgba(255, 107, 91, 0.28); }
+  .sera-card.r .sera-badge { background: var(--emerald); box-shadow: 0 2px 6px rgba(40, 184, 126, 0.28); }
+  .sera-card.a .sera-badge { background: var(--violet); box-shadow: 0 2px 6px rgba(139, 92, 246, 0.28); }
+  .sera-label { display: inline-flex; align-items: baseline; gap: 5px; flex-wrap: wrap; }
+  .sera-en { font-size: 12.5px; font-weight: 900; letter-spacing: 0.01em; color: var(--blue); }
+  .sera-card.e .sera-en { color: #d9483a; }
+  .sera-card.r .sera-en { color: #16926a; }
+  .sera-card.a .sera-en { color: var(--violet); }
+  .sera-ko { font-size: 11px; font-weight: 700; color: var(--ink-muted); }
+  .sera-date {
+    margin-left: auto; font-size: 10.5px; font-weight: 700; padding: 2px 7px;
+    border-radius: var(--radius-pill); background: var(--surface);
+    border: 1px solid var(--line); color: var(--ink-muted); white-space: nowrap;
+  }
+  .sera-title { font-size: 14px; font-weight: 800; margin: 0 0 6px; }
+  .sera-desc { font-size: 13px; color: var(--ink); margin: 0; }
+  .tag-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .tag {
+    font-size: 11.5px; font-weight: 600; padding: 3px 9px;
+    border-radius: var(--radius-pill); background: var(--surface);
+    color: var(--ink-muted); border: 1px solid var(--line);
+  }
+
+  /* Briefing Entries */
+  .briefing-item {
+    background: var(--surface-soft); border-radius: 16px;
+    padding: 14px; border: 1px solid var(--line);
+  }
+  .briefing-top {
+    display: flex; gap: 12px; align-items: flex-start;
+  }
+  .briefing-mini-img {
+    width: 78px; height: 104px; flex: 0 0 78px;
+    border-radius: 10px; object-fit: cover; border: 1px solid var(--line);
+    cursor: pointer;
+  }
+  .briefing-head { flex: 1; min-width: 0; }
+  .briefing-date {
+    display: inline-block; font-size: 11.5px; font-weight: 800;
+    color: #fff; background: var(--blue); padding: 2px 8px;
+    border-radius: var(--radius-pill); margin-bottom: 5px;
+  }
+  .briefing-date.special { background: var(--violet); }
+  .briefing-title { font-size: 14.5px; font-weight: 800; margin: 0 0 6px; }
+  .briefing-body {
+    font-size: 13px; color: var(--ink); white-space: pre-line;
+    margin: 6px 0 0; line-height: 1.6;
+  }
+  .toggle-btn {
+    margin-top: 8px; border: 1px solid var(--line); background: var(--surface);
+    border-radius: 9px; padding: 5px 10px; font-size: 12px; font-weight: 700;
+    color: var(--blue);
+  }
+  .briefing-body.collapsed {
+    display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  /* Timeline */
+  .timeline { display: flex; flex-direction: column; gap: 0; position: relative; padding-left: 16px; }
+  .timeline::before {
+    content: ""; position: absolute; left: 5px; top: 8px; bottom: 8px;
+    width: 2px; background: var(--line);
+  }
+  .tl-item { position: relative; padding: 0 0 14px 14px; }
+  .tl-item:last-child { padding-bottom: 0; }
+  .tl-dot {
+    position: absolute; left: -15px; top: 5px;
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--blue); border: 2px solid var(--surface);
+    box-shadow: 0 0 0 2px #bfdbfe;
+  }
+  .tl-dot.special { background: var(--coral); box-shadow: 0 0 0 2px #fecaca; }
+  .tl-date { font-size: 12px; font-weight: 800; color: var(--blue); }
+  .tl-text { font-size: 13px; margin-top: 2px; }
+
+  /* Profile history entry */
+  .history-entry {
+    display: flex; align-items: center; gap: 10px; width: 100%;
+    background: linear-gradient(135deg, #f0f7ff 0%, #f5f3ff 100%);
+    border: 1px solid #c7ddf8; border-radius: var(--radius-md);
+    padding: 11px 13px; text-align: left; box-shadow: var(--shadow);
+    transition: transform 0.12s, box-shadow 0.12s;
+  }
+  .history-entry:active { transform: scale(0.985); }
+  .history-entry-icon { font-size: 20px; line-height: 1; flex: 0 0 auto; }
+  .history-entry-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+  .history-entry-title { font-size: 13.5px; font-weight: 800; color: var(--ink); letter-spacing: -0.01em; }
+  .history-entry-title b { color: var(--blue); font-weight: 800; }
+  .history-entry-sub { font-size: 11.5px; color: var(--ink-muted); line-height: 1.35; }
+  .history-entry-go { flex: 0 0 auto; font-size: 12px; font-weight: 800; color: var(--blue); white-space: nowrap; }
+
+
+  /* ===== 시안 3: 💙 진한 블루 포인트 배너 ===== */
+  .history-entry.opt3 {
+    gap: 8px;
+    padding: 14px 13px 14px 15px;
+    align-items: center; flex-wrap: nowrap; max-width: 100%; min-width: 0;
+    background: linear-gradient(135deg, #2F7CF6 0%, #1D5BD6 100%);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 16px;
+    box-shadow: 0 7px 18px rgba(29, 91, 214, 0.34), 0 2px 4px rgba(15, 44, 68, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  }
+  .history-entry.opt3 .history-entry-body { flex: 1 1 auto; min-width: 0; gap: 2px; overflow: visible; }
+  .history-entry.opt3 .history-entry-title {
+    display: block; min-width: 0; overflow: visible; text-overflow: clip;
+    font-size: 14px; font-weight: 800; color: #FFFFFF; letter-spacing: -0.02em;
+    white-space: normal; word-break: keep-all; overflow-wrap: anywhere; line-height: 1.35;
+  }
+  .history-entry.opt3 .history-entry-title .t-tail { display: inline-block; white-space: nowrap; }
+  .history-entry.opt3 .history-entry-title b {
+    display: inline-block; vertical-align: baseline; white-space: nowrap;
+    color: #FFFFFF; font-weight: 800;
+    background: rgba(255, 255, 255, 0.22); border-radius: 999px;
+    padding: 1px 7px; margin-left: 2px;
+  }
+  .history-entry.opt3 .history-entry-sub {
+    display: block; min-width: 0; overflow: visible; text-overflow: clip;
+    font-size: 11.8px; color: #D6E6FF; letter-spacing: -0.02em;
+    white-space: normal; word-break: keep-all; overflow-wrap: anywhere; line-height: 1.4;
+  }
+  @media (max-width: 350px) {
+    .history-entry.opt3 .history-entry-title { font-size: 12.8px; }
+    .history-entry.opt3 .history-entry-sub { font-size: 10.8px; }
+  }
+  .history-entry.opt3 .history-entry-go {
+    flex: 0 0 auto; align-self: center; white-space: nowrap;
+    padding: 7px 12px; border-radius: 999px;
+    background: rgba(255, 255, 255, 0.18); color: #FFFFFF;
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    font-size: 12px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.25;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  }
+
+  /* Period grouping / archive */
+  .archive-tag {
+    display: inline-block; font-size: 10.5px; font-weight: 800; padding: 1px 8px;
+    border-radius: 999px; background: #eef2f7; color: #475569; border: 1px solid #d7e0ea;
+    vertical-align: 2px; white-space: nowrap; letter-spacing: -0.01em;
+  }
+  .briefing-group-title {
+    display: flex; align-items: center; gap: 6px; margin: 2px 0 0;
+    font-size: 13px; font-weight: 800; color: var(--ink); letter-spacing: -0.01em;
+  }
+  .briefing-group-title .count {
+    font-size: 11px; font-weight: 800; color: var(--blue); background: #eff6ff;
+    border: 1px solid #bfdbfe; border-radius: 999px; padding: 1px 8px; white-space: nowrap;
+  }
+  .briefing-group-title.past { margin-top: 10px; color: var(--ink-muted); }
+  .briefing-group-title.past .count { color: #475569; background: #eef2f7; border-color: #d7e0ea; }
+  .date-chip.past { background: #f1f5f9; color: #64748b; border-color: #e2e8f0; }
+
+  /* 학원 일정표 (가을·겨울) */
+  .sched-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .sched-chip {
+    flex: 1 1 0; min-width: 0; padding: 9px 10px; border-radius: var(--radius-pill);
+    border: 1.5px solid #bfdbfe; background: #eff6ff; color: #1d4ed8;
+    font-size: 13px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.3;
+    white-space: normal; word-break: keep-all; overflow-wrap: anywhere;
+    cursor: pointer; transition: background 0.12s, color 0.12s, border-color 0.12s;
+  }
+  .sched-chip.active { background: var(--blue); color: #fff; border-color: var(--blue); }
+  .sched-view {
+    display: block; width: 100%; padding: 0; margin-top: 12px;
+    border: 1px solid var(--line); border-radius: 14px; overflow: hidden;
+    background: #fff; cursor: zoom-in;
+  }
+  .sched-img { display: block; width: 100%; height: auto; }
+  .sched-cap { margin: 8px 0 0; font-size: 12px; color: var(--ink-muted); text-align: center; line-height: 1.45; }
+  .sched-legend {
+    display: flex; align-items: center; justify-content: center; gap: 5px;
+    margin: 6px 0 0; font-size: 12px; font-weight: 700; color: #C2401F; letter-spacing: -0.01em;
+  }
+  .sched-legend-ring {
+    display: inline-block; width: 11px; height: 11px; border-radius: 50%;
+    border: 2.5px solid #FF5A36; box-sizing: border-box; flex: none;
+  }
+
+  /* Full history timeline */
+  #historyCard { scroll-margin-top: 118px; }
+  .hist-list { display: flex; flex-direction: column; position: relative; padding-left: 16px; }
+  .hist-list::before {
+    content: ""; position: absolute; left: 5px; top: 8px; bottom: 8px;
+    width: 2px; background: var(--line);
+  }
+  .hist-item { position: relative; padding: 0 0 15px 14px; }
+  .hist-item:last-child { padding-bottom: 0; }
+  .hist-item::before {
+    content: ""; position: absolute; left: -15px; top: 5px;
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--blue); border: 2px solid var(--surface);
+    box-shadow: 0 0 0 2px #bfdbfe;
+  }
+  .hist-item.register::before { background: var(--emerald); box-shadow: 0 0 0 2px #a7f3d0; }
+  .hist-item.award::before { background: var(--amber); box-shadow: 0 0 0 2px #fde68a; }
+  .hist-item.featured::before { background: var(--coral); box-shadow: 0 0 0 2px #fecaca; }
+  .hist-item.activity::before { background: var(--violet); box-shadow: 0 0 0 2px #ddd6fe; }
+  .hist-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 2px; }
+  .hist-date { font-size: 12px; font-weight: 800; color: var(--blue); letter-spacing: -0.01em; }
+  .hist-tag {
+    font-size: 10.5px; font-weight: 800; padding: 1px 7px;
+    border-radius: var(--radius-pill); white-space: nowrap; letter-spacing: -0.01em;
+    background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe;
+  }
+  .hist-tag.register { background: #ecfdf5; color: #047857; border-color: #a7f3d0; }
+  .hist-tag.award { background: #fffbeb; color: #b45309; border-color: #fde68a; }
+  .hist-tag.activity { background: #f5f3ff; color: #6d28d9; border-color: #ddd6fe; }
+  .hist-body { display: flex; gap: 10px; align-items: flex-start; }
+  .hist-main { flex: 1; min-width: 0; }
+  .hist-title { margin: 0; font-size: 13.5px; font-weight: 800; line-height: 1.4; color: var(--ink); }
+  .hist-desc { margin: 3px 0 0; font-size: 12.5px; color: var(--ink-muted); line-height: 1.55; }
+  .hist-cert {
+    flex: 0 0 54px; width: 54px; padding: 0; border: 1px solid var(--line);
+    border-radius: 8px; overflow: hidden; background: #fff;
+    box-shadow: 0 2px 8px rgba(15, 44, 68, 0.1);
+  }
+  .hist-cert img { display: block; width: 100%; aspect-ratio: 9 / 16; object-fit: cover; }
+  .hist-note { margin: 10px 0 0; font-size: 11.5px; color: var(--ink-muted); line-height: 1.5; }
+
+  /* Attendance pills */
+  .date-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .date-chip {
+    font-size: 12.5px; font-weight: 700; padding: 6px 12px;
+    border-radius: var(--radius-pill);
+    background: #dcfce7; color: #166534;
+    border: 1px solid #bbf7d0;
+  }
+  .info-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .info-box {
+    background: var(--surface-soft); border-radius: 14px; padding: 12px 14px;
+    border: 1px solid var(--line);
+  }
+  .info-lbl { font-size: 11.5px; color: var(--ink-muted); font-weight: 600; }
+  .info-val { font-size: 14px; font-weight: 800; margin-top: 3px; }
+
+  /* Awards */
+  .award-card {
+    background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+    border: 1px solid #fcd34d; border-radius: 16px; padding: 15px 16px;
+    display: flex; gap: 12px; align-items: flex-start;
+  }
+  .award-icon { font-size: 28px; line-height: 1; }
+  .award-title { font-size: 14.5px; font-weight: 800; margin: 0 0 3px; }
+  .award-desc { font-size: 12.5px; color: var(--ink-muted); margin: 0; }
+  .sticker-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; margin-top: 6px;
+  }
+  @media (min-width: 560px) { .sticker-grid { grid-template-columns: repeat(4, 1fr); } }
+  .sticker-btn {
+    border: 1.5px dashed var(--line); background: var(--surface-soft);
+    border-radius: 14px; padding: 12px 8px; text-align: center;
+    transition: all 0.15s;
+  }
+  .sticker-btn.earned {
+    border-style: solid; border-color: var(--amber);
+    background: #fffbeb; box-shadow: 0 3px 10px rgba(245,158,11,0.16);
+  }
+  .sticker-emoji { font-size: 24px; display: block; margin-bottom: 4px; }
+  .sticker-label { font-size: 12px; font-weight: 700; display: block; }
+
+  /* Next steps */
+  .step-card {
+    background: var(--surface-soft); border-radius: 14px; padding: 13px 14px;
+    border: 1px solid var(--line); display: flex; gap: 11px; align-items: flex-start;
+  }
+  .step-num {
+    width: 26px; height: 26px; flex: 0 0 26px; border-radius: 50%;
+    background: var(--violet); color: #fff; font-size: 13px; font-weight: 800;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .step-title { font-size: 14px; font-weight: 800; margin: 0 0 3px; }
+  .step-desc { font-size: 13px; color: var(--ink-muted); margin: 0; }
+
+  .footer-note {
+    text-align: center; font-size: 12px; color: var(--ink-muted);
+    padding: 8px 16px 0;
+  }
+
+  /* Share action bar */
+  .share-bar {
+    display: flex; align-items: stretch; gap: 8px;
+  }
+  .share-btn {
+    flex: 1 1 auto; min-width: 0;
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    border: none; border-radius: var(--radius-md);
+    padding: 12px 14px;
+    background: #FEE500; color: #191919;
+    font-size: 14px; font-weight: 800; letter-spacing: -0.01em;
+    box-shadow: 0 3px 10px rgba(15, 44, 68, 0.10);
+    white-space: nowrap;
+    transition: transform 0.12s, filter 0.15s;
+  }
+  .share-btn:active { transform: scale(0.97); filter: brightness(0.96); }
+  .share-btn svg { flex: 0 0 auto; display: block; }
+  .share-copy {
+    flex: 0 0 auto;
+    display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+    border: 1px solid var(--line); border-radius: var(--radius-md);
+    padding: 12px 13px;
+    background: var(--surface); color: var(--ink-muted);
+    font-size: 13px; font-weight: 700; white-space: nowrap;
+    box-shadow: var(--shadow);
+    transition: transform 0.12s;
+  }
+  .share-copy:active { transform: scale(0.97); }
+  .share-copy svg { flex: 0 0 auto; display: block; }
+  .share-toast {
+    position: fixed; left: 50%; bottom: calc(26px + env(safe-area-inset-bottom));
+    transform: translate(-50%, 12px);
+    background: rgba(25, 25, 25, 0.92); color: #fff;
+    font-size: 13.5px; font-weight: 700; letter-spacing: -0.01em;
+    padding: 11px 16px; border-radius: var(--radius-pill);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.22);
+    width: max-content; max-width: 92%;
+    text-align: center; white-space: normal; word-break: keep-all;
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    z-index: 120;
+  }
+  .share-toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  /* Lightbox Modal */
+  .modal-backdrop {
+    display: none; position: fixed; inset: 0; z-index: 100;
+    background: rgba(15, 23, 42, 0.84); padding: 18px;
+    align-items: center; justify-content: center;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-box {
+    background: var(--surface); border-radius: 18px; max-width: 520px; width: 100%;
+    max-height: 92vh; overflow: auto; padding: 14px;
+    box-shadow: 0 20px 48px rgba(0,0,0,0.4);
+  }
+  .modal-img {
+    width: 100%; max-height: 66vh; object-fit: contain;
+    border-radius: 12px; background: #0f172a; display: block;
+  }
+  .modal-cap { margin-top: 10px; padding: 0 2px; }
+  .modal-title { font-size: 15px; font-weight: 800; margin: 0; }
+  .modal-desc { font-size: 13px; color: var(--ink-muted); margin: 4px 0 10px; }
+  .modal-actions { display: flex; flex-direction: column; gap: 8px; }
+  .modal-save {
+    width: 100%; border: none; border-radius: 12px; padding: 11px;
+    background: var(--blue); color: #fff; font-weight: 800; font-size: 14.5px;
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+    cursor: pointer; transition: transform 0.12s, opacity 0.12s;
+  }
+  .modal-save:active { transform: scale(0.98); }
+  .modal-save:disabled { opacity: 0.6; }
+  .modal-close {
+    width: 100%; border: 1px solid var(--line); border-radius: 12px; padding: 10px;
+    background: var(--surface); color: var(--ink-muted); font-weight: 700; font-size: 14px;
+    cursor: pointer;
+  }
+  .modal-save-hint {
+    display: none; margin: 2px 2px 4px; font-size: 12px; line-height: 1.45;
+    color: var(--ink-muted); text-align: center; word-break: keep-all;
+  }
+  @media (max-width: 640px) {
+    .modal-save-hint { display: block; }
+    .modal-img { max-height: 56vh; }
+  }
+
+  .pillar-head { flex-wrap: wrap; row-gap: 4px; }
+  .history-entry.opt3 .history-entry-sub { text-wrap: balance; }
+
+  /* 📈 함께한 수강 여정 (B안: 부드러운 선 그래프) */
+  .journey-card { padding: 15px 16px 13px; }
+  .journey-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .journey-head .card-title { margin: 0; font-size: 15.5px; gap: 5px; }
+  .journey-badge {
+    flex: none; white-space: nowrap; font-size: 10.5px; font-weight: 800; letter-spacing: -0.01em;
+    padding: 3px 9px; border-radius: 999px; line-height: 1.3;
+    background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe;
+  }
+  .journey-sub { margin: 5px 0 10px; font-size: 12px; line-height: 1.4; color: var(--ink-muted); letter-spacing: -0.015em; }
+  .jg-panel {
+    background: #f7fafd; border: 1px solid #e3ebf5; border-radius: 14px;
+    padding: 10px 10px 6px;
+  }
+  .jg-b { padding: 3px 8px 2px 8px; }
+  .jg-b svg { display: block; width: 100%; height: auto; }
+  .jg-items { display: flex; gap: 10px; margin-top: 8px; }
+  .jg-item { display: flex; flex-direction: column; gap: 1px; min-width: 0; line-height: 1.25; }
+  .jg-item + .jg-item { padding-left: 10px; border-left: 1px solid #e6edf5; }
+  .jg-item-t { display: flex; align-items: center; gap: 4px; font-size: 10.5px; font-weight: 800; color: #334155; letter-spacing: -0.02em; white-space: nowrap; }
+  .jg-item-v { font-size: 10px; font-weight: 600; color: #64748b; white-space: nowrap; letter-spacing: -0.01em; }
+  .jg-item-v b { font-weight: 800; }
+  .jg-item-1 .jg-item-v b { color: #2f7cf6; }
+  .jg-item-2 .jg-item-v b { color: #64748b; }
+  .jg-item-3 .jg-item-v b { color: #0e9f8e; }
+  .jg-bullet { width: 8px; height: 8px; border-radius: 50%; flex: none; display: inline-block; }
+  .jg-b1 { background: #2f7cf6; }
+  .jg-b2 { background: repeating-linear-gradient(135deg, #dbe3ed 0 2px, #f5f8fc 2px 4px); border: 1px solid #b9c6d6; box-sizing: border-box; }
+  .jg-b3 { background: linear-gradient(90deg, #2f7cf6, #14b8a6); }
+  .jg-legend { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 5px 14px; margin-top: 8px; font-size: 10.5px; font-weight: 700; color: #64748b; }
+  .jg-lg { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+  .jg-lg-dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+  .jg-lg-active { background: linear-gradient(90deg, #2f7cf6, #14b8a6); }
+  .jg-lg-pause { background: repeating-linear-gradient(135deg, #dde4ed 0 2px, #f8fafc 2px 4px); border: 1px dashed #a9b8ca; box-sizing: border-box; }
+  .jg-lg-now { background: #FF5A36; box-shadow: 0 0 0 2px rgba(255,90,54,.22); }
+  @media (max-width: 400px) {
+    .jg-items { gap: 7px; }
+    .jg-item + .jg-item { padding-left: 7px; }
+    .jg-item-t { font-size: 10px; }
+    .jg-item-v { font-size: 9px; letter-spacing: -0.02em; }
+  }
+  @media (max-width: 350px) {
+    .jg-item-v { font-size: 8.4px; letter-spacing: -0.03em; }
+  }
+  /* 항목이 여러 개일 때: 줄바꿈 배치 */
+  .journey-card--multi .jg-items { flex-wrap: wrap; row-gap: 6px; }
+  .journey-card--multi .jg-item:nth-child(4) { padding-left: 0; border-left: 0; }
+  .journey-card--multi .jg-item:nth-child(7) { padding-left: 0; border-left: 0; }
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <header class="report-header">
+    <div class="header-top">
+      <h1 class="header-title">귀큰여우창작소 성장 리포트</h1>
+    </div>
+    <nav class="tabs" aria-label="리포트 탭">
+      <button class="tab-btn active" data-tab="overview">수업 흐름</button>
+      <button class="tab-btn" data-tab="works">작품·브리핑</button>
+      <button class="tab-btn" data-tab="growth">성장 포인트</button>
+      <button class="tab-btn" data-tab="schedule">출석·일정</button>
+      <button class="tab-btn" data-tab="awards">성취·상장</button>
+      <button class="tab-btn" data-tab="next">앞으로의 방향</button>
+    </nav>
+  </header>
+
+  <main class="content">
+    <!-- Student Profile Card -->
+    <section class="profile-card">
+      <div class="avatar" aria-hidden="true">
+        <svg viewBox="0 0 80 80" width="60" height="60">
+          <!-- Big-eared cute fox with red scarf -->
+          <polygon points="18,36 14,10 34,26" fill="#f97316"/>
+          <polygon points="20,30 18,16 30,26" fill="#fed7aa"/>
+          <polygon points="62,36 66,10 46,26" fill="#f97316"/>
+          <polygon points="60,30 62,16 50,26" fill="#fed7aa"/>
+          <ellipse cx="40" cy="44" rx="24" ry="21" fill="#fb923c"/>
+          <ellipse cx="40" cy="51" rx="18" ry="13" fill="#fff7ed"/>
+          <circle cx="31" cy="42" r="3.4" fill="#1e293b"/>
+          <circle cx="49" cy="42" r="3.4" fill="#1e293b"/>
+          <circle cx="32.2" cy="40.8" r="1.2" fill="#fff"/>
+          <circle cx="50.2" cy="40.8" r="1.2" fill="#fff"/>
+          <ellipse cx="40" cy="48" rx="3.5" ry="2.6" fill="#1e293b"/>
+          <path d="M35 53 Q40 57 45 53" stroke="#1e293b" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <!-- Beret -->
+          <ellipse cx="40" cy="23" rx="16" ry="6" fill="#7c3aed" transform="rotate(-7 40 23)"/>
+          <circle cx="41" cy="17" r="2.6" fill="#6d28d9"/>
+          <!-- Bow tie -->
+          <polygon points="40,65 30,60 30,70" fill="#ef4444"/>
+          <polygon points="40,65 50,60 50,70" fill="#ef4444"/>
+          <circle cx="40" cy="65" r="3.2" fill="#b91c1c"/>
+        </svg>
+      </div>
+      <div class="profile-info">
+        <div class="profile-name-row">
+          <h2 class="profile-name">김세연</h2>
+          <span class="profile-badge">10세 · 2026.09~12</span>
+        </div>
+        <div class="profile-meta">귀큰여우창작소 위례 · 금요일 15:00~16:30 (90분 수업)<br>기간: 2026.09.01 ~ 2026.12.31</div>
+        <div class="stat-row">
+          <div class="stat-chip attend">
+            <div class="stat-val">12회 출석</div>
+            <div class="stat-lbl">2026.09~12 수업</div>
+          </div>
+          <div class="stat-chip">
+            <div class="stat-val">7점</div>
+            <div class="stat-lbl">2026.09~12 대표 작품</div>
+          </div>
+          <div class="stat-chip">
+            <div class="stat-val">4개월</div>
+            <div class="stat-lbl">함께한 시간</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Profile → 응원 배너 (다음 전시·공모전 도전, history-entry.opt3 스타일) -->
+    <button class="history-entry opt3" id="historyEntry" type="button" aria-label="다음 전시·공모전 도전을 응원하며 — 김세연의 전시와 수상 기록">
+      <span class="history-entry-body">
+        <span class="history-entry-title">🌱 다음 전시·공모전 도전을 응원하며</span>
+        <span class="history-entry-sub">세연이의 첫 전시와 수상 기록이 이곳에 채워질 거예요</span>
+      </span>
+      <span class="history-entry-go" aria-hidden="true">보기 ›</span>
+    </button>
+
+    <!-- Share actions -->
+    <div class="share-bar" aria-label="리포트 공유">
+      <button class="share-btn" id="shareKakao" type="button">
+        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="#191919" d="M12 3.2C6.5 3.2 2 6.8 2 11.2c0 2.82 1.83 5.3 4.6 6.74-.2.74-.72 2.7-.83 3.12-.14.52.19.51.4.37.17-.11 2.65-1.8 3.72-2.53.68.1 1.39.16 2.11.16 5.5 0 10-3.58 10-7.86C22 6.8 17.5 3.2 12 3.2z"/><circle cx="7.9" cy="11.3" r="1.15" fill="#FEE500"/><circle cx="12" cy="11.3" r="1.15" fill="#FEE500"/><circle cx="16.1" cy="11.3" r="1.15" fill="#FEE500"/></svg>
+        <span>카톡으로 보내기</span>
+      </button>
+      <button class="share-copy" id="shareCopy" type="button">
+        <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.5 1.5"/><path d="M14 11a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1.5-1.5"/></svg>
+        <span>링크 복사</span>
+      </button>
+    </div>
+    <!-- TAB 1: 수업 흐름 -->
+    <section class="tab-panel active" id="tab-overview">
+      <div class="card">
+        <h3 class="card-title">🎨 함께한 대표 작품 <span class="archive-tag">2026.09 ~ 2026.12</span></h3>
+        <p class="card-sub">2026년 9월부터 12월까지 함께한 대표 작품 7점이에요. 사진을 누르면 크게 보고 저장할 수 있어요. (공식 제목이 없는 작품은 소재·프로젝트 이름으로 표기했어요.)</p>
+        <div class="gallery-grid" id="galleryGrid"></div>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title">💬 가장 빛났던 순간</h3>
+        <div class="highlight-box" style="margin-bottom: 10px;">
+          <p class="quote-text">🌊 이상원 작가의 ‘파도’ — 모델링 페이스트로 표현한 파도의 질감과 움직임</p>
+          <p class="quote-note">“파도는 항상 똑같을까?”, “잔잔한 파도와 큰 파도는 어떤 느낌일까?”처럼 이야기를 나누며 파도를 인생의 여러 모습에 빗대어 살펴보고, 두껍게 올리고 긁고 밀어 내는 모델링 페이스트로 파도의 울퉁불퉁한 질감을 손으로 표현했어요. (2026.09.18 시작 → 10.02)</p>
+        </div>
+        <div class="highlight-box" style="margin-bottom: 10px;">
+          <p class="quote-text">🌳 “이모님께 선물할 작품이라 더욱 의미 있는 작업이 될 것 같아요”</p>
+          <p class="quote-note">《나무 한 그루》 — 이모님께 드릴 그림으로 나무의 전체적인 덩어리와 형태를 관찰하고, 수채화로 밝고 어두운 명암을 표현했어요. 같은 날 《마리모 어항》도 다 그렸습니다. (2026.10.09)</p>
+        </div>
+        <div class="highlight-box" style="margin-bottom: 10px;">
+          <p class="quote-text">🪜 《한 계단 두 계단》 — 일본어 공부와 여행이라는 꿈을 그림에 담다</p>
+          <p class="quote-note">“일본어 공부와 여행이라는 꿈을 그림에 담아낸 세연이, 많이 칭찬해 주세요.” 계단 위에 붉은 도리이 문과 돌길, 벚꽃과 초록 숲, 보랏빛 하늘을 채우고 기모노를 입은 사람들, 책을 든 세연이와 친구들을 세워 세연이만의 이야기를 펼쳤어요. (2026.11.06 ~ 11.27)</p>
+        </div>
+        <div class="highlight-box">
+          <p class="quote-text">🎂 “꼭 가져가고 싶다고 하더라고요” — 엄마 생신을 떠올린 《생일 축하 케이크》</p>
+          <p class="quote-note">12월 12일 마지막 수업에서는 케이크를 그리고 싶다고 해서 세 단 케이크 위에 ‘생일 축하합니다’ 글씨와 리본, 촛불을 그려 넣었어요. 그림이 다 되지 않아도 꼭 집에 가져가고 싶어 했어요. (2026.12.12)</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title">🧭 작품 흐름 한눈에</h3>
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-dot special"></div>
+            <div class="tl-date">2026.09.18 (금)</div>
+            <div class="tl-text">《파도》 시작 — 이상원 작가 작품 모티브, 모델링 페이스트 (출석)</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot special"></div>
+            <div class="tl-date">2026.10.02 (금)</div>
+            <div class="tl-text">《파도》를 다 그리고 《물에서 자라는 식물》 시작 — 투명한 컵의 타원과 원통 (출석)</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-date">2026.10.03 (토)</div>
+            <div class="tl-text">《물에서 자라는 식물》 — 나무 드로잉과 수채화 붓터치 (출석)</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot special"></div>
+            <div class="tl-date">2026.10.09 (금)</div>
+            <div class="tl-text">《나무 한 그루》·《마리모 어항》 — 이모님께 드리는 선물 수채화, 2타임 (출석)</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-date">2026.10.16 (금)</div>
+            <div class="tl-text">《아빠 차》 — 자동차 드로잉 스케치 (출석)</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-date">2026.10.28 (수)</div>
+            <div class="tl-text">《아빠 차》 — 수채화 1차 채색 (출석)</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot special"></div>
+            <div class="tl-date">2026.11.06 (금)</div>
+            <div class="tl-text">《한 계단 두 계단》 1주차 — 계단 구조 관찰과 1점 소실점 (출석)</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-date">2026.11.13 (금)</div>
+            <div class="tl-text">《한 계단 두 계단》 — 스케치 (출석)</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-date">2026.11.21 (토)</div>
+            <div class="tl-text">《한 계단 두 계단》 — 채색, 일본 여행의 풍경 (출석)</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot special"></div>
+            <div class="tl-date">2026.11.27 (금)</div>
+            <div class="tl-text">《한 계단 두 계단》 채색을 마치고 《새우깡 봉지》 연필 소묘 시작 (출석)</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot special"></div>
+            <div class="tl-date">2026.12.12 (토)</div>
+            <div class="tl-text">《생일 축하 케이크》 — 엄마 생신을 떠올리며 (출석)</div>
+          </div>
+        </div>
+        <p class="card-sub" style="margin:10px 0 0;">2026년 9월 18일부터 12월 12일까지 11일 동안 12회 수업에 함께했어요(10월 9일은 2타임 수업). 가을 학기 12회 과정을 함께한 기록이에요.</p>
+      </div>
+    </section>
+
+    <!-- TAB 2: 작품·브리핑 -->
+    <section class="tab-panel" id="tab-works">
+      <div class="card">
+        <h3 class="card-title">📝 선생님 수업 브리핑 전체 기록 <span class="archive-tag">누적 11회</span></h3>
+        <p class="card-sub">카카오 채널로 보내드린 세연이의 수업 브리핑과 수업 사진을 날짜순으로 모았어요. 2026년 9~12월, 총 11회예요.</p>
+        <div id="briefingList" style="display:flex; flex-direction:column; gap:12px;"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: 성장 포인트 -->
+    <section class="tab-panel" id="tab-growth">
+      <div class="card">
+        <h3 class="card-title">🌱 SERA 4대 성장 영역</h3>
+        <div class="sera-legend" aria-label="SERA 4대 성장 영역">
+          <span class="sera-legend-item s"><b>S</b> Story <em>이야기 구성 · 표현력</em></span>
+          <span class="sera-legend-item e"><b>E</b> Empathy <em>관찰 · 감정 이해 · 소통</em></span>
+          <span class="sera-legend-item r"><b>R</b> Resilience <em>도전 · 끝까지 해내는 힘 · 과정의 태도</em></span>
+          <span class="sera-legend-item a"><b>A</b> Achievement <em>기법 습득 · 작품 표현 · 수상·전시 성취</em></span>
+        </div>
+        <p class="card-sub" style="margin:0 0 12px;">점수 대신 2026년 9~12월 수업 기록과 브리핑을 바탕으로 배움을 SERA의 네 가지 성장 영역으로 정리했어요. 9월 18일~12월 12일 12회 수업 기록이에요.</p>
+        <div class="sera-list">
+          <div class="sera-card s">
+            <div class="sera-head">
+              <span class="sera-badge" aria-hidden="true">S</span>
+              <span class="sera-label"><span class="sera-en">Story</span><span class="sera-ko">스토리</span></span>
+              <span class="sera-date">9/18 · 11/6 · 11/21 · 11/27</span>
+            </div>
+            <p class="sera-title">좋아하는 이야기를 그림으로 — 파도에서 《한 계단 두 계단》까지</p>
+            <p class="sera-desc">이상원 작가의 ‘파도’를 인생의 여러 모습에 빗대어 이야기하고 거친 파도를 모델링 페이스트로 표현한 《파도》, 그리고 계단을 통해 도전과 성취, 희망의 의미를 생각하며 자신의 이야기를 담은 《한 계단 두 계단》까지 — 세연이는 하고 싶은 소재와 꿈을 그림에 담아내는 힘을 보여 주었어요. 일본어 공부와 여행이라는 꿈을 담아 ‘こんにちは! 元気ですか?’, ‘ようこそ!! 어서 오세요!!’ 같은 표지판까지 직접 써 넣었습니다.</p>
+            <div class="tag-row">
+              <span class="tag">#이야기구성</span>
+              <span class="tag">#작품모티브</span>
+              <span class="tag">#상상표현</span>
+              <span class="tag">#꿈과여행</span>
+            </div>
+          </div>
+          <div class="sera-card e">
+            <div class="sera-head">
+              <span class="sera-badge" aria-hidden="true">E</span>
+              <span class="sera-label"><span class="sera-en">Empathy</span><span class="sera-ko">공감</span></span>
+              <span class="sera-date">9/18 · 10/2 · 10/16 · 11/6</span>
+            </div>
+            <p class="sera-title">관찰하는 눈 — 투명한 컵, 나무, 자동차, 그리고 계단</p>
+            <p class="sera-desc">투명한 컵처럼 둥근 물체는 보는 위치에 따라 타원이 달라진다는 것을 관찰하고, 물속의 뿌리와 줄기·잎까지 서로 다른 질감을 살펴보았어요. 아빠 차의 전체 구도와 비율, 바퀴의 위치, 창문과 앞뒤의 연결 구조를 관찰하며 입체적인 형태를 잡았고, 계단의 기본 구조와 1점 소실점, 원근법으로 공간감을 표현했습니다.</p>
+            <div class="tag-row">
+              <span class="tag">#관찰력</span>
+              <span class="tag">#질감표현</span>
+              <span class="tag">#형태와비례</span>
+              <span class="tag">#원근법</span>
+            </div>
+          </div>
+          <div class="sera-card r">
+            <div class="sera-head">
+              <span class="sera-badge" aria-hidden="true">R</span>
+              <span class="sera-label"><span class="sera-en">Resilience</span><span class="sera-ko">회복탄력성</span></span>
+              <span class="sera-date">10/3 · 11/13 · 11/21 · 11/27</span>
+            </div>
+            <p class="sera-title">이야기를 끝까지 밀고 나가는 힘</p>
+            <p class="sera-desc">《한 계단 두 계단》은 작은 이야기들이 풍부하게 담겨 평소보다 시간이 더 걸렸지만, “빠른 결과보다는 충분히 생각하고 스스로 선택하는 과정에 의미를 두고” 차근차근 스케치와 채색을 이어 갔어요. 자신의 이야기를 끝까지 밀고 나가며 새로운 관찰로 넘어가는 집중력으로 11월 내내 작품을 펼쳤습니다.</p>
+            <div class="tag-row">
+              <span class="tag">#끝까지</span>
+              <span class="tag">#집중력</span>
+              <span class="tag">#자기주도</span>
+              <span class="tag">#도전</span>
+            </div>
+          </div>
+          <div class="sera-card a">
+            <div class="sera-head">
+              <span class="sera-badge" aria-hidden="true">A</span>
+              <span class="sera-label"><span class="sera-en">Achievement</span><span class="sera-ko">성취</span></span>
+              <span class="sera-date">9/18 · 10/9 · 10/28 · 11/27 · 12/12</span>
+            </div>
+            <p class="sera-title">함께한 4개월, 7점의 대표 작품</p>
+            <p class="sera-desc">《파도》, 《마리모 어항》, 《나무 한 그루》, 《아빠 차》, 《한 계단 두 계단》, 《새우깡 봉지》, 《생일 축하 케이크》까지 — 2026년 9월부터 12월까지 7점의 대표 작품을 세연이만의 시선으로 담았어요. 모델링 페이스트, 수채화, 연필 소묘 등 다양한 재료와 기법을 경험했습니다.</p>
+            <div class="tag-row">
+              <span class="tag">#작품표현</span>
+              <span class="tag">#수채화</span>
+              <span class="tag">#연필소묘</span>
+              <span class="tag">#표현력</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: 출석·일정 -->
+    <section class="tab-panel" id="tab-schedule">
+      <!-- 📈 함께한 수강 여정 (B안: 부드러운 선 그래프) -->
+      <div class="card journey-card" id="journeyCard">
+        <div class="journey-head">
+          <h3 class="card-title">📈 함께한 수강 여정</h3>
+          <span class="journey-badge">함께한 4개월</span>
+        </div>
+        <p class="journey-sub">첫 등록부터 마지막 수업까지의 수업 흐름을 한눈에 볼 수 있어요.</p>
+        <div class="jg-panel jg-b">
+          <svg viewBox="0 0 304 80" role="img" aria-label="첫 등록 2026.09부터 2026.12 마지막 수업까지 이어지는 누적 수강 흐름 그래프">
+            <defs>
+              <linearGradient id="jgAreaGrad" x1="10" y1="0" x2="294" y2="0" gradientUnits="userSpaceOnUse">
+                <stop offset="0" stop-color="#2F7CF6" stop-opacity="0.20"/>
+                <stop offset="0.5" stop-color="#3D9BE0" stop-opacity="0.13"/>
+                <stop offset="1" stop-color="#14b8a6" stop-opacity="0.24"/>
+              </linearGradient>
+              <linearGradient id="jgLineGrad" x1="10" y1="0" x2="294" y2="0" gradientUnits="userSpaceOnUse">
+                <stop offset="0" stop-color="#2F7CF6"/>
+                <stop offset="0.55" stop-color="#2F94E0"/>
+                <stop offset="1" stop-color="#14b8a6"/>
+              </linearGradient>
+              <linearGradient id="jgMaskGrad" x1="0" y1="17.5" x2="0" y2="60" gradientUnits="userSpaceOnUse">
+                <stop offset="0" stop-color="#ffffff" stop-opacity="1"/>
+                <stop offset="1" stop-color="#ffffff" stop-opacity="0.25"/>
+              </linearGradient>
+              <mask id="jgAreaMask" maskUnits="userSpaceOnUse" x="0" y="0" width="304" height="80">
+                <rect x="0" y="0" width="304" height="80" fill="url(#jgMaskGrad)"/>
+              </mask>
+            </defs>
+            <path d="M10.00 56.00 C104.67 56.00 199.33 17.50 294.00 17.50 L294.00 60.00 L10.00 60.00 Z" fill="url(#jgAreaGrad)" mask="url(#jgAreaMask)"/>
+            <line x1="4" y1="60" x2="300" y2="60" stroke="#dde6f0" stroke-width="1"/>
+            <g stroke="#cbd5e1" stroke-width="1">
+              <line x1="45.50" y1="60" x2="45.50" y2="63"/> <line x1="116.50" y1="60" x2="116.50" y2="63"/> <line x1="187.50" y1="60" x2="187.50" y2="63"/> <line x1="258.50" y1="60" x2="258.50" y2="63"/>
+            </g>
+            <g fill="#7b8899" font-size="8.3" font-weight="700" text-anchor="middle">
+              <text x="3.5" y="72" text-anchor="start">2026.09</text> <text x="187.50" y="72">2026.11</text> <text x="300.5" y="72" text-anchor="end">2026.12</text>
+            </g>
+            <path d="M10.00 56.00 C104.67 56.00 199.33 17.50 294.00 17.50" fill="none" stroke="url(#jgLineGrad)" stroke-width="2.6" stroke-linecap="round"/>
+            <circle cx="10.00" cy="56.00" r="4" fill="#2F7CF6" stroke="#ffffff" stroke-width="2"/>
+            <circle cx="294.00" cy="17.50" r="9.5" fill="#FF5A36" opacity="0.15"/>
+            <circle cx="294.00" cy="17.50" r="5" fill="#FF5A36" stroke="#ffffff" stroke-width="2"/>
+            <text x="4" y="42" font-size="8.8" font-weight="800" fill="#1d4ed8">첫 등록</text>
+            <text x="280" y="12" font-size="8.8" font-weight="800" fill="#FF5A36" text-anchor="end">마지막 수업</text>
+          </svg>
+        </div>
+        <div class="jg-items">
+          <div class="jg-item jg-item-1"><span class="jg-item-t"><i class="jg-bullet jg-b1"></i>첫 등록</span><span class="jg-item-v"><b>2026.09</b></span></div>
+          <div class="jg-item jg-item-3"><span class="jg-item-t"><i class="jg-bullet jg-b3"></i>함께한 시간</span><span class="jg-item-v"><b>2026.09~2026.12</b> · 4개월</span></div>
+        </div>
+        <div class="jg-legend">
+          <span class="jg-lg"><i class="jg-lg-dot jg-lg-active"></i>수강 기간</span>
+          <span class="jg-lg"><i class="jg-lg-dot jg-lg-now"></i>마지막 수업</span>
+        </div>
+      </div>
+
+      <div class="card" id="scheduleCard">
+        <h3 class="card-title">📅 학원 일정표</h3>
+        <p class="card-sub">센터 공식 학원 일정표예요. 이미지를 누르면 크게 보고 저장할 수 있어요.</p>
+        <div class="sched-chips" role="tablist" aria-label="학원 일정표 선택">
+          <button class="sched-chip active" type="button" role="tab" aria-selected="true" data-sched="autumn">가을 (9~11월)</button>
+          <button class="sched-chip" type="button" role="tab" aria-selected="false" data-sched="winter">겨울 (12~2월)</button>
+        </div>
+        <button class="sched-view" id="schedView" type="button" aria-label="학원 일정표 크게 보기">
+          <img class="sched-img" id="schedImg" src="" alt="">
+        </button>
+        <p class="sched-cap" id="schedCap"></p>
+        <p class="sched-legend"><span class="sched-legend-ring" aria-hidden="true"></span>동그라미 = 출석일 (2026.09~12 · 11일 · 12회)</p>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title">📅 수업 정보 및 출석 기록</h3>
+        <div class="info-grid">
+          <div class="info-box">
+            <div class="info-lbl">리포트 기간</div>
+            <div class="info-val">2026.09.01 ~ 2026.12.31</div>
+          </div>
+          <div class="info-box">
+            <div class="info-lbl">함께한 출석 (2026.09~2026.12)</div>
+            <div class="info-val">12회 출석(9월 1 · 10월 6 · 11월 4 · 12월 1 · 10월 9일 2타임 포함)</div>
+          </div>
+          <div class="info-box">
+            <div class="info-lbl">수업 시간</div>
+            <div class="info-val">금요일 15:00~16:30 (9~11월) · 토요일 10:00~11:30 (12월)</div>
+          </div>
+          <div class="info-box">
+            <div class="info-lbl">수상 또는 주요 과정</div>
+            <div class="info-val">SERA 미술철학 《한 계단 두 계단》 · 이상원 작가 모티브 《파도》</div>
+          </div>
+        </div>
+        <div style="margin-top:14px;">
+          <div class="info-lbl">출석 기록 (2026.09~12)</div>
+          <div class="date-chips">
+            <span class="date-chip">9월 18일 · 출석</span>
+            <span class="date-chip">10월 2일 · 출석</span>
+            <span class="date-chip">10월 3일 · 출석</span>
+            <span class="date-chip">10월 9일(2) · 2타임 출석</span>
+            <span class="date-chip">10월 16일 · 출석</span>
+            <span class="date-chip">10월 28일 · 출석</span>
+            <span class="date-chip">11월 6일 · 출석</span>
+            <span class="date-chip">11월 13일 · 출석</span>
+            <span class="date-chip">11월 21일 · 출석</span>
+            <span class="date-chip">11월 27일 · 출석</span>
+            <span class="date-chip">12월 12일 · 출석</span>
+          </div>
+        </div>
+      </div>
+
+    </section>
+    <!-- TAB 5: 성취·상장 -->
+    <section class="tab-panel" id="tab-awards">
+      <div class="card">
+        <h3 class="card-title">🏆 빛나는 성취</h3>
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          <div class="award-card">
+            <div class="award-icon">🌊</div>
+            <div>
+              <p class="award-title">《파도》 — 이상원 작가 작품 모티브</p>
+              <p class="award-desc">모델링 페이스트로 파도의 울퉁불퉁한 질감과 움직임을 표현하고, 흰 물결 위 갈매기와 ‘SY’ 사인을 담았어요. (9/18~10/2)</p>
+            </div>
+          </div>
+          <div class="award-card">
+            <div class="award-icon">🌿</div>
+            <div>
+              <p class="award-title">《마리모 어항》 — 물에서 자라는 식물</p>
+              <p class="award-desc">투명한 어항과 물, 둥근 마리모와 작은 나무의 서로 다른 형태와 질감을 수채화로 관찰해 담았어요. (10/2~10/9)</p>
+            </div>
+          </div>
+          <div class="award-card">
+            <div class="award-icon">🌳</div>
+            <div>
+              <p class="award-title">《나무 한 그루》 — 이모님께 드리는 선물</p>
+              <p class="award-desc">나무의 덩어리와 형태를 관찰하고 수채화로 밝고 어두운 명암을 살린 작품이에요. (10/9)</p>
+            </div>
+          </div>
+          <div class="award-card">
+            <div class="award-icon">🚗</div>
+            <div>
+              <p class="award-title">《아빠 차》 — 자동차 드로잉과 수채화</p>
+              <p class="award-desc">아빠 차의 구조와 비율을 관찰해 스케치하고, 차체의 명암과 금속성 질감을 수채화로 표현했어요. (10/16~11/6)</p>
+            </div>
+          </div>
+          <div class="award-card">
+            <div class="award-icon">🪜</div>
+            <div>
+              <p class="award-title">《한 계단 두 계단》 — SERA 미술철학</p>
+              <p class="award-desc">계단에 일본 여행과 일본어 공부라는 꿈을 담아 자신만의 이야기로 펼친 작품이에요. (11/6~11/27)</p>
+            </div>
+          </div>
+          <div class="award-card">
+            <div class="award-icon">🍤</div>
+            <div>
+              <p class="award-title">《새우깡 봉지》 — 연필 소묘</p>
+              <p class="award-desc">새우깡 봉지의 형태와 부푼 글씨, 새우 그림과 구겨진 주름을 한 선씩 관찰해 옮겼어요. (11/27)</p>
+            </div>
+          </div>
+          <div class="award-card">
+            <div class="award-icon">🎂</div>
+            <div>
+              <p class="award-title">《생일 축하 케이크》 — 엄마 생신을 떠올리며</p>
+              <p class="award-desc">세 단 케이크 위에 ‘생일 축하합니다’ 글씨와 리본, 촛불을 그려 넣은 작품이에요. (12/12)</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" id="historyCard">
+        <h3 class="card-title">🎨 전시·공모전·수상 전체 이력</h3>
+        <p class="card-sub">아직 전시·공모전·수상 이력은 없어요. 수업에서 만든 작품과 성장 기록은 ‘수업 흐름’과 ‘성장 포인트’ 탭에 담았어요. 세연이의 첫 전시와 수상 기록이 이곳에 채워질 거예요.</p>
+        <div class="hist-list">
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title">✨ 응원 배지 (눌러서 기록해 보세요)</h3>
+        <p class="card-sub">학부모님과 함께 확인하며 배지를 켜고 끌 수 있어요. 이 기기에 저장됩니다.</p>
+        <div class="sticker-grid" id="stickerGrid"></div>
+      </div>
+    </section>
+
+    <!-- TAB 6: 앞으로의 방향 -->
+    <section class="tab-panel" id="tab-next">
+      <div class="card">
+        <h3 class="card-title">🚀 앞으로의 지도 방향</h3>
+        <p class="card-sub">지금까지의 수업 브리핑(2026년 9~12월)에서 선생님이 남긴 다음 단계 계획과 응원이에요.</p>
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          <div class="step-card">
+            <div class="step-num">1</div>
+            <div>
+              <p class="step-title">이야기를 그림으로 담는 힘</p>
+              <p class="step-desc">《한 계단 두 계단》에서 계단에 일본 여행과 일본어 공부, 여행이라는 꿈을 담아냈어요. 자신의 생각과 이야기를 그림으로 표현하는 연습을 이어가요.</p>
+            </div>
+          </div>
+          <div class="step-card">
+            <div class="step-num">2</div>
+            <div>
+              <p class="step-title">관찰과 기본 형태</p>
+              <p class="step-desc">투명한 컵의 타원, 나무의 덩어리와 명암, 자동차의 구조와 비율, 봉지의 구겨진 주름까지 — 사물을 자세히 관찰하고 기본 형태를 잡는 힘을 길러 왔어요.</p>
+            </div>
+          </div>
+          <div class="step-card">
+            <div class="step-num">3</div>
+            <div>
+              <p class="step-title">수채화의 붓터치와 색의 겹침</p>
+              <p class="step-desc">문지르지 않고 한 번의 붓 터치로 맑게 올리는 수채화, 갈색을 여러 겹 겹쳐 칠해 나뭇결을 살리는 표현을 익혔어요.</p>
+            </div>
+          </div>
+          <div class="step-card">
+            <div class="step-num">4</div>
+            <div>
+              <p class="step-title">새로운 관찰로 넘어가는 용기</p>
+              <p class="step-desc">자신의 이야기를 끝까지 밀고 나가며 새로운 관찰로 넘어가는 세연이의 태도를 응원해요.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title">💌 선생님 피드백</h3>
+        <div class="highlight-box">
+          <p class="quote-text" style="font-size:13.5px; line-height:1.65;">
+            세연이는 2026년 9월 18일 이상원 작가의 ‘파도’를 모티브로 한 《파도》를 시작으로, 12월 12일 《생일 축하 케이크》까지 7점의 대표 작품을 함께 만들었어요.<br>이상원 작가의 파도를 모델링 페이스트로 두껍게 올리고 긁고 밀어 표현하며 질감의 즐거움을 느꼈고, 물에서 자라는 식물과 마리모 어항, 이모님께 드릴 《나무 한 그루》와 《아빠 차》에서는 관찰하고 표현하는 힘을 차근차근 키웠습니다. SERA 미술철학 《한 계단 두 계단》에서는 계단 위에 일본어 공부와 여행이라는 꿈을 담아 “자신의 이야기를 끝까지 밀고 나가며 새로운 관찰로 넘어가는” 세연이의 태도를 보여 주었어요.<br>4개월 동안 재미있게 수업에 참여해 준 세연이에게 큰 박수를 보내고, 앞으로도 그림을 통해 자신만의 이야기를 펼쳐 가기를 응원합니다. 세연이를 많이 칭찬해 주세요!
+          </p>
+          <p class="quote-note" style="text-align:right; margin-top:8px;">— 귀큰여우창작소 선생님 (2026년 9~12월 브리핑 기준)</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="footer-note">
+      귀큰여우창작소 위례 · 2026년 9~12월 성장 리포트
+    </div>
+  </main>
+</div>
+
+<!-- Share toast -->
+<div class="share-toast" id="shareToast" role="status" aria-live="polite"></div>
+
+<!-- Lightbox Modal -->
+<div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true">
+  <div class="modal-box">
+    <img class="modal-img" id="modalImg" src="" alt="작품 확대 보기">
+    <div class="modal-cap">
+      <p class="modal-title" id="modalTitle"></p>
+      <p class="modal-desc" id="modalDesc"></p>
+      <div class="modal-actions">
+        <button class="modal-save" id="modalSave" type="button">📥 사진 저장</button>
+        <p class="modal-save-hint">카카오톡 등 앱 안에서 저장이 안 되면, 사진을 길게 눌러 '이미지 저장'을 선택해 주세요.</p>
+        <button class="modal-close" id="modalClose" type="button">닫기</button>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+const ARTWORKS = [
+  {
+    "id": 1,
+    "date": "2026.09.18",
+    "title": "《파도》 — 이상원 작가 작품 모티브 · 모델링 페이스트",
+    "desc": "이상원 작가의 ‘파도’ 작품을 모티브로 시작한 작품이에요. “파도는 항상 똑같을까?”, “잔잔한 파도와 큰 파도는 어떤 느낌일까?”처럼 이야기를 나누며 파도를 인생의 여러 모습에 빗대어 살펴보았어요. 물감처럼 평평하게 칠하지 않고 두껍게 올리고 긁고 밀어 내는 모델링 페이스트로 파도의 울퉁불퉁한 질감과 움직임을 손으로 표현했어요. 흰 물결 위로 날개를 펼친 갈매기와 ‘SY’ 사인까지 담아냈습니다. (2026.09.18 시작 → 2026.10.02)",
+    "src": "assets/kimseyeon/01_2026-09-18-파도.jpg?v=20270102"
+  },
+  {
+    "id": 2,
+    "date": "2026.10.02",
+    "title": "《마리모 어항》 — 물에서 자라는 식물 수채화",
+    "desc": "세연이가 직접 고른 ‘물에서 키우는 식물’을 그린 작품이에요. 투명한 컵처럼 둥근 물체는 위와 아래가 타원형으로 보이고 보는 위치에 따라 모양이 달라진다는 원리를 익히며 원통형의 기본 구조부터 그렸어요. 투명한 어항과 물, 둥근 마리모, 작은 나무와 자갈의 서로 다른 형태와 질감을 관찰하며 수채화로 담았고, 가을 단풍나무가 배경을 채웠습니다. (2026.10.02 시작 → 2026.10.03 → 2026.10.09)",
+    "src": "assets/kimseyeon/02_2026-10-02-마리모-어항.jpg?v=20270102"
+  },
+  {
+    "id": 3,
+    "date": "2026.10.09",
+    "title": "《나무 한 그루》 — 이모님께 드리는 선물 수채화",
+    "desc": "이모님께 선물해 드릴 그림으로 ‘나무 한 그루’를 그려 보기로 한 작품이에요. 잎을 하나하나 그리기보다 먼저 전체적인 덩어리와 형태를 관찰하고, 빛을 받는 부분은 밝게 남기고 잎이 겹치거나 안쪽으로 들어간 부분은 색을 조금씩 겹쳐 나무의 풍성함과 입체감을 표현했어요. 수채화로 밝고 어두운 명암을 살려, 초록 숲과 풀밭 위에 우뚝 선 나무를 담아냈습니다. (2026.10.09)",
+    "src": "assets/kimseyeon/03_2026-10-09-나무-한-그루.jpg?v=20270102"
+  },
+  {
+    "id": 4,
+    "date": "2026.10.16",
+    "title": "《아빠 차》 — 자동차 드로잉과 수채화",
+    "desc": "평소 익숙하게 보던 아빠 차를 직접 그려 본 작품이에요. 자동차의 전체적인 구도와 형태, 차체의 비율과 바퀴의 위치, 창문과 앞뒤 부분의 연결 구조를 관찰하며 스케치를 시작했어요. 수채화로 차체의 단단하고 매끄러운 느낌을 맑게 채색하고, 빛이 반사되는 밝은 부분과 그림자가 생기는 어두운 부분을 구분해 명암을 더했어요. 차와 어울리는 자동차 로고와 노란 휠까지 세연이만의 느낌으로 담았습니다. (2026.10.16 스케치 → 2026.10.28 1차 채색 → 2026.11.06)",
+    "src": "assets/kimseyeon/04_2026-10-16-아빠-차.jpg?v=20270102",
+    "thumbFit": "contain"
+  },
+  {
+    "id": 5,
+    "date": "2026.11.06",
+    "title": "《한 계단 두 계단》 — SERA 미술철학",
+    "desc": "SERA 미술철학 프로그램 ‘One Step, Two Steps(한 계단 두 계단)’로 만든 작품이에요. 계단을 통해 도전과 성취, 희망의 의미를 생각하고 자신의 이야기를 미술로 표현하는 활동이에요. 계단의 기본 구조를 관찰하고 1점 소실점과 원근법으로 깊이와 공간감을 잡은 뒤, 계단 위에 붉은 도리이 문과 돌길, 벚꽃 가지와 초록 숲, 보랏빛 하늘을 채웠어요. 기모노를 입은 사람들과 책을 든 세연이, 흰 곰·노란 병아리·고양이·토끼 친구들, ‘こんにちは! 元気ですか?’, ‘ようこそ!! 어서 오세요!!’ 같은 일본어 표지판까지 담아 일본어 공부와 여행이라는 꿈을 그림에 펼쳤습니다. (2026.11.06 1주차 → 2026.11.13 스케치 → 2026.11.21 채색 → 2026.11.27)",
+    "src": "assets/kimseyeon/05_2026-11-06-한-계단-두-계단.jpg?v=20270102"
+  },
+  {
+    "id": 6,
+    "date": "2026.11.27",
+    "title": "《새우깡 봉지》 — 연필 소묘",
+    "desc": "좋아하는 과자 새우깡 봉지를 옆에 두고, 봉지의 형태와 부푼 글씨, 새우 그림을 한 선씩 관찰해 옮긴 연필 소묘예요. 봉지 위쪽의 지그재그로 열린 부분과 구겨진 주름, 아래에 쌓인 과자 조각의 형태까지 꼼꼼하게 담아냈습니다. (2026.11.27)",
+    "src": "assets/kimseyeon/06_2026-11-27-새우깡-봉지.jpg?v=20270102"
+  },
+  {
+    "id": 7,
+    "date": "2026.12.12",
+    "title": "《생일 축하 케이크》 — 엄마 생신을 떠올리며",
+    "desc": "케이크를 그리고 싶다고 해서 시작한 작품이에요. 며칠 전이 엄마 생신이었던 것을 떠올리며 세 단 케이크 위에 ‘생일 축하합니다’ 글씨와 리본, 촛불을 그려 넣었어요. 그림이 다 되지 않아 다음에 이어서 그리기로 했지만, 꼭 가져가고 싶어 했던 세연이의 마음이 담긴 그림입니다. (2026.12.12)",
+    "src": "assets/kimseyeon/07_2026-12-12-생일-축하-케이크.jpg?v=20270102"
+  }
+];
+
+const BRIEFINGS = [
+  {
+    "date": "2026.09.18 (금)",
+    "title": "《파도》 시작 — 이상원 작가 작품 모티브, 모델링 페이스트",
+    "body": "어머님 안녕하세요. 😊\n\n세연이는 오늘 이상원 작가의 ‘파도’ 작품을 모티브로 새로운 작업을 시작했습니다. 🌊🎨\n\n이상원 작가는 파도를 단순한 바다 풍경이 아니라 우리 인생의 여러 모습과 연결해 표현하는데요. 세연이와도 “파도는 항상 똑같을까?”, “잔잔한 파도와 큰 파도는 어떤 느낌일까?”처럼 3학년 눈높이에 맞춰 이야기를 나누며 작품을 살펴보았습니다.\n\n이번에는 모델링 페이스트라는 새로운 재료도 경험합니다. 물감처럼 평평하게 칠하는 것이 아니라 두껍게 올리고, 긁고, 밀어보면서 손으로 파도의 울퉁불퉁한 질감과 움직임을 만들어볼 거예요. 😊\n\n단순히 ‘보고 잘 그리는 것’에서 조금씩 확장해, 작가의 작품을 보며 생각해보고 새로운 재료를 경험하면서 ‘나는 어떻게 표현할까?’를 찾아가는 연습도 함께 해보려고 합니다. 세연이가 어렵지 않게 재미있게 경험할 수 있도록 차근차근 이어 가겠습니다.♡",
+    "imgId": 1,
+    "special": true
+  },
+  {
+    "date": "2026.10.02 (금)",
+    "title": "《파도》를 마치고 《마리모 어항》 시작 — 투명한 컵의 타원과 원통",
+    "body": "어머님 안녕하세요. 😊\n\n세연이는 이상원 작가의 작품을 모티브로 한 작업을 마친 후, 다음 작품으로 물에서 키우는 식물을 그려보고 싶다고 하여 새로운 작업을 시작했습니다.🌿🎨\n\n식물을 담을 투명한 컵부터 그려보면서 원통형의 기본 구조도 함께 배워보았어요. 컵처럼 둥근 물체는 위와 아래가 단순한 직선이 아니라 타원형으로 보이고, 보는 위치에 따라 타원의 모양도 달라집니다. 이런 원리를 이해하면 컵이나 화병, 캔 등 다양한 원통형 사물을 훨씬 자연스럽게 표현할 수 있어요.\n\n앞으로는 투명한 컵 속의 물과 뿌리, 식물의 줄기와 잎까지 관찰하면서 서로 다른 질감도 표현해볼 예정입니다. 특히 물속으로 보이는 뿌리와 투명한 컵은 관찰할 부분이 많아 세연이에게 재미있는 소재가 될 것 같아요.\n\n작가 작품을 마친 뒤 자신이 해보고 싶은 소재를 직접 찾아 다음 작업으로 연결했다는 점도 좋았습니다. 기초 형태인 원통부터 차근차근 익히면서 세연이가 그리고 싶은 식물 작품으로 발전시켜보겠습니다.😊♡",
+    "imgId": 1,
+    "special": true
+  },
+  {
+    "date": "2026.10.03 (토)",
+    "title": "《물에서 자라는 식물》 — 나무 드로잉과 수채화 붓터치",
+    "body": "안녕하세요 부모님, 오늘 세연 <물에서 자라는 식물> 시간을 가졌습니다~!\n\n지난 시간 원기둥 형태의 인공물을 그려봤다면, 이번 시간엔 자연스러운 나무 드로잉을 연습해봤습니다.\n두꺼운 나무 기둥부터 위로 뻗어나가는 잔 가지들을 자연스럽게 그려내는 기본기를 익혀봤습니다.\n\n계절감에 맞게 뒤의 예쁜 단풍나무가 멋져요 *^^*\n실제로 손을 관찰해보며 무언가를 쥐고 있는 손은 주름과 손톱 등이 어떻게 보이는지 배워봤어요~!\n문지르지 않는 수채화 붓터치를 꾸준히 연습해보며 자연스러운 원경과 근경을 채색하는 법도 익혀봅니다.\n\n붓을 쥔 선생님 손을 잡고 붓터치의 느낌을 촉감으로 느끼고 나니 채색 속도가 더욱 빨라졌습니다~\n가을에 맞는 자연스러운 색감도 직접 만들어내보며 나무 기둥, 돌멩이, 단풍잎 등을 섬세하게 잘 채색해줬어요 *^^*\n\n다음 시간에 이어서 그려 보겠습니다. 감사합니다~!",
+    "imgId": 2,
+    "special": false
+  },
+  {
+    "date": "2026.10.09 (금)",
+    "title": "《나무 한 그루》 — 이모님께 드리는 선물, 《마리모 어항》을 그리고",
+    "body": "어머님 안녕하세요. 😊\n\n세연이는 이모님께 선물해 드릴 그림에 대해 이야기 나누다가 ‘나무 한 그루’를 그려보기로 했습니다. 🌳🎨 소중한 분께 선물할 작품이라 더욱 의미 있는 작업이 될 것 같아요.\n\n이번에는 나무의 잎을 하나하나 그리기보다 먼저 전체적인 덩어리와 형태를 관찰하고, 수채화로 밝고 어두운 명암을 표현하는 방법을 배우고 있습니다.\n\n나무는 잎이 많아 복잡해 보이지만 큰 덩어리부터 나누어 생각하면 형태를 잡기가 훨씬 쉬워집니다. 빛을 받는 부분은 밝게 남기고, 잎이 겹치거나 안쪽으로 들어간 부분은 색을 조금씩 겹쳐주면서 나무의 풍성함과 입체감을 표현해볼 예정이에요.\n\n이후 그리던 마리모 어항 작품도 다 그렸습니다. 🌿 투명한 어항과 물, 둥근 마리모의 서로 다른 형태와 질감을 관찰하며 잘 그려 주었어요.\n\n마리모 어항에 이어 이번에는 나무의 덩어리와 수채화 명암 표현으로 기초를 넓혀가고 있습니다. 이모님께 드릴 선물인 만큼 세연이의 따뜻한 마음도 담아 예쁘게 그려 보겠습니다.😊♡",
+    "imgId": 3,
+    "special": true
+  },
+  {
+    "date": "2026.10.16 (금)",
+    "title": "《아빠 차》 — 자동차 드로잉 스케치",
+    "body": "어머님 안녕하세요. 😊\n\n세연이는 오늘 ‘아빠 차’를 주제로 자동차 드로잉을 시작해 스케치를 했습니다. 🚗✏️\n\n평소 익숙하게 보던 아빠 차를 직접 그려보면서 자동차의 전체적인 구도와 형태를 자세히 관찰해보았어요.\n\n자동차는 단순해 보이지만 차체의 비율과 바퀴의 위치, 창문과 앞뒤 부분의 연결 구조를 이해해야 자연스럽게 표현할 수 있습니다.\n\n특히 자동차를 바라보는 방향에 따라 보이는 면이 달라지기 때문에 앞면과 옆면의 비율을 살펴보며 입체적인 형태를 잡는 연습도 함께 했습니다.\n\n좋아하고 익숙한 소재를 그리면서도 새로운 관찰이 필요하다는 점이 이번 작업의 재미있는 부분이에요. ^^\n\n세연이가 사물의 구조를 이해하고 정확하게 표현하는 힘을 차근차근 키울 수 있도록 스케치를 이어가겠습니다.😊♡",
+    "imgId": 4,
+    "special": false
+  },
+  {
+    "date": "2026.10.28 (수)",
+    "title": "《아빠 차》 — 수채화 1차 채색",
+    "body": "어머님 안녕하세요. 😊\n\n세연이는 아빠의 자동차를 주제로 한 수채화 작품의 1차 채색을 마쳤습니다. 🚗🎨\n\n이번에는 자동차 특유의 단단하고 매끄러운 느낌을 살리기 위해 차체의 형태와 색을 관찰하며 맑고 깨끗하게 채색했어요.\n\n특히 수채화는 붓으로 여러 번 문지르지 않고 가볍게 터치하며 색을 쌓아야 맑은 색감을 유지할 수 있습니다.\n\n다음 시간에는 자동차에 빛이 반사되는 밝은 부분과 그림자가 생기는 어두운 부분을 구분해 명암을 더하고, 세부 묘사로 작품의 밀도를 높여갈 예정입니다.\n\n이를 통해 자동차의 입체감과 금속성 질감, 유리창의 반짝임까지 더욱 생생하게 표현해보겠습니다.\n\n아빠의 자동차라는 특별한 소재에 세연이만의 느낌을 담아 멋지게 표현해 보겠습니다.😊♡",
+    "imgId": 4,
+    "special": false
+  },
+  {
+    "date": "2026.11.06 (금)",
+    "title": "《한 계단 두 계단》 1주차 — 계단 구조와 1점 소실점",
+    "body": "어머님 안녕하세요. 😊\n\n세연이는 오늘 미술철학 프로그램 ‘One Step, Two Steps(한 계단 두 계단)’의 1주차 수업을 했습니다. 🎨\n\n이번 프로그램은 계단을 통해 도전과 성취, 희망의 의미를 생각하고, 자신의 이야기를 미술로 표현하는 창작 활동입니다.\n\n오늘은 계단의 기본적인 모양과 구조를 관찰하고, 1점 소실점과 원근법을 배워보았습니다.\n\n가까이 있는 계단은 크게, 멀리 있는 계단은 작게 표현하며 평면 위에 깊이와 공간감을 만드는 원리를 익혀보는 시간이었어요.\n\n계단은 목표를 향해 한 걸음씩 나아가는 우리의 모습을 상징하기도 합니다.\n\n앞으로 세연이가 도전하고 싶은 일과 이루고 싶은 꿈을 계단이라는 소재에 담아 자신만의 이야기로 발전시켜볼 예정이에요.\n\n앞으로 AI 시대에 더욱 중요해질 이야기 구성 능력과 공감능력, 어려움을 극복하는 회복탄력성, 스스로 끝까지 해내며 느끼는 성취감을 예술 활동 속에서 경험하도록 지도하겠습니다.😊♡",
+    "imgId": 5,
+    "special": true
+  },
+  {
+    "date": "2026.11.13 (금)",
+    "title": "《한 계단 두 계단》 — 스케치",
+    "body": "어머님 안녕하세요. 😊\n\n세연이는 오늘 SERA 미술철학 프로그램 ‘한 계단 두 계단’의 스케치를 마쳤습니다. 🎨\n\n자신의 생각과 이야기를 계단 속에 오밀조밀 담아냈으며, 현재는 복잡한 선들을 정리하고 채색을 남겨두고 있어요.\n\n이번 프로그램은 계단을 도전과 희망의 상징으로 바라보며, 자신의 생각과 마음을 작품으로 표현하는 활동입니다.\n\n미술적으로는 계단의 구조와 원근법, 화면 구성과 공간 표현을 배우고 있습니다.\n\n특히 SERA 미술철학은 세연이의 생각과 마음을 이해하고, 스스로도 미처 알지 못했던 자신의 모습을 발견해가는 과정이에요.\n\n자신의 생각을 그림뿐 아니라 글과 말로 표현하는 연습도 중요합니다. 생각을 정리하고 다른 사람에게 전달하는 경험은 자기 이해와 표현력을 키우는 데 도움이 됩니다.\n\n이번 작품은 작은 이야기들이 풍부하게 담겨 있어 평소보다 다 그리기까지 시간이 조금 더 걸릴 예정입니다.\n\n빠른 결과보다는 충분히 생각하고 스스로 선택하는 과정에 의미를 두고 있어요. 😊\n\n세연이가 자신의 마음을 이해하고, 자신만의 길을 주도적으로 개척해 나가는 힘을 기를 수 있도록 응원하겠습니다.♡",
+    "imgId": 5,
+    "special": false
+  },
+  {
+    "date": "2026.11.21 (토)",
+    "title": "《한 계단 두 계단》 — 채색, 일본 여행의 풍경",
+    "body": "어머님 안녕하세요. 😊 세연이는 오늘 ‘한 계단 두 계단’ 작품의 채색을 이어 가고 있습니다.🎨\n\n계단을 따라 올라가면 붉은 도리이 문과 돌로 된 길이 이어지고, 벚꽃 가지와 초록 숲, 파란 하늘까지 일본 여행의 풍경이 시원하게 펼쳐져요. 계단 위에는 기모노를 입은 사람과 책을 든 자신을 그려 넣고, 흰 곰과 노란 병아리 같은 귀여운 친구들도 함께 세워 두었습니다. ‘こんにちは! 元気ですか?’, ‘ようこそ!! 어서 오세요!!’ 같은 일본어 표지판까지 직접 써 넣어 세연이만의 이야기가 한층 풍성해졌어요. 계단의 나무결과 돌길은 갈색과 회색을 겹쳐 칠해 질감을 잘 살렸습니다.\n\n일본어 공부와 여행이라는 꿈을 그림에 담아낸 세연이, 많이 칭찬해 주세요. 다음 시간에도 이어서 좋은 작품 만들어 보겠습니다. 감사합니다.😊♡",
+    "imgId": 5,
+    "special": false
+  },
+  {
+    "date": "2026.11.27 (금)",
+    "title": "《한 계단 두 계단》 채색을 마치고 《새우깡 봉지》 연필 소묘 시작",
+    "body": "어머님 안녕하세요. 😊\n\n세연이는 오늘 ‘한 계단 두 계단’ 작품의 채색을 마치고, 새로 새우깡 봉지 연필 소묘를 시작했습니다. 🎨 붉은 도리이와 돌길, 나무 계단으로 이어지는 길 위에 기모노를 입은 사람들과 책을 든 세연이, 곰·고양이·토끼 캐릭터가 나란히 서고, 벚꽃 가지와 초록 숲, 보랏빛 하늘까지 물감으로 채워 넣었어요.\n\n계단의 나뭇결은 갈색을 여러 겹 겹쳐 칠해 질감을 살렸고, 일본어 표지판 글씨도 직접 써 넣으며 색과 글자가 어우러진 화면을 구성하는 방법을 익혔습니다. 이어서 새우깡 봉지를 옆에 두고 봉지의 형태와 부푼 글씨, 새우 그림을 한 선씩 관찰해 옮기는 연습을 했어요.\n\n자신의 이야기를 끝까지 밀고 나가며 새로운 관찰로 넘어가는 세연이를 응원하겠습니다.😊♡",
+    "imgId": 5,
+    "special": true
+  },
+  {
+    "date": "2026.12.12 (토)",
+    "title": "《생일 축하 케이크》 — 엄마 생신을 떠올리며",
+    "body": "네 어머님 감사합니다.^^\n오늘 작품은 케익을 하고 싶어 하여 시작했습니다. 며칠 전 엄마 생신이셨나 봐요.\n\n다 되지 않아서 다음에 왔을 때 이어서 그려서 가져갈까 싶었는데, 꼭 가져가고 싶다고 하더라고요. 다 그리지 못한 작품이라 참고해 주시고,\n\n세연이의 미술 향상과 성장에 조금이나마 도움이 되었으면 좋겠어요♡ 아쉽지만 틈틈이 또 연락드리겠습니다.. 감사합니다.",
+    "imgId": 7,
+    "special": true
+  }
+];
+
+const STICKERS = [
+  {
+    "id": "st_wave",
+    "emoji": "🌊",
+    "label": "파도"
+  },
+  {
+    "id": "st_jar",
+    "emoji": "🌿",
+    "label": "마리모 어항"
+  },
+  {
+    "id": "st_tree",
+    "emoji": "🌳",
+    "label": "나무 한 그루"
+  },
+  {
+    "id": "st_car",
+    "emoji": "🚗",
+    "label": "아빠 차"
+  },
+  {
+    "id": "st_stairs",
+    "emoji": "🪜",
+    "label": "한 계단 두 계단"
+  },
+  {
+    "id": "st_shrimp",
+    "emoji": "🍤",
+    "label": "새우깡 봉지"
+  },
+  {
+    "id": "st_cake",
+    "emoji": "🎂",
+    "label": "생일 축하 케이크"
+  },
+  {
+    "id": "st_heart",
+    "emoji": "💛",
+    "label": "함께한 4개월"
+  }
+];
+
+const SCHEDULES = {
+  "autumn": {
+    "label": "가을 (9~11월)",
+    "name": "2026 foxart Autumn",
+    "caption": "2026년 9~11월 공식 학원 일정표",
+    "title": "《가을 학원 일정표》 2026 foxart Autumn (9~11월) — 출석일 표시",
+    "desc": "2026년 9~11월 공식 학원 일정표예요. 동그라미 표시는 세연이의 9~11월 출석일 10일(9/18 · 10/2·10/3·10/9·10/16·10/28 · 11/6·11/13·11/21·11/27)이에요.",
+    "src": "assets/kimseyeon/schedule-autumn-checked.png?v=20270102",
+    "legend": "가을 10일"
+  },
+  "winter": {
+    "label": "겨울 (12~2월)",
+    "name": "2026-2027 foxart Winter",
+    "caption": "2026년 12월~2027년 2월 공식 학원 일정표",
+    "title": "《겨울 학원 일정표》 2026-2027 foxart Winter (12~2월) — 출석일 표시",
+    "desc": "2026년 12월~2027년 2월 공식 학원 일정표예요. 동그라미 표시는 세연이의 12월 출석일 1일(12/12)이에요.",
+    "src": "assets/kimseyeon/schedule-winter-checked.png?v=20270102",
+    "legend": "겨울 1일"
+  }
+};
+
+const STUDENT_NAME = "김세연";
+const STICKER_KEY = "kimseyeon_report_stickers_v1";
+const DEFAULT_SCHED = "autumn";
+const SHARE_URL = "https://aejjchb1.github.io/foxart-ai/reports/kimseyeon-2bd16eccb59e.html";
+const SHARE_TITLE = "[귀큰여우창작소] 김세연(10세) 분기 성장 리포트";
+const SHARE_TEXT = "세연이의 2026년 9~12월 수업 기록과 작품을 담은 성장 리포트예요.";
+
+// Tabs
+document.querySelectorAll(".tab-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+    document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+    btn.classList.add("active");
+    document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+});
+
+// Modal
+const modal = document.getElementById("modalBackdrop");
+const modalImg = document.getElementById("modalImg");
+const modalTitle = document.getElementById("modalTitle");
+const modalDesc = document.getElementById("modalDesc");
+let modalArt = null;
+function openPhoto(src, title, desc, art) {
+  modalImg.src = src;
+  modalTitle.textContent = title;
+  modalDesc.textContent = desc;
+  modalArt = art || { title: title, src: src };
+  modal.classList.add("open");
+}
+function openArt(id) {
+  const art = ARTWORKS.find(a => a.id === id);
+  if (!art) return;
+  openPhoto(art.src, art.date + " · " + art.title, art.desc, art);
+}
+document.getElementById("modalClose").addEventListener("click", () => modal.classList.remove("open"));
+modal.addEventListener("click", e => { if (e.target === modal) modal.classList.remove("open"); });
+
+// 학원 일정표 (가을 9~11월 · 겨울 12~2월): 칩으로 전환, 이미지 누르면 크게 보기 모달(사진 저장 포함)
+let currentSched = DEFAULT_SCHED;
+const schedImg = document.getElementById("schedImg");
+const schedView = document.getElementById("schedView");
+const schedCap = document.getElementById("schedCap");
+const schedChips = document.querySelectorAll(".sched-chip");
+function setSchedule(key) {
+  const s = SCHEDULES[key];
+  if (!s || !schedImg) return;
+  currentSched = key;
+  schedImg.src = s.src;
+  schedImg.alt = s.title + " 크게 보기";
+  if (schedCap) schedCap.textContent = s.label + " · " + s.name + " — 누르면 크게 보고 저장할 수 있어요.";
+  schedChips.forEach(c => {
+    const on = c.dataset.sched === key;
+    c.classList.toggle("active", on);
+    c.setAttribute("aria-selected", on ? "true" : "false");
+  });
+}
+schedChips.forEach(c => c.addEventListener("click", () => setSchedule(c.dataset.sched)));
+if (schedView) schedView.addEventListener("click", () => {
+  const s = SCHEDULES[currentSched];
+  if (!s) return;
+  openPhoto(s.src, s.title, s.desc, s);
+});
+setSchedule(DEFAULT_SCHED);
+
+// 사진 저장: 모달에 크게 띄운 원본 이미지를 '이름_작품명.jpg'로 내려받는다.
+const DOWNLOAD_HINT = "사진을 길게 눌러 '이미지 저장'을 선택해 주세요.";
+function photoFileName(art) {
+  const m = /《([^》]+)》/.exec(art.title || "");
+  const name = (m ? m[1] : (art.title || "작품"))
+    .replace(/[\\/:*?"<>|]+/g, " ").replace(/\s+/g, " ").trim() || "작품";
+  const ext = /\.png(\?|$)/i.test(art.src || "") ? ".png" : ".jpg";
+  return STUDENT_NAME + "_" + name + ext;
+}
+function isInAppBrowser() {
+  return /KAKAOTALK|NAVER\(in-app|Instagram|FBAN|FBAV|Line\//i.test(navigator.userAgent || "");
+}
+function triggerAnchorDownload(href, name) {
+  const a = document.createElement("a");
+  a.href = href;
+  a.download = name;
+  a.rel = "noopener";
+  a.style.display = "none";
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+}
+async function saveCurrentPhoto() {
+  if (!modalArt) return;
+  const fileName = photoFileName(modalArt);
+  if (isInAppBrowser()) {
+    showShareToast(DOWNLOAD_HINT, 3500);
+    return;
+  }
+  const src = new URL(modalArt.src, window.location.href).href;
+  const saveBtn = document.getElementById("modalSave");
+  saveBtn.disabled = true;
+  try {
+    let ok = false;
+    try {
+      const res = await fetch(src, { cache: "force-cache" });
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      const blob = await res.blob();
+      const blobUrl = URL.createObjectURL(blob);
+      triggerAnchorDownload(blobUrl, fileName);
+      setTimeout(() => URL.revokeObjectURL(blobUrl), 5000);
+      ok = true;
+    } catch (e) {
+      triggerAnchorDownload(src, fileName); // fetch가 막혔을 때는 원본 주소로 직접 시도
+      ok = true;
+    }
+    showShareToast(ok ? "사진을 저장했어요!" : DOWNLOAD_HINT, 3200);
+  } catch (e2) {
+    showShareToast(DOWNLOAD_HINT, 3500);
+  } finally {
+    saveBtn.disabled = false;
+  }
+}
+const modalSaveBtn = document.getElementById("modalSave");
+if (modalSaveBtn) modalSaveBtn.addEventListener("click", saveCurrentPhoto);
+
+// Render Gallery
+const gGrid = document.getElementById("galleryGrid");
+function artTile(art) {
+  const btn = document.createElement("button");
+  btn.className = "art-tile";
+  const thumbCls = art.thumbFit === "contain" ? "art-thumb contain" : "art-thumb";
+  btn.innerHTML = `<img class="${thumbCls}" src="${art.src}" alt="${art.title}" loading="lazy">
+    <div class="art-cap">
+      <div class="art-date">${art.date}</div>
+      <div class="art-name">${art.title}</div>
+    </div>`;
+  btn.addEventListener("click", () => openArt(art.id));
+  return btn;
+}
+ARTWORKS.forEach(a => gGrid.appendChild(artTile(a)));
+
+// Render Briefings (날짜순)
+const bList = document.getElementById("briefingList");
+function briefingCard(b, idx) {
+  const card = document.createElement("div");
+  card.className = "briefing-item";
+  const art = b.imgId ? ARTWORKS.find(a => a.id === b.imgId) : null;
+  const imgHtml = art
+    ? `<img class="briefing-mini-img" src="${art.src}" alt="${art.title}" data-art="${art.id}">`
+    : "";
+  card.innerHTML = `<div class="briefing-top">
+    ${imgHtml}
+    <div class="briefing-head">
+      <span class="briefing-date ${b.special ? 'special' : ''}">${b.date}</span>
+      <p class="briefing-title">${b.title}</p>
+      <p class="briefing-body collapsed" id="bbody-${idx}">${b.body}</p>
+      <button class="toggle-btn" data-target="bbody-${idx}">전체 읽기</button>
+    </div>
+  </div>`;
+  const miniImg = card.querySelector(".briefing-mini-img");
+  if (miniImg) miniImg.addEventListener("click", () => openArt(art.id));
+  const tBtn = card.querySelector(".toggle-btn");
+  tBtn.addEventListener("click", () => {
+    const p = card.querySelector(".briefing-body");
+    const isCollapsed = p.classList.toggle("collapsed");
+    tBtn.textContent = isCollapsed ? "전체 읽기" : "접기";
+  });
+  return card;
+}
+BRIEFINGS.forEach((b, idx) => bList.appendChild(briefingCard(b, idx)));
+
+// Render Stickers (persisted locally)
+let savedStickers = {"st_wave": true, "st_jar": true, "st_tree": true, "st_car": true, "st_stairs": true, "st_shrimp": true, "st_cake": true, "st_heart": true};
+try {
+  const raw = localStorage.getItem(STICKER_KEY);
+  if (raw) savedStickers = JSON.parse(raw);
+} catch (e) {}
+const sGrid = document.getElementById("stickerGrid");
+STICKERS.forEach(st => {
+  const btn = document.createElement("button");
+  btn.className = "sticker-btn" + (savedStickers[st.id] ? " earned" : "");
+  btn.innerHTML = `<span class="sticker-emoji">${st.emoji}</span><span class="sticker-label">${st.label}</span>`;
+  btn.addEventListener("click", () => {
+    savedStickers[st.id] = !savedStickers[st.id];
+    btn.classList.toggle("earned", savedStickers[st.id]);
+    try { localStorage.setItem(STICKER_KEY, JSON.stringify(savedStickers)); } catch (e) {}
+  });
+  sGrid.appendChild(btn);
+});
+
+// Profile history entry → open 성취·상장 tab at history card
+const historyEntry = document.getElementById("historyEntry");
+if (historyEntry) {
+  historyEntry.addEventListener("click", () => {
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+    document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+    const awardBtn = document.querySelector('.tab-btn[data-tab="awards"]');
+    if (awardBtn) awardBtn.classList.add("active");
+    document.getElementById("tab-awards").classList.add("active");
+    const hc = document.getElementById("historyCard");
+    if (hc) hc.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+}
+
+// 출품작 thumbnail in history → lightbox
+const certBtn = document.getElementById("certBtn");
+if (certBtn) {
+  certBtn.addEventListener("click", () => {
+    const art = ARTWORKS.find(a => a.id === (certBtn.dataset.artid ? Number(certBtn.dataset.artid) : 0));
+    const img = certBtn.querySelector("img");
+    if (art) openArt(art.id);
+    else if (img) openPhoto(img.src, img.alt, "");
+  });
+}
+
+// Share (카톡으로 보내기 / 링크 복사)
+const shareToast = document.getElementById("shareToast");
+let shareToastTimer = null;
+function showShareToast(msg, ms) {
+  shareToast.textContent = msg;
+  shareToast.classList.add("show");
+  clearTimeout(shareToastTimer);
+  shareToastTimer = setTimeout(() => shareToast.classList.remove("show"), ms || 2500);
+}
+function fallbackCopy(text) {
+  const ta = document.createElement("textarea");
+  ta.value = text;
+  ta.setAttribute("readonly", "");
+  ta.style.position = "fixed";
+  ta.style.top = "-1000px";
+  ta.style.opacity = "0";
+  document.body.appendChild(ta);
+  ta.select();
+  ta.setSelectionRange(0, text.length);
+  let ok = false;
+  try { ok = document.execCommand("copy"); } catch (e) {}
+  document.body.removeChild(ta);
+  return ok;
+}
+function copyShareLink() {
+  const done = ok => showShareToast(ok ? "링크가 복사됐어요! 카카오톡에 붙여 넣어 주세요." : "링크를 복사하지 못했어요. 주소창의 링크를 복사해 주세요.");
+  if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext) {
+    navigator.clipboard.writeText(SHARE_URL).then(() => done(true), () => done(fallbackCopy(SHARE_URL)));
+  } else {
+    done(fallbackCopy(SHARE_URL));
+  }
+}
+const shareKakaoBtn = document.getElementById("shareKakao");
+const shareCopyBtn = document.getElementById("shareCopy");
+if (shareCopyBtn) shareCopyBtn.addEventListener("click", copyShareLink);
+if (shareKakaoBtn) {
+  shareKakaoBtn.addEventListener("click", () => {
+    if (navigator.share) {
+      navigator.share({ title: SHARE_TITLE, text: SHARE_TEXT, url: SHARE_URL }).catch(err => {
+        if (err && err.name === "AbortError") return;
+        copyShareLink();
+      });
+      return;
+    }
+    copyShareLink();
+  });
+}
+</script>
+</body>
+</html>
